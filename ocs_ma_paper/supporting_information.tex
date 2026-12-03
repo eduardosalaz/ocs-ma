@@ -1,0 +1,53 @@
+% =============================================================================
+% Supporting Information for the JABG submission. Cross-references to the
+% article resolve through main.aux (xr); see the compile order in main.tex.
+% =============================================================================
+\documentclass[11pt,a4paper]{article}
+\newif\ifjabg
+\jabgtrue
+\newif\ifgsesubmit
+\gsesubmitfalse
+\newif\iflinenumbers
+\linenumbersfalse
+\usepackage{xr}  % before hyperref, so that references to the article become links to main.pdf
+\input{preamble}
+\nolinenumbers
+\externaldocument{main}
+\input{generated/numbers}
+\input{generated/si_numbers}
+\input{generated/r5_numbers}
+\makeatletter\newcommand{\rawinput}[1]{\@@input #1.tex }\makeatother
+\makeatletter\setlength{\@fptop}{0pt}\makeatother  % float pages start at the top, not centered
+
+\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\theequation}{S\arabic{equation}}
+\renewcommand{\thetheorem}{S\arabic{theorem}}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+
+\begin{document}
+\begin{center}
+  {\large\bfseries Supporting Information}\\[0.5ex]
+  for\\
+  \emph{\papertitle}\\[0.5ex]
+  Salazar-Trevi\~no and G\'omez-Rocha
+\end{center}
+\bigskip
+
+\noindent Sections, equations, tables, figures and theorems of this document
+carry the prefix S; items cited as ``of the article'' are in the main
+text. Terms and notation are those of the article. Gains are in genetic
+standard deviations $\sigma_g$ of the candidate set (8.45 trait units
+on QTLMAS2010, 0.777 on \texttt{field\_500}, 0.617 on
+\texttt{nucleus\_500}; on the PIC line, standard deviations of the
+estimated breeding values), except where a value is compared with a
+published one or states a numerical tolerance and is given in trait
+units. The sections broadly follow the
+order of the article's Methods and Results.
+
+\input{S_supplement}
+
+\bibliographystyle{apalike}
+\bibliography{references}
+
+\end{document}

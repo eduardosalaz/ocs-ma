@@ -1,0 +1,58 @@
+# COSMO stage-1 OCS, theta=0.015, n=3226
+------------------------------------------------------------------
+          COSMO v0.8.11 - A Quadratic Objective Conic Solver
+                         Michael Garstka
+                University of Oxford, 2017 - 2022
+------------------------------------------------------------------
+
+Problem:  x ∈ R^{3226},
+          constraints: A ∈ R^{6456x3226} (5211603 nnz),
+          matrix size to factor: 9682x9682,
+          Floating-point precision: Float64
+Sets:     SecondOrderCone of dim: 3228
+          Nonnegatives of dim: 3226
+          ZeroSet of dim: 2
+Settings: ϵ_abs = 1.0e-05, ϵ_rel = 1.0e-05,
+          ϵ_prim_inf = 1.0e-04, ϵ_dual_inf = 1.0e-04,
+          ρ = 0.1, σ = 1e-06, α = 1.6,
+          max_iter = 5000,
+          scaling iter = 10 (on),
+          check termination every 25 iter,
+          check infeasibility every 40 iter,
+          KKT system solver: QDLDL
+Acc:      Anderson Type2{QRDecomp},
+          Memory size = 15, RestartedMemory,	
+          Safeguarded: true, tol: 2.0
+Setup Time: 11295.01ms
+
+Iter:	Objective:	Primal Res:	Dual Res:	Rho:
+1	-1.1666e+05	7.5281e+01	1.7479e+01	1.0000e-01
+25	-1.7923e+01	7.1771e-01	4.8014e-05	1.0000e-01
+50	-1.7919e+01	7.1771e-01	3.8418e-10	4.3052e+02
+75	-1.7919e+01	7.1771e-01	8.7752e-12	4.3052e+02
+100	-1.7893e+01	4.8934e-01	1.7448e+02	1.0000e+06
+125	-2.9984e+01	3.0056e-03	2.2061e+01	6.8043e+02
+150	-3.2859e+01	8.3018e-04	1.7048e+01	6.8043e+02
+175	-3.1950e+01	7.2818e-03	9.9943e-01	1.5086e+01
+200	-3.6452e+01	9.4933e-04	2.6680e-02	1.5086e+01
+225	-3.6873e+01	5.3046e-04	2.0224e-02	1.5086e+01
+250	-3.6354e+01	1.0894e-03	2.0257e-02	1.5086e+01
+275	-3.5875e+01	3.3041e-04	9.0444e-03	1.5086e+01
+300	-3.5163e+01	2.3749e-04	1.0332e-02	1.5086e+01
+325	-3.4475e+01	4.6497e-04	8.8315e-03	1.5086e+01
+350	-3.4162e+01	1.2668e-04	5.7909e-03	1.5086e+01
+375	-3.3942e+01	7.8332e-05	3.6024e-03	1.5086e+01
+400	-3.3683e+01	4.2195e-05	2.1278e-03	1.5086e+01
+425	-3.3563e+01	3.1493e-05	1.7571e-03	1.5086e+01
+450	-3.3460e+01	1.4007e-05	8.2749e-04	1.5086e+01
+475	-3.3428e+01	2.4225e-05	6.1080e-04	1.5086e+01
+500	-3.3412e+01	4.3818e-06	2.6796e-04	1.5086e+01
+
+------------------------------------------------------------------
+>>> Results
+Status: Solved
+Iterations: 510 (incl. 10 safeguarding iter)
+Optimal objective: -33.41
+Runtime: 58.88s (58880.0ms)
+
+# termination: OPTIMAL  objective: 33.41224765805048

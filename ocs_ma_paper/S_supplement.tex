@@ -1,0 +1,1032 @@
+% =============================================================================
+% Supporting Information: content (sections broadly in the order of the
+% article). Labels carry the prefix si: so that they cannot collide with
+% the labels of the article, which this document imports through xr.
+% =============================================================================
+
+\section{The budget search and the local search}
+\label{si:search}
+
+\paragraph{Budget search.} The budget-search pipeline of Section~2.2
+of the article repeats the capped pipeline with a lowered stage-1
+budget until the rounded plan is within the stated budget $\theta$. Let
+$\theta'$ be the budget given to stage~1, starting at $\theta' = \theta$.
+\begin{enumerate}[leftmargin=2em]
+  \item Solve stage~1 at $\theta'$, set contributions below $10^{-4}$ to
+    zero, rescale within sex, round to mating counts that respect the
+    limits, and compute the group coancestry $c$ of the rounded plan.
+  \item If $c \le \theta$, accept the plan. Otherwise replace $\theta'$
+    by $0.9995\,\theta'\theta/c$ and return to step~1, with at most 12
+    solves of stage~1 in steps 1 and 2.
+  \item If at least one value of $\theta'$ was rejected, bisect up to four
+    times between the accepted value and the last rejected one, and keep
+    the plan with the highest gain among those with $c \le \theta$.
+\end{enumerate}
+In the rounding, $2Nw_k$ is first held at the animal's limit; if
+matings remain after the largest remainders have been served, they go
+to selected animals below their limit in order of contribution. The
+search ends without a plan if the 12 solves are used up, if stage~1
+fails, or if the selected animals cannot take $N$ matings within their
+limits. Mates are then allocated once, for the accepted counts, by
+\Cref{eq:F1stage2clean} of the article. The group coancestry of the
+rounded plan is not a monotone function of $\theta'$, so the search
+returns a plan within the budget but not necessarily the best such
+plan, and it does not try values of $\theta'$ above $\theta$. Over the
+42 plans of \Cref{si:tab:stated3,si:tab:stated1} the accepted plan left
+between $\numSearchSlackMin\%$ and $\numSearchSlackMax\%$ of the budget
+unused. With few matings the search can cut the stage-1 budget far
+below $\theta$; on QTLMAS2010 with 30 matings and $\theta = 0.005$ it
+accepted a stage-1 budget of $\numSearchCutQTLthirty\,\theta$. On the
+PIC line with 30 and 60 matings it found no plan within the budget at
+$\theta = 0.03$, where the capped pipeline's plan exceeded the budget by
+less than $0.3\%$, and it found none on one replicate of
+\texttt{nucleus\_500} (seed 202) with 100 matings at $\theta = 0.0075$.
+The local search found a plan within the budget in all three cases.
+
+\paragraph{Local search.} Let $n$ be the vector of mating counts and
+$q = n^\top\Gmat n$, so that the plan is within the budget when
+$q \le 8N^2\theta$. Moving one mating from animal $a$ to animal $b$ of
+the same sex changes the gain by $(\mu_b - \mu_a)/(2N)$ and $q$ by
+$2(s_b - s_a) + G_{aa} + G_{bb} - 2G_{ab}$, where $s = \Gmat n$; after a
+move $s$ is updated with two columns of $\Gmat$. All moves of one sex
+are evaluated at once as a matrix over the animals with matings and
+those below their limit.
+\begin{enumerate}[leftmargin=2em]
+  \item \emph{Repair.} While $q > 8N^2\theta$, make the move that
+    reaches the budget with the largest gain if one exists, and
+    otherwise the move with the largest ratio of gain change to
+    reduction in $q$ among those that reduce $q$ (most moves lose gain,
+    so this is the smallest loss of gain per unit of $q$ removed). The
+    repair gives up after 500 moves.
+  \item \emph{Improvement.} Make the move with the largest gain among
+    those that keep the plan within the budget and the limits. If none
+    exists, consider, for each sex, the 60 moves with the largest gain
+    that break the budget (120 in all), follow each with the best move
+    in either sex that restores it, and make the best such pair if it adds gain. Stop
+    when neither step adds gain. A move counts as adding gain if it adds
+    more than $10^{-12}$ trait units.
+\end{enumerate}
+The plan after step~1 alone, started from the capped pipeline's plan,
+is the \emph{repaired plan} of the article. The full procedure was
+started from the repaired plan and from the budget-search plan, and
+the better result was kept. The moves took a few seconds per budget on
+all sets; our driver also solves stage~1 once per budget to rebuild the
+capped plan.
+
+\paragraph{Coancestry floor.} The same moves, with the gain ignored and
+$q$ minimized until no move lowers it, give a plan with small group
+coancestry. This descent was started from every plan stored for a set
+and $N$ (the plans of the budget-search pipeline, of the local
+search and of integer OCS at each budget) and from random plans within
+the limits (20 for $N \le 150$, 5 above). The estimate of the
+coancestry floor used in the article and reported in
+\Cref{si:tab:nsweep} is the smallest group coancestry over the results
+of these descents and all plans obtained for that set and $N$,
+including those of the capped pipeline. As it is attained by a plan,
+the true floor is at most this value. A single descent gave values up to about 10\% higher
+at the smallest $N$. We computed no lower bound. The smallest group
+coancestry of continuous contributions does not serve as one: it is
+zero or close to it on
+a relationship matrix centered on the candidates, since equal
+contributions of all candidates of each sex give a group coancestry
+near zero.
+
+\section{The mate-allocation stage of GOCSMA}
+\label{si:gocsma}
+
+GOCSMA \citep{waldmann2025} selects parents by continuous OCS and then
+solves a mate-allocation problem that differs from
+\Cref{eq:F1stage2clean} of the article. Let $c_i$ and $c_j$ be the
+stage-1 contributions of the selected sires and dams (those above the
+threshold of $10^{-4}$) and $M_{ji}$ the number of matings of dam $j$
+with sire $i$. The stage solves
+\begin{equation}
+  \min_{M} \; \sum_{i,j} c_j\, G_{ij}\, c_i\, M_{ji}
+  \quad\text{s.t.}\quad
+  \sum_i M_{ji} \le \Capd \;\;\forall j,\qquad
+  M_{ji} \in \{0, 1, \dots, M_{\max}\},
+  \label{si:eq:gocsma}
+\end{equation}
+with $M_{\max} = 1$ in the binary variant and $M_{\max} = 3$ in the
+integer variant. The published script also has a minimum number of
+matings per sire, set to zero, which we did not change. A dam is mated $\Capd$ times whenever enough selected
+sires have a negative relationship with her ($\Capd/M_{\max}$ of them),
+and in these runs every selected dam was; the total number of
+matings is not fixed, and the mating counts of sires and dams, and
+therefore the contributions of the final plan, are outcomes of this
+stage. \Cref{si:eq:gocsma} has no constraint on group coancestry.
+
+\citet{waldmann2025} reports results on QTLMAS2010 at $\theta = 0.01$
+and $\theta = 0.001$. \Cref{tab:gocsma_drift} of the article was
+obtained by running an adaptation of the published code at the six
+budgets of our grid, with the same models, solvers and settings,
+changed only to read local files, loop over the budgets, skip plotting
+and compute the group coancestry of the final plan
+(\texttt{julia/audit\_gocsma\_julia.jl}); $\theta = 0.001$, below the range of our grid, was not run. At $\theta = 0.01$ the run
+reproduces the published gains (13.73 trait units for the binary and
+14.10 for the integer variant). We also implemented the pipeline
+independently (Gurobi for stage~1, HiGHS for \Cref{si:eq:gocsma}). At
+$\theta = 0.01$ the binary variant of this implementation gives a gain
+of 13.72 trait units and a mean relationship of mates (the future
+coancestry $\theta_f$ of \citealt{waldmann2025}) of $-0.106$,
+against the published 13.73 and $-0.106$; the integer variant gives
+14.20 and $-0.119$ against 14.10 and $-0.122$. The group coancestry of
+the final plans agrees with \Cref{tab:gocsma_drift} of the article to
+four decimals at $\theta = 0.01$. At other budgets the two stage-1
+solvers select slightly different sets of parents and the excess over
+the budget differs: for the integer variant, $+187\%$ in our
+implementation against $+167\%$ with the published code
+(\Cref{tab:gocsma_drift} of the article) at $\theta = 0.005$, and
+$+19\%$ against $+27\%$ at $\theta = 0.02$.
+
+\section{Bounds, tolerances, software and validation}
+\label{si:impl}
+
+\paragraph{Proofs of the statements of Section~\ref{sec:f3_factor} of the article.}
+\emph{Proposition~1.} By Equation~(\ref{eq:f3_obj_through_w}) of the
+article the objective equals $N\muvec^\top\wvec$. The group coancestry
+is a function of $\wvec$, and the total and the limits per animal are
+statements about row and column sums.
+\emph{Lemma~2.} Give the first sire with remaining matings to the first
+dam with remaining matings, as many times as both allow, and repeat.
+Each step exhausts a sire or a dam and the totals agree, so the process
+ends with all counts met.
+\emph{Corollary~3.} The first inequality is optimality. For the second,
+the contributions of every plan feasible for \Cref{eq:F3} of the
+article satisfy the constraints of \Cref{eq:F1stage1}, which maximizes
+the same objective over continuous contributions.
+
+\paragraph{Relaxation bound.} Write stage~1 with breeding values
+centered on the candidate mean, so that its objective $f(\wvec) =
+\muvec^\top\wvec$ is the gain, as the maximum of $f$ over the polytope
+$P$ of contributions (sex sums of one half, upper bounds per animal)
+subject to $\wvec^\top\Gmat\wvec \le 2\theta$. For any $\lambda \ge 0$,
+weak duality gives
+\begin{equation*}
+  v^{\mathrm{cont}}(\theta) \;\le\; 2\lambda\theta + \max_{\wvec\in P} h(\wvec),
+  \qquad h(\wvec) = \muvec^\top\wvec - \lambda\,\wvec^\top\Gmat\wvec,
+\end{equation*}
+and because $h$ is concave its linearization at any point $\wvec_0$
+bounds it from above, so that
+\begin{equation*}
+  v^{\mathrm{cont}}(\theta) \;\le\; 2\lambda\theta + h(\wvec_0)
+  + \max_{\wvec\in P} \nabla h(\wvec_0)^\top(\wvec - \wvec_0).
+\end{equation*}
+The last maximum is a fractional knapsack problem for each sex. We took
+$\wvec_0$ and $\lambda$ from the solver's solution of stage~1 and the
+multiplier of its coancestry constraint; neither needs to be exact for
+the inequality to hold. A term $2\lambda\max(0, -\lambda_{\min}(\Gmat))$
+covers negative eigenvalues of $\Gmat$ at the level of rounding error.
+The bound exceeded the solver's objective value by at most
+\numLagrGapMax\ in every case.
+
+\paragraph{Integer OCS.} \Cref{eq:f3_marginal} of the article was
+solved with a relative optimality tolerance of $10^{-6}$, eight threads
+(four on the small candidate sets), the plan of the local search as
+starting solution, a limit of 5 minutes per budget (2 minutes on the
+small candidate sets; the 146 small-set solves that stopped there were
+run again from the same starting plan, the 12 with the largest gaps for
+20 minutes and the other 134 for 10, and the longer solve replaces the
+first in every table) and relaxations of the full quadratic constraint
+at every node (Gurobi parameter MIQCPMethod set to 0); with the default
+setting the solver works on a linear outer approximation, and its bound
+can then be weaker than the relaxation bound. The breeding values were
+centered on the candidate mean before the solve, so that the relative
+tolerance applies to the gain; on the MoBPS populations the trait mean
+is more than 100 genetic standard deviations. \Cref{si:tab:intsolves}
+lists, for every set and number of matings, how many of the six solves
+reached the tolerance, the number of nodes explored, the largest gap
+left between the solver's best plan and its own bound, and how often
+and by how much the solver improved on the local search's plan. Of the
+$\numINTsolves$ solves, $\numINTsolved$ reached the tolerance. On
+QTLMAS2010, with 3\,226 integer variables, one node relaxation takes
+minutes: the $\numINTqtlSmallSolves$ solves with 100 matings or fewer
+explored at most $\numINTqtlSmallNodesMax$ nodes each, so they say
+little about how close the local search's plans are to the optimum on
+that set. A single solve of $\numDiagMinutes$ minutes on QTLMAS2010
+with 30 matings at $\theta = 0.005$ explored 98 nodes and found no
+better plan; its own bound was $\numDiagSolverPct\%$ of gain above the
+plan, against $\numDiagRelaxPct\%$ for the relaxation bound. A further
+set of solves on the four large sets, started from the budget-search
+plan with a limit of 30 minutes per budget on QTLMAS2010, shorter
+limits on the other sets and the solver's default setting, is kept in the archive and is not used in the article,
+except that its plans were among the known plans from which
+Section~\ref{si:reduced} started (the best known plan in three of 24
+cases).
+The solver's own bound on the integer optimum holds only to within its
+feasibility and cut tolerances, and in one solve of that set it
+was wrong by more than the optimality tolerance: on \texttt{field\_500}
+with one mating per dam at $\theta = 0.02$ the solver reported an
+optimal plan, and the local search found a plan strictly within the
+budget with $1.3\times10^{-5}$ trait units more gain. The upper bounds in the
+article are therefore the relaxation bounds, which do not depend on
+solver tolerances. The solver's bound is used in the three places
+named in Section~\ref{sec:f3_factor} of the article, which hold to
+those tolerances only: the count of solves that reached the tolerance
+(\Cref{si:tab:intsolves}), the solves reported as finished on the small
+candidate sets (Section~\ref{si:small}) and the bounds of
+Section~\ref{si:reduced} where the solver's bound is the smaller one. The solver's bound is
+listed in \Cref{si:tab:stated3,si:tab:stated1} for reference. Every plan reported
+was checked independently for the totals, the limits and the budget.
+
+\begin{table}[!htbp]
+  \centering
+  \caption{Integer OCS started from the local search's plan, six budgets
+    per row, 5 minutes per budget. \emph{Solved}: solves that reached
+    the relative tolerance of $10^{-6}$. \emph{Nodes}: range of the
+    number of branch-and-bound nodes explored. \emph{Gap}: largest final
+    gap between the solver's best plan and its own bound (\%).
+    \emph{Improved}: solves that returned a plan with more gain than the
+    local search's, and the largest such improvement as a percentage of
+    gain.}
+  \label{si:tab:intsolves}
+  \small
+  \begin{tabular}{llrrrrrr}
+    \toprule
+    Candidate set & per dam & $N$ & solved & nodes & gap (\%) & improved & largest (\%) \\
+    \midrule
+\rawinput{generated/si_intsolves}
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\paragraph{Other models.} The transportation problems of mate
+allocation have integral linear relaxations and were solved to
+optimality. The
+mate-relationship model (Section~\ref{si:f2}) was solved with the relative gap set to zero,
+because at loose bounds many plans lie within the default gap and the
+number of sires used is not determined by it. The runs with a limit per
+sire (\Cref{si:tab:capsire}) were solved over all pairs to the default
+relative gap of $10^{-4}$, so the gain of the row without a limit can
+differ in the last digit from the same case in \Cref{si:tab:f2}.
+
+\paragraph{Software and hardware.} Models were written in AMPL
+(version 20250901) and run from Python 3.12 through \texttt{amplpy}
+0.16. Continuous and integer OCS were solved with Gurobi 13.0.1
+through AMPL, and with Gurobi 13.0.3 through its Python interface
+(\texttt{gurobipy}) in \Cref{si:reduced} and for one stage-1 solve of
+\Cref{si:small}; mate allocation and the mate-relationship model
+with HiGHS 1.11 (runs before 13 August 2026) and 1.14.0 (later runs).
+The local search is written in Python with NumPy and needs no solver.
+The populations were simulated with MoBPS 1.13.15 in R 4.6.0. The
+published GOCSMA code was run in Julia 1.11.2 with the COSMO and SCIP
+solvers it calls. All runs used one laptop with an AMD Ryzen~9 7940HS
+processor.
+
+\paragraph{Validation of stage 1.} Continuous OCS as implemented here
+was compared with \texttt{opticont} of \textsc{optiSel}
+\citep{wellmann2019}, with its augmented-Lagrangian solver, at
+$\theta = 0.01$ and without limits on matings per animal, on \texttt{field\_500}, \texttt{nucleus\_500} and a
+smaller MoBPS population of 200 males and 200 females
+(\Cref{si:tab:optisel}). The objective values agree to a relative
+difference of $10^{-4}$; Gurobi's are slightly higher because the two
+constraints differ. The kinship that \textsc{optiSel} constrains
+includes a term for the finite size of the next generation (1\,000 by
+default, which we did not change), about $0.00025$ here, so its
+solution meets its own constraint with equality at a group coancestry
+$\tfrac{1}{2}\wvec^\top\Gmat\wvec$ of $0.00975$. In gain, the objective minus
+the candidate mean, the difference is 0.4 to 0.5\%: 1.419 against
+1.414 trait units on the small population, 1.725 against 1.716 on
+\texttt{field\_500} and 1.384 against 1.379 on \texttt{nucleus\_500}. The sets of animals with
+contributions above $10^{-4}$ are identical on the small population and
+differ by three and two animals on the others. On QTLMAS2010, with
+3\,226 candidates, none of the three solvers of \textsc{optiSel} that
+we tried (\texttt{alabama}, \texttt{slsqp} and \texttt{cccp})
+converged in the time allowed (30 minutes each for \texttt{slsqp} and
+\texttt{cccp}, two hours for \texttt{alabama}, the augmented-Lagrangian
+solver), and the comparison at that size is the
+reproduction of the published GOCSMA gains in \Cref{si:gocsma}.
+
+\begin{table}[!htbp]
+  \centering
+  \caption{Continuous OCS at $\theta = 0.01$: this implementation
+    (Gurobi) against \textsc{optiSel}. \emph{Objective}: mean breeding
+    value of the selected parents weighted by contributions, in trait
+    units and including the trait mean. \emph{Selected}: sires plus dams
+    with contribution above $10^{-4}$.}
+  \label{si:tab:optisel}
+  \small
+  \begin{tabular}{lrlrl}
+    \toprule
+    & \multicolumn{2}{c}{This implementation} & \multicolumn{2}{c}{\textsc{optiSel}} \\
+    \cmidrule(lr){2-3}\cmidrule(lr){4-5}
+    Population & objective & selected & objective & selected \\
+    \midrule
+    200 males, 200 females & 103.931 & 24 + 30 & 103.926 & 24 + 30 \\
+    \texttt{field\_500}    & 103.976 & 43 + 49 & 103.967 & 44 + 51 \\
+    \texttt{nucleus\_500}  & 108.812 & 29 + 30 & 108.806 & 27 + 30 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\paragraph{Rounding with optiSel.} The function
+\texttt{noffspring} of \textsc{optiSel} (version 2.1.0) turns
+contributions into whole numbers of offspring per animal: it rounds
+$2Nw_k$ down and gives one more to as many animals of each sex as are
+needed to reach $N$, those with the largest remainders
+(\texttt{random = FALSE}) or, by default, animals drawn at random with
+probabilities proportional to the remainders. It applies no threshold
+to small contributions and is not given the limits per animal. We
+passed it the stage-1 contributions of the capped pipeline at each
+budget, for every candidate set and number of matings of
+\Cref{si:tab:nsweep}, once with the deterministic rule and with 100
+seeds for the default, and evaluated the mating counts it returned
+(\Cref{si:tab:optiselround}). The deterministic rule returned plans
+with the same group coancestry as the capped pipeline in 117 of the
+144 combinations; the others differ little and occur where our
+threshold on small contributions changes the remainders. With the
+default rule the group coancestry of the plan was above the budget in
+38 to 90\% of the draws. With 150 matings or more it ended between
+4.8\% below and 8.2\% above $\theta$; with 30 matings it reached 121\%
+above $\theta$ on QTLMAS2010 and 87\% on the PIC line. No plan exceeded
+three matings per dam, because stage~1 had been given that limit.
+
+\begin{table}[!htbp]
+  \centering
+  \caption{Rounding of the stage-1 contributions by the function
+    \texttt{noffspring} of \textsc{optiSel}, with at most three matings
+    per dam in stage~1. Group coancestry of the rounded plan relative
+    to $\theta$ (\%), as a range over the six budgets.
+    \emph{Deterministic}: \texttt{random = FALSE}. \emph{Capped
+    pipeline}: the same quantity for our capped pipeline. \emph{Same}:
+    budgets at which the two plans have the same group coancestry.
+    \emph{Random}: the default of the function, range over the six
+    budgets and 100 draws per budget. \emph{Over}: share of those draws
+    with group coancestry above $\theta$ (\%).}
+  \label{si:tab:optiselround}
+  \small
+  \begin{tabular}{lrllrlr}
+    \toprule
+    Candidate set & $N$ & deterministic & capped pipeline & same & random & over \\
+    \midrule
+\rawinput{generated/si_optisel_rounding}
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{The PIC candidate set}
+\label{si:pic}
+
+The public data of \citet{cleveland2012} contain 3\,534 genotyped
+animals of one PIC nucleus pig line with 52\,843 SNP, a pedigree, and
+phenotypes and estimated breeding values for five traits. The files
+give no sex. The candidates are the genotyped animals that appear in
+the pedigree as a sire or as a dam and whose pedigree depth is at or
+above the median of those animals: 215 sires and 476 dams. Merit is the
+estimated breeding value supplied with the data for trait~5, the trait
+with the highest mean reliability among the candidates ($0.887$),
+centered and scaled to unit standard deviation over the candidates and
+treated as known. The relationship matrix was computed as for the other
+sets from the 51\,947 SNP that are polymorphic among the candidates.
+Every candidate has already been used as a parent, so the set is a
+selected sample of the line and not a candidate list as a breeding
+program would draw it up. The design (candidates, trait, budgets,
+$N = 150$) was fixed before any optimization was run on this set.
+
+\section{Per-budget values}
+\label{si:stated}
+
+\Cref{si:tab:stated3,si:tab:stated1} give, for every budget, the values
+summarized in \Cref{tab:m:stated,tab:m:summary} of the article. Column
+\emph{at realized} gives a different quantity from the rest: how much
+the best integer plan could exceed the plan of the capped pipeline if
+the budget were set to the group coancestry that this plan actually
+has. It is the relaxation bound of that plan with stage~1 solved at its
+realized group coancestry.
+
+\begin{table}[!htbp]
+  \centering
+  \caption{Per-budget comparison with at most three matings per dam.
+    \emph{Capped}: group coancestry of the capped plan relative to
+    $\theta$. \emph{Budget search}: group coancestry, gain ($\sigma_g$)
+    and gain given up relative to the capped plan. \emph{Local search}
+    and \emph{integer OCS}: gain added to the budget-search plan by the
+    local search and by the best plan the solver found.
+    \emph{Relaxation bound}: at the capped plan's realized coancestry
+    (for that plan) and at $\theta$ (for the budget-search plan; the
+    upper bound used in the article). \emph{Solver's bound}: for
+    reference only. Columns 5 to 10 in $10^{-3}\,\sigma_g$.}
+  \label{si:tab:stated3}
+  \scriptsize
+  \begin{tabular}{lrrrrrrrrr}
+    \toprule
+    & capped & \multicolumn{3}{c}{budget search} & local & integer & \multicolumn{2}{c}{relaxation bound} & solver's \\
+    \cmidrule(lr){3-5}\cmidrule(lr){8-9}
+    $\theta$ & (\% of $\theta$) & coancestry & gain & cost & search & OCS & at realized & at $\theta$ & bound \\
+    \midrule
+\rawinput{generated/si_stated3}
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{table}[!htbp]
+  \centering
+  \caption{Per-budget comparison with one mating per dam. Columns as in
+    \Cref{si:tab:stated3}. On the two MoBPS populations there are 500
+    dams and 500 matings, so every dam is mated once and only the mating
+    counts of the sires are chosen.}
+  \label{si:tab:stated1}
+  \scriptsize
+  \begin{tabular}{lrrrrrrrrr}
+    \toprule
+    & capped & \multicolumn{3}{c}{budget search} & local & integer & \multicolumn{2}{c}{relaxation bound} & solver's \\
+    \cmidrule(lr){3-5}\cmidrule(lr){8-9}
+    $\theta$ & (\% of $\theta$) & coancestry & gain & cost & search & OCS & at realized & at $\theta$ & bound \\
+    \midrule
+\rawinput{generated/si_stated1}
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{Number of matings and replicates}
+\label{si:nsweep}
+
+\Cref{si:tab:nsweep} gives, for every candidate set and number of
+matings, the range over the six budgets of the group coancestry of the
+capped pipeline's plan relative to $\theta$, and the largest values
+over the budgets of: the relaxation bound for the capped plan at the
+group coancestry it realizes; the relaxation bound at $\theta$ for the
+budget-search plan and for the repaired plan; the gain added by the
+local search; the gain added by the best plan found by the local search
+or by integer OCS; and the relaxation bound left above the best plan found,
+which is an upper bound on what any plan could still add to it. The
+last column is the estimate of the coancestry floor
+(\Cref{si:search}). Dividing it by $\theta$ gives the share used in
+Figure~\ref{fig:floor} of the article, and \Cref{si:tab:floorbins}
+gives the statistics by share that the article quotes.
+\Cref{si:tab:replicates_n} repeats the comparison on three further
+realizations of each MoBPS structure. Two values that the article
+quotes are not columns of \Cref{si:tab:nsweep}. Above the local
+search's own plan, without the plans of integer OCS, the largest bound
+left at 30 matings was $\numNSQTLthirtyAfterLsPct\%$ on QTLMAS2010 and
+$\numNSPICthirtyAfterLsPct\%$ on the PIC line; it differs from the
+column \emph{bound left} only where integer OCS improved on that plan.
+The budget at which each maximum of the column \emph{search} occurs is
+not listed; it was $\theta \le 0.01$ in 21 of the 24 rows.
+
+\begin{table}[!htbp]
+  \centering
+  \caption{Number of matings $N$ varied within each candidate set, with
+    at most three matings per dam; ranges and largest values are over
+    the six budgets. \emph{Plans}: budgets at which the budget search
+    returned a plan. \emph{Gain}: range for the budget-search plan
+    ($\sigma_g$). \emph{Capped plan}: range of its group coancestry
+    relative to $\theta$ (\%), and largest relaxation bound at the group
+    coancestry it realizes (\% of its gain). \emph{Bound at $\theta$}:
+    largest relaxation bound for the budget-search plan (\emph{search})
+    and the repaired plan (\emph{repair}), in percent of that plan's
+    gain. \emph{Local search} and \emph{best found}: largest gain added
+    to the budget-search plan by the local search, and by the best plan
+    found by local search or integer OCS (-- no integer solve), in
+    percent. \emph{Bound left}: largest relaxation bound above the best
+    plan found (\%). \emph{Floor}: estimated coancestry floor (0 where a
+    plan with group coancestry at or below zero was found).}
+  \label{si:tab:nsweep}
+  \scriptsize
+  \setlength{\tabcolsep}{3.5pt}
+  \begin{tabular}{lrrrrrrrrrrr}
+    \toprule
+    & & & & \multicolumn{2}{c}{capped plan} & \multicolumn{2}{c}{bound at $\theta$} & local & best & bound & \\
+    \cmidrule(lr){5-6}\cmidrule(lr){7-8}
+    Candidate set & $N$ & plans & gain & vs $\theta$ (\%) & bound & search & repair & search & found & left & floor \\
+    \midrule
+\rawinput{generated/si_nsweep}
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{table}[!htbp]
+  \centering
+  \caption{Replicates of the two MoBPS structures (seed 42 is the
+    realization used elsewhere). Largest values over the six budgets
+    (over five where the budget search returned no plan at one), as
+    a percentage of gain: relaxation bound for the budget-search
+    plan, gain added by the local search, and relaxation bound for the
+    best plan found.}
+  \label{si:tab:replicates_n}
+  \small
+  \begin{tabular}{llrrrr}
+    \toprule
+    Structure & seed & $N$ & bound, pipeline & local search & bound left \\
+    \midrule
+\rawinput{generated/si_replicates_n}
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{table}[!htbp]
+  \centering
+  \caption{The combinations of candidate set, number of matings and
+    budget of Figure~\ref{fig:floor} of the article (those of
+    \Cref{si:tab:nsweep} and of the replicates of
+    \Cref{si:tab:replicates_n}), grouped by the share
+    of the budget taken by the coancestry floor. \emph{Cells}: number of
+    combinations; \emph{with plan}: those at which the budget search
+    returned a plan, to which the next three columns refer. Relaxation
+    bound for the budget-search plan and bound left above the best
+    plan found, as percentages of gain.}
+  \label{si:tab:floorbins}
+  \small
+  \begin{tabular}{lrrrrrrr}
+    \toprule
+    & & & \multicolumn{3}{c}{bound, pipeline} & \multicolumn{2}{c}{bound left} \\
+    \cmidrule(lr){4-6}\cmidrule(lr){7-8}
+    Floor$/\theta$ & cells & with plan & min & median & max & median & max \\
+    \midrule
+\rawinput{generated/si_floorbins}
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\paragraph{Budgets set as shares of the floor.} In the design above
+the budgets were the same for every $N$, so the share of the budget
+taken by the floor rose as $N$ fell, and the effects of $N$ and of the
+share cannot be separated.
+We therefore repeated the comparison with budgets set from the floor:
+for each candidate set and $N$, $\theta = \text{floor}/s$ with
+$s \in \{0.10, 0.20, 0.30, 0.45, 0.60, 0.75\}$, the floor being the
+estimate of \Cref{si:tab:nsweep}, with at most three matings per dam,
+on $N = 30$, $60$, $100$ and $150$ for QTLMAS2010 and the PIC line and
+$N = 50$, $100$ and $250$ for the MoBPS populations. The pipelines and
+the local search were run as before; integer OCS was not.
+At a given share the bound left above the local search's plan
+(\Cref{si:tab:floorshare}, Figure~\ref{fig:fsdesign} of the article)
+depended on $N$ in a direction that depended on the set. On the MoBPS
+populations the bound grew with $N$ at every share, and on the PIC line
+it was larger with the most matings than with the fewest; from a share
+of 0.30 on, the largest $N$ had $\numFSRnRatioMin$ to
+$\numFSRnRatioMax$ times the bound of the smallest, and at 0.10, where
+the bound on these sets was below 1\%, up to eleven times. On QTLMAS2010 the largest
+$N$ had $\numFSRnRatioQTLMin$ to $\numFSRnRatioQTLMax$ times the bound
+of the smallest from a share of 0.30 on, although 30 matings gave the
+smallest bound at 0.10 and 0.20. \Cref{si:tab:floorshare} lists all
+$\numFSRcells$ combinations.
+
+\begin{table}[!htbp]
+  \centering
+  \caption{Budgets set as shares of the coancestry floor,
+    $\theta = \text{floor}/s$, with at most three matings per dam.
+    Relaxation bound left above the local search's plan, as a percentage
+    of its gain, for each share $s$ of the budget taken by the floor.}
+  \label{si:tab:floorshare}
+  \small
+  \begin{tabular}{lrrrrrrr}
+    \toprule
+    & & \multicolumn{6}{c}{floor$/\theta$} \\
+    \cmidrule(lr){3-8}
+    Candidate set & $N$ & 0.10 & 0.20 & 0.30 & 0.45 & 0.60 & 0.75 \\
+    \midrule
+\rawinput{generated/si_floorshare}
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{One mating per dam and a limit per sire}
+\label{si:k1}
+
+\Cref{si:tab:k1sweep} repeats the comparison of \Cref{si:tab:nsweep}
+with at most one mating per dam, so that a plan with $N$ matings uses
+$N$ dams, without a limit per sire and with at most $N/10$ matings per
+sire. The limits enter stage~1 as upper bounds on the contributions and
+the rounding, the local search and the relaxation bound in the same way
+as the limit per dam. The table also gives the numbers of sires and
+dams used by the local search's plans.
+
+\begin{table}[!htbp]
+  \centering
+  \caption{Number of matings $N$ varied with at most one mating per dam,
+    without and with a limit on matings per sire. \emph{Budgets}:
+    budgets, of six, at which a plan within the budget was found;
+    \emph{plans}: those at which the budget search returned one.
+    \emph{Bound at $\theta$}, \emph{local search} and \emph{floor} as in
+    \Cref{si:tab:nsweep}. \emph{Bound left}: largest relaxation bound
+    above the local search's plan (\%). \emph{Sires} and \emph{dams}:
+    range over the budgets of the numbers used by the local search's
+    plan. The floor was estimated separately for each row, so the
+    estimate without a sire limit can exceed the one with it, although
+    the true floor cannot.}
+  \label{si:tab:k1sweep}
+  \scriptsize
+  \begin{tabular}{lrrrrrrrrrrr}
+    \toprule
+    & & limit & & & \multicolumn{2}{c}{bound at $\theta$} & local & bound & & & \\
+    \cmidrule(lr){6-7}
+    Candidate set & $N$ & per sire & budgets & plans & search & repair & search & left & sires & dams & floor \\
+    \midrule
+\rawinput{generated/si_k1sweep}
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{Small candidate sets}
+\label{si:small}
+
+The small program was simulated with MoBPS from 100 founders (5\,000
+SNP on 10 chromosomes, 200 additive QTL per chromosome, heritability
+0.3): in each of five generations 8 sires and 30 dams, selected on true
+breeding value, produced 25 male and 75 female offspring, and the fifth
+generation is the candidate set. Five replicates used seeds 42, 7, 101,
+202 and 303. Merit is the true breeding value and $\Gmat$ is computed
+from the 5\,000 SNP as for the other sets. \Cref{si:tab:smallsets} pools
+the replicates and the budgets at which a plan within the budget was
+found. Integer OCS was started from the local search's plan with a
+limit of 2 minutes and four threads; solves that stopped at that limit
+were run again for 10 or 20 minutes (Section~\ref{si:impl}). Of the
+$\numSMintImproved$ solves in which the solver improved on the local
+search's plan, $\numSMsolvedLsNotOptimal$ reached the tolerance and
+$\numSMunsolvedImproved$ stopped at the limit.
+
+\begin{table}[!htbp]
+  \centering
+  \caption{Small candidate sets (25 sires and 75 dams, five replicates),
+    by limit on matings per dam and number of matings $N$. \emph{Cells}:
+    combinations of replicate and budget (30 in all) with a plan within
+    the budget; \emph{plans}: those at which the budget search returned
+    one. \emph{Search} and \emph{repair}: relaxation bound for the
+    budget-search and the repaired plan, median and largest value (\% of
+    that plan's gain). \emph{Local search}: gain it added to the
+    budget-search plan (\%). \emph{Integer OCS}: solves that reached the
+    tolerance, solves that improved on the local search's plan, and the
+    largest improvement (\%). \emph{Bound left}: relaxation bound above
+    the best plan found (\%).}
+  \label{si:tab:smallsets}
+  \scriptsize
+  \setlength{\tabcolsep}{3.5pt}
+  \begin{tabular}{rrrrrrrrrrrrrrr}
+    \toprule
+    per & & & & \multicolumn{2}{c}{search} & \multicolumn{2}{c}{repair} & \multicolumn{2}{c}{local search} & \multicolumn{3}{c}{integer OCS} & \multicolumn{2}{c}{bound left} \\
+    \cmidrule(lr){5-6}\cmidrule(lr){7-8}\cmidrule(lr){9-10}\cmidrule(lr){11-13}\cmidrule(lr){14-15}
+    dam & $N$ & cells & plans & med. & max & med. & max & med. & max & solved & improved & largest & med. & max \\
+    \midrule
+\rawinput{generated/si_smallsets}
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\paragraph{Two further structures.} To see whether these results depend
+on the simulated structure, the design was repeated on two further sets
+of five, each of 25 sires and 75 dams. The first is a more closely
+related small program, simulated as above but from 20 founders and with
+5 sires and 20 dams selected in each generation; the 99th percentile of
+the off-diagonal genomic relationships was 0.33 to 0.43, against 0.29
+to 0.31 in the first structure. The second consists of real animals:
+25 sires and 75 dams drawn at random from the PIC line with seeds 42,
+7, 101, 202 and 303, with their estimated breeding values and with
+$\Gmat$ restricted to them and centered again on the subsample
+($\mathbf{J}\Gmat\mathbf{J}$ with $\mathbf{J} = \mathbf{I} -
+\mathbf{1}\mathbf{1}^\top/100$), which is the matrix that the
+subsample's own allele frequencies would give up to the scaling
+constant. \Cref{si:tab:smallstruct} summarizes the three structures in
+the same way. On one of the closely related sets no plan within the
+budget was found with 75 matings, one per dam, at $\theta = 0.005$. On
+one subsample of the PIC line the stage-1 solve failed at the same
+combination (75 matings, one per dam, $\theta = 0.005$) and was
+repeated with Gurobi's Python interface at its default tolerances; the
+relaxation bound computed from that solution is valid regardless of
+the tolerances. The lower block of the table gives the same quantities
+by budget. All $\numSBLooseInt$ solves at the three loosest budgets
+reached the tolerance, against $\numSBTightSolved$ of $\numSBTightInt$
+at the three tightest, so the columns that describe solved cases
+(\emph{LS opt.}, \emph{LS gap}, \emph{loss} and \emph{over opt.}) cover
+every case at $\theta \ge 0.015$ and a part of them below.
+
+\begin{table}[!htbp]
+  \centering
+  \caption{Small candidate sets of three structures (25 sires and 75
+    dams, five replicates each), pooled over dam settings, numbers of
+    matings and budgets. \emph{Cells}: combinations with a plan within
+    the budget. \emph{Solved}: integer OCS solves that reached the
+    tolerance. \emph{LS opt.} and \emph{LS gap}: solved cases in which
+    the local search's plan was optimal, and the largest distance of its
+    plan below the optimum (\% of gain). \emph{Loss}: integer optimum
+    above the budget-search plan (\%), median and largest value.
+    \emph{Over opt.}: relaxation bound above the integer optimum (\%).
+    \emph{Unsolved}: solves stopped at the limit, and the largest bound
+    left above the best plan found in them (\%). Lower block: the same
+    by budget, the three structures pooled (15 sets).}
+  \label{si:tab:smallstruct}
+  \scriptsize
+  \setlength{\tabcolsep}{3.5pt}
+  \begin{tabular}{lrrrrrrrrrrr}
+    \toprule
+    & & & & & & \multicolumn{2}{c}{loss} & \multicolumn{2}{c}{over opt.} & \multicolumn{2}{c}{unsolved} \\
+    \cmidrule(lr){7-8}\cmidrule(lr){9-10}\cmidrule(lr){11-12}
+    Structure & reps & cells & solved & LS opt. & LS gap & med. & max & med. & max & n & left \\
+    \midrule
+\rawinput{generated/si_smallstruct}
+    \midrule
+    \multicolumn{12}{l}{\textit{By budget, three structures pooled}} \\
+\rawinput{generated/si_smallbudget}
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{A bound that uses the integer structure}
+\label{si:reduced}
+
+The relaxation bound ignores that contributions come in steps of
+$1/(2N)$. On the small candidate sets, where integer OCS was solved, it
+lay up to $\numSSpicOverMax\%$ of gain above the integer optimum
+(\Cref{si:tab:smallstruct}), and on the large sets integer OCS could not
+close the gap within five minutes (\Cref{si:tab:intsolves}). We therefore computed a
+second bound that keeps part of the integer structure, used it to
+remove candidates that cannot be in any better plan, and solved integer
+OCS on the remaining candidates.
+
+\paragraph{The bound.} Let $V = \{\mathbf{v} : \sum_{k\in\mathcal S}
+v_k = \sum_{k\in\mathcal D} v_k = 0\}$, on which differences of
+feasible contribution vectors lie, and let $\mathbf{D} =
+\operatorname{diag}(d_k)$ with $d_k \ge 0$ such that $\Gmat - \mathbf{D}$
+is positive semidefinite on $V$. Then $\wvec^\top\Gmat\wvec =
+\wvec^\top(\Gmat-\mathbf{D})\wvec + \sum_k d_k w_k^2$; the first term is
+convex on the feasible set, and the piecewise linear interpolation of
+the square between consecutive integer values of $2Nw_k$ equals $w_k^2$
+when $n_k = 2Nw_k$ is an integer and exceeds it otherwise. Replacing
+$w_k^2$ by that interpolation therefore keeps every plan in whole
+matings and gives a convex relaxation at least as tight as continuous
+OCS; it was solved with Gurobi through its Python interface
+(\texttt{gurobipy} 13.0.3), with $\Gmat-\mathbf{D}$ in factored form. A
+valid bound is obtained from its solution $\wvec_0$ and the multiplier
+$\lambda$ of the coancestry constraint without relying on the solver's
+precision: $\wvec_0$ is first shifted by a constant within each sex so
+that its sex sums are exactly one half, which keeps
+$\wvec-\wvec_0$ in $V$ for every plan; the convex part is then replaced
+by its linearization at $\wvec_0$, which lies below it on the plans, and
+the Lagrangian
+$\muvec^\top\wvec - \lambda(\wvec^\top\Gmat\wvec - 2\theta)$
+then separates over animals and is maximized exactly over integer
+counts with the given totals by taking single matings in order of their
+marginal value within each sex. Minimizing over $\lambda$ gives the
+bound. The diagonal was taken as a fraction (0.15, 0.30 or 0.45,
+whichever gave the largest valid diagonal) of the conditional variance
+of each animal given the others, computed from $\Gmat$ restricted to
+$V$ because $\Gmat$ itself is singular, and shifted down by
+the smallest eigenvalue of $\Gmat-\mathbf{D}$ on $V$ where that was
+negative; small negative eigenvalues left after clipping at zero are
+covered by an added term. Where $\Gmat$ has an eigenvalue near zero on
+$V$, as on the full QTLMAS2010 set (\Cref{si:tab:reduced}),
+$\mathbf{D}$ is near zero and the bound is close to the relaxation
+bound; on the candidates left after removal it can be smaller. Moving
+part of a quadratic form to a diagonal that does not change its value
+on the feasible points is the device of \citet{poljak1995} for 0--1
+quadratic programs, and the QCR method of \citet{billionnet2009} finds
+the best such perturbation, also using the equality constraints, by
+semidefinite programming. Our diagonal is a heuristic choice and was
+not optimized in that sense, so a stronger bound of this kind may
+exist.
+
+\paragraph{Removing candidates.} In the separable maximization the
+effect of giving animal $k$ at least one mating can be computed in
+closed form; if the resulting bound is below the gain of the best plan
+found, no better plan uses $k$, and $k$ was removed. The first round
+used $\mathbf{D} = 0$ on the full candidate set; the bound was then
+recomputed on the remaining candidates, with $\mathbf{D}$ computed for
+them, until no more were removed (at most eight rounds). Integer OCS (\Cref{eq:f3_marginal} of the article)
+was then solved on the remaining candidates with the best plan found as
+starting solution, for at most 20 minutes, with six or eight threads
+and a relative optimality tolerance of $10^{-4}$, and with the
+redundant constraint that the convex part plus the piecewise terms is
+within the budget added to strengthen the relaxations. The best plan
+found includes the plans of the local search and of the earlier integer
+solves; every plan was checked on the full candidate set. The upper
+bound reported in \Cref{si:tab:reduced} is the smaller of the bound
+that uses the integer structure (column \emph{strengthened}) and the
+solver's bound; the latter depends on the
+solver's tolerances (Section~\ref{si:impl}), so where it is the smaller
+one the value is good to those tolerances only.
+
+\paragraph{Results.} On the PIC line with 30 and 60 matings the bound that uses the integer
+structure (\Cref{si:tab:reduced}) was $\numRDPICcutMin$ to
+$\numRDPICcutMax\%$ smaller than the relaxation bound. At budgets of
+0.015 and above it excluded all but $\numRDPICkeptBigMin$ to
+$\numRDPICkeptBigMax$ of the $\numRDPICcands$ candidates, and integer
+OCS on the rest reached the solver's tolerance in all
+$\numRDPICcellsBig$ cases, so the best plans found were within
+$\numRDPICLeftBigMax\%$ of gain of the optimum, to the solver's
+tolerance. At the three tightest budgets, where the solves stopped at
+the time limit, the solver's bound places the best plan found at most $\numRDPICthirtyLeftA\%$,
+$\numRDPICthirtyLeftB\%$ and $\numRDPICthirtyLeftC\%$ of gain below the
+optimum at 30 matings (the relaxation bound as computed for
+\Cref{si:tab:reduced} was $\numRDPICthirtyPlainA\%$, $\numRDPICthirtyPlainB\%$ and
+$\numRDPICthirtyPlainC\%$; Section~\ref{sec:res:nsweep} of the article reports the first as
+$\numNSPICthirtyAfterPct\%$), and
+$\numRDPICsixtyLeftA\%$, $\numRDPICsixtyLeftB\%$ and
+$\numRDPICsixtyLeftC\%$ at 60. On QTLMAS2010, where $\mathbf{D}$ is near
+zero on the full candidate set (see above), the bound with
+the integer structure hardly differed from the relaxation bound on the
+full candidate set, but at budgets of 0.015 and above the removal still
+excluded all but
+$\numRDQTLkeptBigMin$ to $\numRDQTLkeptBigMax$ of the $\numRDQTLcands$
+candidates, and integer OCS on the remaining candidates placed the best
+plan at most $\numRDQTLthirtyLeftBigMax\%$ of gain below the optimum at
+30 matings and $\numRDQTLsixtyLeftBigMax\%$ at 60, by the solver's
+bound where the solve stopped at the limit. At the three tightest budgets integer
+OCS was tried only at $\theta = 0.005$ with 30 matings, where it did
+not get beyond its first node in 20 minutes
+(\Cref{si:tab:reduced}); the other cases were not run. The bounds at
+30 matings are $\numRDQTLthirtyLeftA\%$ with the integer structure at
+$\theta = 0.005$, and $\numRDQTLthirtyLeftB\%$ and
+$\numRDQTLthirtyLeftC\%$ at the next two budgets, where only the
+relaxation bound and one round of removal were computed. Over both sets the
+solver improved on the best plan known before in $\numRDimproved$ of
+$\numRDintCells$ solves, by at most $\numRDimprovedMax\%$ of gain.
+
+\begin{table}[!htbp]
+  \centering
+  \caption{Bound that uses the integer structure, with at most three
+    matings per dam. \emph{Kept}: candidates left after removal, of
+    \numRDPICcands{} on the PIC line and \numRDQTLcands{} on QTLMAS2010.
+    \emph{Mean $d$}: mean of the diagonal $\mathbf{D}$ on the kept
+    candidates. \emph{Relaxation} and \emph{strengthened}: bounds above
+    the best plan found before this step (\%); the relaxation bound is
+    recomputed here with $\mathbf{D} = 0$ and can exceed that of
+    \Cref{si:tab:nsweep} in the second decimal. \emph{Status} and
+    \emph{nodes}: integer OCS on the kept candidates (\emph{solved}:
+    relative tolerance of $10^{-4}$ reached; \emph{limit}: stopped at 20
+    minutes; \emph{not run}: only the bounds and the removal were
+    computed). \emph{Found}: gain added to the best plan found before
+    this step (\%). \emph{Left}: smallest upper bound above the best
+    plan from this step (\%); for QTLMAS2010 with 30 matings at
+    $\theta = 0.005$ the 60-minute solve of \Cref{si:impl} gives
+    $\numDiagSolverPct\%$.}
+  \label{si:tab:reduced}
+  \scriptsize
+  \setlength{\tabcolsep}{3.5pt}
+  \begin{tabular}{lrrrrrrlrrr}
+    \toprule
+    Candidate set & $N$ & $\theta$ & kept & mean $d$ & relaxation & strengthened & status & nodes & found & left \\
+    \midrule
+\rawinput{generated/si_reduced}
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{The uncapped control per budget}
+\label{si:unbounded}
+
+The uncapped control was not given the limit of three matings per dam.
+\Cref{si:tab:unbounded} lists, for every budget, how far its plans
+exceed that limit. The most used dam received 9 to 31 of 150 matings on
+QTLMAS2010, 9 to 42 of 150 on the PIC line and up to 147 of 500 on the
+MoBPS populations, and in 17 of
+the 18 cases on QTLMAS2010 and the MoBPS populations the plan used fewer than the $N/3$
+dams that any plan within the limit needs, so the excess was decided by
+the continuous solution before any rounding. These plans had 0.1 to 6\%
+more gain than the capped pipeline on QTLMAS2010, 3.8 to 15.9\% more on
+the PIC line and 19 to 41\% more on the MoBPS populations, and in every case more than the relaxation bound
+allows any plan within the limit, although their group coancestry was
+also up to $2.8\%$ above $\theta$. At $\theta = 0.01$ on QTLMAS2010 the
+most used dam had 13 matings, so the plan also exceeded limits of 5 and
+10 matings per dam.
+
+\begin{table}[!htbp]
+  \centering
+  \caption{The uncapped control against a limit of three matings per
+    dam. \emph{Dams}: dams used by the plan. \emph{Most used}: matings
+    of the most used dam. \emph{Over}: dams with more than three
+    matings. \emph{Excess}: matings above three, summed over dams.
+    \emph{Coancestry}: group coancestry of the plan relative to $\theta$
+    (\%). \emph{Gain}: gain of the plan above that of the capped pipeline at the same $\theta$ (\%).}
+  \label{si:tab:unbounded}
+  \small
+  \begin{tabular}{lrrrrrr}
+    \toprule
+    $\theta$ & dams & most used & over & excess & coancestry & gain \\
+    \midrule
+\rawinput{generated/si_unbounded}
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{The mate-relationship model}
+\label{si:f2}
+
+A different joint model, which we call the \emph{mate-relationship
+model}, drops the group-coancestry constraint and bounds the mean
+relationship of mates, \Cref{eq:m:abar} of the article, instead:
+$\max \sum_{i,j}\tfrac{1}{2}(\mu_i+\mu_j)\xij$ subject to
+$\abar \le \cbaroffs$, the total and the limits per animal. It is an
+integer linear program and, with binary matings, one mating per animal
+and pedigree coancestry, it is strategy (v) of \citet{toro1990}; with
+one mating per animal, as there, the concentration of matings on few
+sires described below cannot occur. We
+solved it for
+$\cbaroffs \in \{-0.15, -0.12, -0.10, -0.07, -0.04, 0\}$ with at most
+three matings per dam, with the relative gap set to zero, and on
+QTLMAS2010 also with limits of 5 to 25 matings per sire, to a relative
+gap of $10^{-4}$.
+
+It behaved differently from the budget-search pipeline and integer
+OCS, which have a group-coancestry budget. It is infeasible below a smallest value of the mean relationship of
+mates that depends on the population ($-0.060$ on \texttt{field\_500},
+$-0.123$ on \texttt{nucleus\_500}, $-0.271$ on QTLMAS2010 and $-0.162$
+on the PIC line), and without a limit per sire it concentrates the
+matings on few sires as its bound loosens: at $\cbaroffs = 0$ one sire
+received 96\% or more of the matings on every set, and the group
+coancestry of the parents rose to $0.12$--$0.13$, four times the
+loosest budget of the other models. At a given mean relationship of
+mates it gave more gain and a higher group coancestry than the other
+two models.
+
+\Cref{si:fig:f2} places the mate-relationship model beside the
+budget-search pipeline and integer OCS, and \Cref{si:tab:f2} gives
+its plans over the grid of bounds, with at most three matings per dam
+and no limit per sire. The smallest attainable mean relationship of
+mates follows from giving each dam her least related sire and taking
+the $\lceil N/3 \rceil$ dams with the smallest such values; bounds below
+it are infeasible. On \texttt{field\_500} only two bounds of the grid
+were feasible, so its curve joins two points. Each MoBPS structure was
+simulated three more times (\Cref{si:tab:replicates}); the smallest
+attainable mean relationship of mates varied by at most $0.007$, and at
+$\cbaroffs = 0$ every replicate placed 97\% or more of the matings on
+one sire. \Cref{si:tab:capsire} adds a limit on matings per sire on
+QTLMAS2010: five matings per sire at $\cbaroffs = -0.10$ spread the
+matings over 32 sires and still gave a group coancestry of $0.033$.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\linewidth]{g13_frontiers_main.png}
+  \caption{Top: genetic gain against the mean relationship of
+    mates on the four candidate sets, with at most three matings per
+    dam. Bottom: group coancestry of the same plans (logarithmic scale).
+    Blue circles: budget-search pipeline at the six budgets $\theta$.
+    Purple crosses: integer OCS at the same budgets, followed by
+    minimum-coancestry mating; they coincide with the blue circles.
+    Red diamonds: the mate-relationship model over its feasible bounds,
+    with no limit on matings per sire.}
+  \label{si:fig:f2}
+\end{figure}
+
+\begin{table}[!htbp]
+  \centering
+  \caption{The mate-relationship model over its grid of bounds
+    $\cbaroffs$ (at most three matings per dam, no limit per sire;
+    solved with the relative gap set to zero). Gain in $\sigma_g$;
+    realized mean relationship of mates $\abar$; sires used; share of
+    the matings of the most used sire; group coancestry of the plan,
+    which the model does not bound.}
+  \label{si:tab:f2}
+  \small
+  \begin{tabular}{lrrrrr}
+    \toprule
+    $\cbaroffs$ & gain & $\abar$ & sires & largest share & group coancestry \\
+    \midrule
+\rawinput{generated/si_f2}
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{table}[!htbp]
+  \centering
+  \caption{Replicates of the two MoBPS structures for the
+    mate-relationship model. \emph{Smallest $\abar$}: smallest attainable
+    mean relationship of mates. \emph{First feasible}: most negative feasible
+    bound on the grid. Last two columns: sires used and share of the
+    most used sire at $\cbaroffs = 0$.}
+  \label{si:tab:replicates}
+  \small
+  \begin{tabular}{llrrrr}
+    \toprule
+    Structure & seed & smallest $\abar$ & first feasible & sires & largest share \\
+    \midrule
+\rawinput{generated/si_replicates}
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{table}[!htbp]
+  \centering
+  \caption{The mate-relationship model on QTLMAS2010 at
+    $\cbaroffs = -0.10$ with a limit on matings per sire, solved over
+    all pairs to a relative gap of $10^{-4}$, and the capped pipeline
+    at $\theta = 0.01$ for reference. Gain in $\sigma_g$; last column:
+    gain relative to the capped pipeline.}
+  \label{si:tab:capsire}
+  \small
+  \begin{tabular}{lrrrrr}
+    \toprule
+    Model & limit per sire & gain & sires & group coancestry & difference \\
+    \midrule
+\rawinput{generated/si_capsire}
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{Mating design at fixed mating counts}
+\label{si:design}
+
+Gain and group coancestry depend on the mating counts only
+(Proposition~1 of the article), so plans with the same counts can
+differ in the mean relationship of mates. For the counts of integer OCS
+at $\theta = 0.01$ on QTLMAS2010, the plan that minimizes
+$\sum_{i,j} G_{ij}\xij$ (\Cref{eq:F1stage2clean} of the article) has a
+mean relationship of mates of $\numDesignMin$ and the plan that
+maximizes it $\numDesignMax$, at identical gain and group coancestry.
+Over the six budgets the difference between the largest and the
+smallest mean relationship of mates was $\numDesignWidthMin$ to
+$\numDesignWidthMax$, larger than the spread of the mean relationship
+of mates of the budget-search pipeline over all budgets on this set. A solver given the
+model in the mating variables (\Cref{eq:F3} of the article) returns one
+of these plans with no preference among them, so a joint model with
+only the group-coancestry constraint should be followed by
+minimum-coancestry mating or another explicit choice of design.

@@ -1,0 +1,51 @@
+
+Gurobi 13.0.1 (win64) logging started Thu Apr 30 11:23:00 2026
+
+Set parameter LogFile to value "C:\Users\eduardosalaz\source\ocs\results\logs\scalability_F2_100x100.log"
+Set parameter OutputFlag to value 1
+Set parameter InfUnbdInfo to value 1
+Gurobi Optimizer version 13.0.1 build v13.0.1rc0 (win64 - Windows 10.0 (19045.2))
+
+CPU model: AMD Ryzen 9 7940HS w/ Radeon 780M Graphics, instruction set [SSE2|AVX|AVX2|AVX512]
+Thread count: 8 physical cores, 16 logical processors, using up to 16 threads
+
+Non-default parameters:
+TimeLimit  1800
+InfUnbdInfo  1
+LogToConsole  0
+
+Optimize a model with 105 rows, 611 columns and 2014 nonzeros (Max)
+Model fingerprint: 0x35611da4
+Model has 611 linear objective coefficients
+Variable types: 0 continuous, 611 integer (0 binary)
+Coefficient statistics:
+  Matrix range     [5e-06, 1e+00]
+  Objective range  [9e+00, 3e+01]
+  Bounds range     [3e+00, 3e+00]
+  RHS range        [3e+00, 1e+02]
+
+Found heuristic solution: objective 2192.2819669
+Presolve removed 3 rows and 0 columns
+Presolve time: 0.00s
+Presolved: 102 rows, 611 columns, 1833 nonzeros
+Variable types: 0 continuous, 611 integer (0 binary)
+
+Root relaxation: objective 2.809772e+03, 69 iterations, 0.00 seconds (0.00 work units)
+
+    Nodes    |    Current Node    |     Objective Bounds      |     Work
+ Expl Unexpl |  Obj  Depth IntInf | Incumbent    BestBd   Gap | It/Node Time
+
+     0     0 2809.77173    0    2 2192.28197 2809.77173  28.2%     -    0s
+H    0     0                    2800.4795053 2809.77173  0.33%     -    0s
+H    0     0                    2807.5240490 2809.77173  0.08%     -    0s
+H    0     0                    2809.3489737 2809.77173  0.02%     -    0s
+H    0     0                    2809.4739129 2809.77173  0.01%     -    0s
+H    0     0                    2809.5429686 2809.77173  0.01%     -    0s
+
+Explored 1 nodes (69 simplex iterations) in 0.01 seconds (0.00 work units)
+Thread count was 16 (of 16 available processors)
+
+Solution count 6: 2809.54 2809.47 2809.35 ... 2192.28
+
+Optimal solution found (tolerance 1.00e-04)
+Best objective 2.809542968603e+03, best bound 2.809771729264e+03, gap 0.0081%

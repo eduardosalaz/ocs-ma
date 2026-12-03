@@ -1,0 +1,54 @@
+% =============================================================================
+% Conclusions (main text)
+% =============================================================================
+\section{Conclusions}
+\label{sec:m:conclusions}
+
+For one generation, additive merit and a group-coancestry budget, with
+every sire allowed with every dam and the same expected progeny from
+every mating, the best plan in whole matings is
+OCS with integer mating counts followed by a free choice of mating
+design, and continuous OCS bounds its gain from above. The difference
+between continuous OCS and the gain of a final plan is therefore an
+upper bound on what any other plan within the same budget and limits
+could add, and it costs one continuous OCS run. On four candidate sets
+and our six budgets, this bound was at most
+$\numNSPIConefiftyRepPct\%$ of gain with 150 matings or more,
+whichever way the plan was brought within the budget
+($\numFSbigPipeMax\%$ for the budget-search plan). It grew as the budget approached the
+coancestry floor of the given number of matings, which explained most
+but not all of its dependence on that number. With 30 matings the
+largest bound for the rounded plan brought within the budget by single
+moves was $\numNSQTLthirtyRepPct\%$ on QTLMAS2010 and
+$\numNSPICthirtyRepPct\%$ on the PIC line. The rounded plan before
+that repair exceeded the budget, and at the group coancestry it
+realized its bound was at most $\numNSQTLthirtyMatchedPct\%$ and
+$\numNSPICthirtyMatchedPct\%$; our budget search, which can leave
+budget unused, gave $\numNSQTLthirtyPct\%$ and $\numNSPICthirtyPct\%$.
+A local search that moves single
+matings, first to repair the rounded plan and then to improve it, took
+seconds and left $\numNSQTLthirtyAfterLsPct\%$ and
+$\numNSPICthirtyAfterLsPct\%$. On small candidate
+sets of three structures the integer problem was solved to the solver's
+tolerance in $\numSSallSolved$ of $\numSSallInt$ cases: in all
+$\numSBLooseInt$ at the three loosest budgets and in $\numSBTightSolved$
+of $\numSBTightInt$ at the three tightest. In the solved cases the
+local search's plans were optimal or
+within $\numSSallLsGapMax\%$ of the optimum; in
+$\numSBTightUnsolvedImproved$ of the $\numSBTightUnsolved$ unsolved
+cases the solver found a better plan than the local search, so how
+close the local search comes to the optimum at the tightest budgets is
+established only in part. On QTLMAS2010 and the PIC
+line with 30 and 60 matings the best plans found were within
+$\numRDQTLLeftBigMax\%$ of the optimum at the looser budgets, by the
+solver's bound. At the tightest budgets with few matings the remaining
+loss is not known. On these sets and budgets, in every case where the
+estimated floor took less than 5\% of the budget, sequential OCS with
+such a rounding step and minimum-coancestry mating left a bound of at
+most $\numFSAAfterMax\%$ of gain. The final plan should always be
+checked by recomputing its group coancestry and its matings per animal,
+because a mate-allocation step that changes the contributions, or a
+limit that was not supplied, can leave the plan outside the constraints
+without any sign in the quantities usually reported. Limits on the
+inbreeding of individual progeny, pairs that cannot be mated and
+non-additive merit lie outside the setting studied here.

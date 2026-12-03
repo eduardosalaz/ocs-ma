@@ -1,0 +1,55 @@
+# COSMO stage-1 OCS, theta=0.0075, n=3226
+------------------------------------------------------------------
+          COSMO v0.8.11 - A Quadratic Objective Conic Solver
+                         Michael Garstka
+                University of Oxford, 2017 - 2022
+------------------------------------------------------------------
+
+Problem:  x ∈ R^{3226},
+          constraints: A ∈ R^{6456x3226} (5211603 nnz),
+          matrix size to factor: 9682x9682,
+          Floating-point precision: Float64
+Sets:     SecondOrderCone of dim: 3228
+          Nonnegatives of dim: 3226
+          ZeroSet of dim: 2
+Settings: ϵ_abs = 1.0e-05, ϵ_rel = 1.0e-05,
+          ϵ_prim_inf = 1.0e-04, ϵ_dual_inf = 1.0e-04,
+          ρ = 0.1, σ = 1e-06, α = 1.6,
+          max_iter = 5000,
+          scaling iter = 10 (on),
+          check termination every 25 iter,
+          check infeasibility every 40 iter,
+          KKT system solver: QDLDL
+Acc:      Anderson Type2{QRDecomp},
+          Memory size = 15, RestartedMemory,	
+          Safeguarded: true, tol: 2.0
+Setup Time: 12079.69ms
+
+Iter:	Objective:	Primal Res:	Dual Res:	Rho:
+1	-1.1666e+05	7.5281e+01	1.7477e+01	1.0000e-01
+25	-1.7920e+01	7.1241e-01	4.7922e-05	1.0000e-01
+50	-1.7911e+01	7.1241e-01	4.7131e-08	1.8342e+03
+75	-1.7918e+01	7.1241e-01	4.5688e-12	1.8342e+03
+100	-1.8187e+01	9.8333e-07	5.5223e+01	1.0000e+06
+125	-1.8662e+01	2.4742e-06	2.5851e+01	1.0000e+06
+150	-2.7510e+01	4.6871e-04	1.9030e+01	1.2651e+03
+175	-3.4441e+01	1.1403e-03	1.2228e-01	2.3664e+01
+200	-3.4713e+01	8.5471e-04	3.5395e-02	2.3664e+01
+225	-3.3842e+01	4.1270e-04	1.8813e-02	2.3664e+01
+250	-3.2821e+01	5.3301e-04	2.3610e-02	2.3664e+01
+275	-3.2241e+01	1.8174e-04	1.1348e-02	2.3664e+01
+300	-3.1971e+01	1.4280e-04	7.1312e-03	2.3664e+01
+325	-3.1837e+01	8.3795e-05	4.7325e-03	2.3664e+01
+350	-3.1711e+01	4.4807e-05	2.8580e-03	2.3664e+01
+375	-3.1583e+01	2.1556e-05	1.4337e-03	2.3664e+01
+400	-3.1523e+01	8.7300e-06	6.2803e-04	2.3664e+01
+425	-3.1504e+01	5.3877e-06	3.3314e-04	2.3664e+01
+
+------------------------------------------------------------------
+>>> Results
+Status: Solved
+Iterations: 430 (incl. 5 safeguarding iter)
+Optimal objective: -31.5
+Runtime: 62.069s (62069.0ms)
+
+# termination: OPTIMAL  objective: 31.50444045910415

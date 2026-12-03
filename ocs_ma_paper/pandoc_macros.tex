@@ -1,0 +1,16 @@
+% Macro stubs so that pandoc (which ignores packages) can convert the
+% manuscript to Word: cleveref, the journal switches and the SI macro.
+% Usage: pandoc pandoc_macros.tex main.tex -o main_jabg_draft.docx --citeproc --bibliography=references.bib
+\newcommand{\Cref}[1]{\ref{#1}}
+\newcommand{\cref}[1]{\ref{#1}}
+\newcommand{\supptab}[2]{Table #2 in the Supporting Information}
+\newcommand{\nolinenumbers}{}
+\newcommand{\linenumbers}{}
+\newcommand{\doublespacing}{}
+\newcommand{\onehalfspacing}{}
+\newcommand{\captionsetup}[1]{}
+\newcommand{\graphicspath}[1]{}
+\newcommand{\theoremstyle}[1]{}
+\newcommand{\crefname}[3]{}
+\newcommand{\Crefname}[3]{}
+\newcommand{\citeyearpar}[1]{\citep{#1}}

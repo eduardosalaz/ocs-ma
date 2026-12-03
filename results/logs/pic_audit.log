@@ -1,0 +1,567 @@
+loading C:\Users\eduardosalaz\source\ocs\data\pic_t5.npz
+  n=691  sires=215  dams=476  pop_mean=0.0000
+  N=150, kappa_d=3, theta sweep = [0.005, 0.0075, 0.01, 0.015, 0.02, 0.03]
+
+building F1 stage 1 (QCQP) once
+  setup time: 2.5s
+
+--- F1 theta=0.005 ---
+Gurobi 13.0.1:   tech:outlev = 0
+  lim:time = 1800
+  tech:logfile = C:\Users\eduardosalaz\source\ocs\results\logs\pic_t5_f1_sweep_0p005.log
+Gurobi 13.0.1: optimal solution; objective 1.610221898
+0 simplex iterations
+11 barrier iterations
+  stage1: 1.4s, sel sires=49 dams=59
+HiGHS 1.14.0:   tech:outlev = 0
+  lim:time = 1800
+  tech:logfile = C:\Users\eduardosalaz\source\ocs\results\logs\pic_t5_f1_clean_0p005.log
+HiGHS 1.14.0: optimal solution; objective -12.76442586
+153 simplex iterations
+1 branching nodes
+  stage2: 1.3s
+  gain=1.6175  pair_a=-0.0851  parental=0.005139  sires=44
+
+--- F1 theta=0.0075 ---
+Gurobi 13.0.1:   tech:outlev = 0
+  lim:time = 1800
+  tech:logfile = C:\Users\eduardosalaz\source\ocs\results\logs\pic_t5_f1_sweep_0p0075.log
+Gurobi 13.0.1: optimal solution; objective 1.768234322
+0 simplex iterations
+11 barrier iterations
+  stage1: 1.4s, sel sires=37 dams=41
+HiGHS 1.14.0:   tech:outlev = 0
+  lim:time = 1800
+  tech:logfile = C:\Users\eduardosalaz\source\ocs\results\logs\pic_t5_f1_clean_0p0075.log
+HiGHS 1.14.0: optimal solution; objective -12.05163294
+98 simplex iterations
+1 branching nodes
+  stage2: 1.0s
+  gain=1.7736  pair_a=-0.0803  parental=0.007642  sires=34
+
+--- F1 theta=0.01 ---
+Gurobi 13.0.1:   tech:outlev = 0
+  lim:time = 1800
+  tech:logfile = C:\Users\eduardosalaz\source\ocs\results\logs\pic_t5_f1_sweep_0p01.log
+Gurobi 13.0.1: optimal solution; objective 1.876233511
+0 simplex iterations
+11 barrier iterations
+  stage1: 1.1s, sel sires=31 dams=35
+HiGHS 1.14.0:   tech:outlev = 0
+  lim:time = 1800
+  tech:logfile = C:\Users\eduardosalaz\source\ocs\results\logs\pic_t5_f1_clean_0p01.log
+HiGHS 1.14.0: optimal solution; objective -11.5208549
+85 simplex iterations
+1 branching nodes
+  stage2: 1.0s
+  gain=1.8731  pair_a=-0.0768  parental=0.009944  sires=30
+
+--- F1 theta=0.015 ---
+Gurobi 13.0.1:   tech:outlev = 0
+  lim:time = 1800
+  tech:logfile = C:\Users\eduardosalaz\source\ocs\results\logs\pic_t5_f1_sweep_0p015.log
+Gurobi 13.0.1: optimal solution; objective 2.025105541
+0 simplex iterations
+10 barrier iterations
+  stage1: 1.1s, sel sires=24 dams=31
+HiGHS 1.14.0:   tech:outlev = 0
+  lim:time = 1800
+  tech:logfile = C:\Users\eduardosalaz\source\ocs\results\logs\pic_t5_f1_clean_0p015.log
+HiGHS 1.14.0: optimal solution; objective -10.30541498
+74 simplex iterations
+1 branching nodes
+  stage2: 1.0s
+  gain=2.0261  pair_a=-0.0687  parental=0.015060  sires=24
+
+--- F1 theta=0.02 ---
+Gurobi 13.0.1:   tech:outlev = 0
+  lim:time = 1800
+  tech:logfile = C:\Users\eduardosalaz\source\ocs\results\logs\pic_t5_f1_sweep_0p02.log
+Gurobi 13.0.1: optimal solution; objective 2.130556605
+0 simplex iterations
+10 barrier iterations
+  stage1: 1.1s, sel sires=22 dams=24
+HiGHS 1.14.0:   tech:outlev = 0
+  lim:time = 1800
+  tech:logfile = C:\Users\eduardosalaz\source\ocs\results\logs\pic_t5_f1_clean_0p02.log
+HiGHS 1.14.0: optimal solution; objective -9.216450127
+74 simplex iterations
+1 branching nodes
+  stage2: 1.0s
+  gain=2.1317  pair_a=-0.0614  parental=0.020081  sires=20
+
+--- F1 theta=0.03 ---
+Gurobi 13.0.1:   tech:outlev = 0
+  lim:time = 1800
+  tech:logfile = C:\Users\eduardosalaz\source\ocs\results\logs\pic_t5_f1_sweep_0p03.log
+Gurobi 13.0.1: optimal solution; objective 2.279937343
+0 simplex iterations
+9 barrier iterations
+  stage1: 1.1s, sel sires=18 dams=14
+HiGHS 1.14.0:   tech:outlev = 0
+  lim:time = 1800
+  tech:logfile = C:\Users\eduardosalaz\source\ocs\results\logs\pic_t5_f1_clean_0p03.log
+HiGHS 1.14.0: optimal solution; objective -7.477801581
+40 simplex iterations
+1 branching nodes
+  stage2: 1.0s
+  gain=2.2803  pair_a=-0.0499  parental=0.030037  sires=16
+
+saved -> C:\Users\eduardosalaz\source\ocs\results\pic_t5\f1_pareto_sweep.csv
+formulation  theta status  stage1_time  stage2_time  real_parental  stage1_obj_muTc  n_sel_sires  n_sel_dams  total_matings  avg_pair_a  avg_offspring_F  avg_offspring_bv  genetic_gain  sires_used  max_sire_use  dams_used
+   F1-clean 0.0050 solved     1.353316     1.255441       0.005139         1.610222           44          50            150   -0.085096        -0.042548          1.617477      1.617477          44            10         50
+   F1-clean 0.0075 solved     1.380893     0.980776       0.007642         1.768234           34          37            150   -0.080344        -0.040172          1.773609      1.773609          34            13         37
+   F1-clean 0.0100 solved     1.141055     0.984991       0.009944         1.876234           30          34            150   -0.076806        -0.038403          1.873120      1.873120          30            15         34
+   F1-clean 0.0150 solved     1.108106     0.979288       0.015060         2.025106           24          27            150   -0.068703        -0.034351          2.026098      2.026098          24            20         27
+   F1-clean 0.0200 solved     1.078618     0.974801       0.020081         2.130557           20          21            150   -0.061443        -0.030722          2.131682      2.131682          20            25         21
+   F1-clean 0.0300 solved     1.106475     0.969192       0.030037         2.279937           16          13            150   -0.049852        -0.024926          2.280257      2.280257          16            33         13
+
+=== pic_t5  (N=150, kappa_d=3) ===
+  stage-1 model setup: 1.1s
+Gurobi 13.0.1:   tech:outlev = 0
+  lim:time = 600
+  tech:logfile = C:\Users\eduardosalaz\source\ocs\results\logs\audit_f1_pic_t5_0p005.log
+Gurobi 13.0.1: optimal solution; objective 1.610221898
+0 simplex iterations
+11 barrier iterations
+  theta=0.005: par(1/2/3)=0.00500/0.00500/0.00514  overshoot=+0.00014 (+2.79%)  max_dam=9  over_cap=18  gain=1.6175 (pub 1.6175)
+Gurobi 13.0.1:   tech:outlev = 0
+  lim:time = 600
+  tech:logfile = C:\Users\eduardosalaz\source\ocs\results\logs\audit_f1_pic_t5_0p0075.log
+Gurobi 13.0.1: optimal solution; objective 1.768234322
+0 simplex iterations
+11 barrier iterations
+  theta=0.0075: par(1/2/3)=0.00750/0.00750/0.00764  overshoot=+0.00014 (+1.89%)  max_dam=14  over_cap=17  gain=1.7736 (pub 1.7736)
+Gurobi 13.0.1:   tech:outlev = 0
+  lim:time = 600
+  tech:logfile = C:\Users\eduardosalaz\source\ocs\results\logs\audit_f1_pic_t5_0p01.log
+Gurobi 13.0.1: optimal solution; objective 1.876233511
+0 simplex iterations
+11 barrier iterations
+  theta=0.01: par(1/2/3)=0.01000/0.01000/0.00994  overshoot=-0.00006 (-0.56%)  max_dam=17  over_cap=16  gain=1.8731 (pub 1.8731)
+Gurobi 13.0.1:   tech:outlev = 0
+  lim:time = 600
+  tech:logfile = C:\Users\eduardosalaz\source\ocs\results\logs\audit_f1_pic_t5_0p015.log
+Gurobi 13.0.1: optimal solution; objective 2.025105541
+0 simplex iterations
+10 barrier iterations
+  theta=0.015: par(1/2/3)=0.01500/0.01500/0.01506  overshoot=+0.00006 (+0.40%)  max_dam=25  over_cap=14  gain=2.0261 (pub 2.0261)
+Gurobi 13.0.1:   tech:outlev = 0
+  lim:time = 600
+  tech:logfile = C:\Users\eduardosalaz\source\ocs\results\logs\audit_f1_pic_t5_0p02.log
+Gurobi 13.0.1: optimal solution; objective 2.130556605
+0 simplex iterations
+10 barrier iterations
+  theta=0.02: par(1/2/3)=0.02000/0.02001/0.02008  overshoot=+0.00008 (+0.41%)  max_dam=31  over_cap=11  gain=2.1317 (pub 2.1317)
+Gurobi 13.0.1:   tech:outlev = 0
+  lim:time = 600
+  tech:logfile = C:\Users\eduardosalaz\source\ocs\results\logs\audit_f1_pic_t5_0p03.log
+Gurobi 13.0.1: optimal solution; objective 2.279937343
+0 simplex iterations
+9 barrier iterations
+  theta=0.03: par(1/2/3)=0.03000/0.03000/0.03004  overshoot=+0.00004 (+0.12%)  max_dam=42  over_cap=8  gain=2.2803 (pub 2.2803)
+
+saved -> C:\Users\eduardosalaz\source\ocs\results\pic_t5\f1_leakage_audit.csv
+dataset   theta status  stage1_time  par_stage1  par_post_threshold  par_rounded  overshoot_abs  overshoot_rel_pct  overshoot_from_threshold  overshoot_from_rounding  dams_used  min_dams_needed  max_dam_use  dams_over_cap  excess_matings_over_cap  max_sire_use  gain_from_marginals  gain_published  gain_repro_diff
+ pic_t5 0.00500     ok      1.20000     0.00500             0.00500      0.00514        0.00014            2.78667                   0.00000                  0.00014         50               50            9             18                       42            10              1.61748         1.61748          0.00000
+ pic_t5 0.00750     ok      1.20000     0.00750             0.00750      0.00764        0.00014            1.88771                   0.00000                  0.00014         37               50           14             17                       61            13              1.77361         1.77361          0.00000
+ pic_t5 0.01000     ok      1.10000     0.01000             0.01000      0.00994       -0.00006           -0.56026                   0.00000                 -0.00006         34               50           17             16                       71            15              1.87312         1.87312         -0.00000
+ pic_t5 0.01500     ok      1.10000     0.01500             0.01500      0.01506        0.00006            0.40016                   0.00000                  0.00006         27               50           25             14                       84            20              2.02610         2.02610          0.00000
+ pic_t5 0.02000     ok      1.10000     0.02000             0.02001      0.02008        0.00008            0.40524                   0.00001                  0.00007         21               50           31             11                       98            25              2.13168         2.13168          0.00000
+ pic_t5 0.03000     ok      1.10000     0.03000             0.03000      0.03004        0.00004            0.12211                   0.00000                  0.00004         13               50           42              8                      117            33              2.28026         2.28026          0.00000
+loading C:\Users\eduardosalaz\source\ocs\data\pic_t5.npz
+  n=691  sires=215  dams=476  pop_mean=0.0000
+  N=150, kappa_d=3 (ENFORCED), theta sweep = [0.005, 0.0075, 0.01, 0.015, 0.02, 0.03]
+
+building F1 stage 1 capped (QCQP) once
+  setup time: 1.2s  (dam w_ub = 0.010000)
+
+--- F1-capped theta=0.005 ---
+Gurobi 13.0.1:   tech:outlev = 0
+  lim:time = 1800
+  tech:logfile = C:\Users\eduardosalaz\source\ocs\results\logs\pic_t5_f1_capped_sweep_0p005.log
+Gurobi 13.0.1: optimal solution; objective 1.549829524
+0 simplex iterations
+10 barrier iterations
+  stage1: 1.2s, sel sires=44 dams=73
+HiGHS 1.14.0:   tech:outlev = 0
+  lim:time = 1800
+  tech:logfile = C:\Users\eduardosalaz\source\ocs\results\logs\pic_t5_f1_capped_ma_0p005.log
+HiGHS 1.14.0: optimal solution; objective -12.68599535
+209 simplex iterations
+1 branching nodes
+  stage2: 1.0s
+  gain=1.5583  pair_a=-0.0846  parental=0.005188  sires=37  max_dam=3
+
+--- F1-capped theta=0.0075 ---
+Gurobi 13.0.1:   tech:outlev = 0
+  lim:time = 1800
+  tech:logfile = C:\Users\eduardosalaz\source\ocs\results\logs\pic_t5_f1_capped_sweep_0p0075.log
+Gurobi 13.0.1: optimal solution; objective 1.66671735
+0 simplex iterations
+9 barrier iterations
+  stage1: 1.1s, sel sires=30 dams=68
+HiGHS 1.14.0:   tech:outlev = 0
+  lim:time = 1800
+  tech:logfile = C:\Users\eduardosalaz\source\ocs\results\logs\pic_t5_f1_capped_ma_0p0075.log
+HiGHS 1.14.0: optimal solution; objective -12.04334255
+313 simplex iterations
+1 branching nodes
+  stage2: 1.0s
+  gain=1.6698  pair_a=-0.0803  parental=0.007613  sires=27  max_dam=3
+
+--- F1-capped theta=0.01 ---
+Gurobi 13.0.1:   tech:outlev = 0
+  lim:time = 1800
+  tech:logfile = C:\Users\eduardosalaz\source\ocs\results\logs\pic_t5_f1_capped_sweep_0p01.log
+Gurobi 13.0.1: optimal solution; objective 1.740051178
+0 simplex iterations
+9 barrier iterations
+  stage1: 1.1s, sel sires=24 dams=67
+HiGHS 1.14.0:   tech:outlev = 0
+  lim:time = 1800
+  tech:logfile = C:\Users\eduardosalaz\source\ocs\results\logs\pic_t5_f1_capped_ma_0p01.log
+HiGHS 1.14.0: optimal solution; objective -11.36448612
+215 simplex iterations
+1 branching nodes
+  stage2: 1.0s
+  gain=1.7430  pair_a=-0.0758  parental=0.010153  sires=24  max_dam=3
+
+--- F1-capped theta=0.015 ---
+Gurobi 13.0.1:   tech:outlev = 0
+  lim:time = 1800
+  tech:logfile = C:\Users\eduardosalaz\source\ocs\results\logs\pic_t5_f1_capped_sweep_0p015.log
+Gurobi 13.0.1: optimal solution; objective 1.829834824
+0 simplex iterations
+10 barrier iterations
+  stage1: 1.2s, sel sires=19 dams=56
+HiGHS 1.14.0:   tech:outlev = 0
+  lim:time = 1800
+  tech:logfile = C:\Users\eduardosalaz\source\ocs\results\logs\pic_t5_f1_capped_ma_0p015.log
+HiGHS 1.14.0: optimal solution; objective -10.3436254
+180 simplex iterations
+1 branching nodes
+  stage2: 1.0s
+  gain=1.8270  pair_a=-0.0690  parental=0.014815  sires=18  max_dam=3
+
+--- F1-capped theta=0.02 ---
+Gurobi 13.0.1:   tech:outlev = 0
+  lim:time = 1800
+  tech:logfile = C:\Users\eduardosalaz\source\ocs\results\logs\pic_t5_f1_capped_sweep_0p02.log
+Gurobi 13.0.1: optimal solution; objective 1.888491373
+0 simplex iterations
+10 barrier iterations
+  stage1: 1.1s, sel sires=14 dams=51
+HiGHS 1.14.0:   tech:outlev = 0
+  lim:time = 1800
+  tech:logfile = C:\Users\eduardosalaz\source\ocs\results\logs\pic_t5_f1_capped_ma_0p02.log
+HiGHS 1.14.0: optimal solution; objective -9.357830091
+136 simplex iterations
+1 branching nodes
+  stage2: 1.0s
+  gain=1.8902  pair_a=-0.0624  parental=0.020182  sires=13  max_dam=3
+
+--- F1-capped theta=0.03 ---
+Gurobi 13.0.1:   tech:outlev = 0
+  lim:time = 1800
+  tech:logfile = C:\Users\eduardosalaz\source\ocs\results\logs\pic_t5_f1_capped_sweep_0p03.log
+Gurobi 13.0.1: optimal solution; objective 1.96539721
+0 simplex iterations
+9 barrier iterations
+  stage1: 1.1s, sel sires=10 dams=51
+HiGHS 1.14.0:   tech:outlev = 0
+  lim:time = 1800
+  tech:logfile = C:\Users\eduardosalaz\source\ocs\results\logs\pic_t5_f1_capped_ma_0p03.log
+HiGHS 1.14.0: optimal solution; objective -8.03947049
+125 simplex iterations
+1 branching nodes
+  stage2: 1.0s
+  gain=1.9671  pair_a=-0.0536  parental=0.030277  sires=9  max_dam=3
+
+saved -> C:\Users\eduardosalaz\source\ocs\results\pic_t5\f1_capped_sweep.csv
+formulation  theta status  stage1_time  stage2_time  real_parental  stage1_obj_muTc  n_sel_sires  n_sel_dams  max_dam_use  kappa_d  total_matings  avg_pair_a  avg_offspring_F  avg_offspring_bv  genetic_gain  sires_used  max_sire_use  dams_used
+  F1-capped 0.0050 solved     1.186914     1.014804       0.005188         1.549830           37          65            3        3            150   -0.084573        -0.042287          1.558338      1.558338          37            12         65
+  F1-capped 0.0075 solved     1.143624     0.985541       0.007613         1.666717           27          62            3        3            150   -0.080289        -0.040144          1.669835      1.669835          27            16         62
+  F1-capped 0.0100 solved     1.136439     0.982856       0.010153         1.740051           24          58            3        3            150   -0.075763        -0.037882          1.743002      1.743002          24            21         58
+  F1-capped 0.0150 solved     1.155649     0.984280       0.014815         1.829835           18          55            3        3            150   -0.068958        -0.034479          1.827030      1.827030          18            30         55
+  F1-capped 0.0200 solved     1.099707     0.974087       0.020182         1.888491           13          51            3        3            150   -0.062386        -0.031193          1.890198      1.890198          13            39         51
+  F1-capped 0.0300 solved     1.117697     0.967999       0.030277         1.965397            9          51            3        3            150   -0.053596        -0.026798          1.967055      1.967055           9            54         51
+
+=== pic_t5 (N=150): 6 cells ===
+
+--- F3 matched: grid theta=0.005 -> theta_p=0.005188 (F1-capped gain 1.5583) ---
+Gurobi 13.0.1:   tech:outlev = 0
+  lim:time = 1800
+  tech:logfile = C:\Users\eduardosalaz\source\ocs\results\logs\pic_t5_f3_matched_0p005.log
+Gurobi 13.0.1: time limit, feasible solution; objective 232.4371621
+1.10148e+07 simplex iterations
+1.05148e+06 branching nodes
+absmipgap=3.88158, relmipgap=0.0166995
+  F3 gain=1.5496  F3-F1capped=-0.0088  parental=0.005188  sires=36  (1804.3s)  [limit]
+
+--- F3 matched: grid theta=0.0075 -> theta_p=0.007613 (F1-capped gain 1.6698) ---
+Gurobi 13.0.1:   tech:outlev = 0
+  lim:time = 1800
+  tech:logfile = C:\Users\eduardosalaz\source\ocs\results\logs\pic_t5_f3_matched_0p0075.log
+Gurobi 13.0.1: time limit, feasible solution; objective 250.2313051
+16021 simplex iterations
+142882 barrier iterations
+10738 branching nodes
+absmipgap=0.145317, relmipgap=0.00058073
+  F3 gain=1.6682  F3-F1capped=-0.0016  parental=0.007613  sires=27  (1802.1s)  [limit]
+
+--- F3 matched: grid theta=0.01 -> theta_p=0.010153 (F1-capped gain 1.7430) ---
+Gurobi 13.0.1:   tech:outlev = 0
+  lim:time = 1800
+  tech:logfile = C:\Users\eduardosalaz\source\ocs\results\logs\pic_t5_f3_matched_0p01.log
+Gurobi 13.0.1: time limit, feasible solution; objective 261.4125831
+14394 simplex iterations
+145327 barrier iterations
+10012 branching nodes
+absmipgap=0.103249, relmipgap=0.000394966
+  F3 gain=1.7428  F3-F1capped=-0.0003  parental=0.010153  sires=23  (1802.2s)  [limit]
+
+--- F3 matched: grid theta=0.015 -> theta_p=0.014815 (F1-capped gain 1.8270) ---
+Gurobi 13.0.1:   tech:outlev = 0
+  lim:time = 1800
+  tech:logfile = C:\Users\eduardosalaz\source\ocs\results\logs\pic_t5_f3_matched_0p015.log
+Gurobi 13.0.1: time limit, feasible solution; objective 274.05456
+9510 simplex iterations
+143261 barrier iterations
+10549 branching nodes
+absmipgap=0.0324844, relmipgap=0.000118533
+  F3 gain=1.8270  F3-F1capped=+0.0000  parental=0.014815  sires=18  (1802.1s)  [limit]
+
+--- F3 matched: grid theta=0.02 -> theta_p=0.020182 (F1-capped gain 1.8902) ---
+Gurobi 13.0.1:   tech:outlev = 0
+  lim:time = 1800
+  tech:logfile = C:\Users\eduardosalaz\source\ocs\results\logs\pic_t5_f3_matched_0p02.log
+Gurobi 13.0.1: optimal solution; objective 283.5144641
+7104 simplex iterations
+81282 barrier iterations
+6305 branching nodes
+absmipgap=0.0258043, relmipgap=9.10158e-05
+  F3 gain=1.8901  F3-F1capped=-0.0001  parental=0.020173  sires=13  (972.7s)  [solved]
+
+--- F3 matched: grid theta=0.03 -> theta_p=0.030277 (F1-capped gain 1.9671) ---
+Gurobi 13.0.1:   tech:outlev = 0
+  lim:time = 1800
+  tech:logfile = C:\Users\eduardosalaz\source\ocs\results\logs\pic_t5_f3_matched_0p03.log
+Gurobi 13.0.1: optimal solution; objective 295.0375953
+5999 simplex iterations
+20 barrier iterations
+2558 branching nodes
+absmipgap=0.0247622, relmipgap=8.39291e-05
+  F3 gain=1.9669  F3-F1capped=-0.0001  parental=0.030268  sires=9  (29.1s)  [solved]
+
+saved -> C:\Users\eduardosalaz\source\ocs\results\pic_t5\f3_matched_rerun.csv
+dataset  theta_grid  theta_matched status  solve_time  real_parental  f1_capped_gain  f3_gain  f3_minus_f1capped  total_matings  avg_pair_a  avg_offspring_F  avg_offspring_bv  sires_used  max_sire_use  dams_used
+ pic_t5      0.0050       0.005188  limit 1804.277975       0.005188        1.558338 1.549581      -8.756640e-03            150   -0.077125        -0.038563          1.549581          36            12         68
+ pic_t5      0.0075       0.007613  limit 1802.059344       0.007613        1.669835 1.668209      -1.626516e-03            150   -0.074441        -0.037220          1.668209          27            16         62
+ pic_t5      0.0100       0.010153  limit 1802.201409       0.010153        1.743002 1.742751      -2.512613e-04            150   -0.067958        -0.033979          1.742751          23            21         58
+ pic_t5      0.0150       0.014815  limit 1802.145558       0.014815        1.827030 1.827030       2.220446e-16            150   -0.058636        -0.029318          1.827030          18            30         55
+ pic_t5      0.0200       0.020182 solved  972.700909       0.020173        1.890198 1.890096      -1.016258e-04            150   -0.046271        -0.023135          1.890096          13            39         51
+ pic_t5      0.0300       0.030277 solved   29.106807       0.030268        1.967055 1.966917      -1.380162e-04            150   -0.038733        -0.019367          1.966917           9            54         50
+
+=== pic_t5 (N=150) ===
+Gurobi 13.0.1:   tech:outlev = 0
+  lim:time = 600
+  tech:logfile = C:\Users\eduardosalaz\source\ocs\results\logs\pic_t5_pairset_stage1_0p005.log
+Gurobi 13.0.1: optimal solution; objective 1.549829524
+0 simplex iterations
+10 barrier iterations
+HiGHS 1.14.0:   tech:outlev = 0
+HiGHS 1.14.0: optimal solution; objective -12.68599535
+209 simplex iterations
+1 branching nodes
+[WARNING] 
+	presolve, constraint Sire_Matings['i2744']:
+		no variables, but lower bound = 1, upper = 1
+	presolve, constraint Sire_Matings['i2980']:
+		no variables, but lower bound = 1, upper = 1
+	presolve, constraint Sire_Matings['i3887']:
+		no variables, but lower bound = 3, upper = 3
+	presolve, constraint Sire_Matings['i4845']:
+		no variables, but lower bound = 3, upper = 3
+	presolve, constraint Sire_Matings['i4917']:
+		no variables, but lower bound = 1, upper = 1
+	10 presolve messages suppressed.
+  theta=0.005: off-frontier matings=31/150  stranded_dams=0  sparse marginals INFEASIBLE
+Gurobi 13.0.1:   tech:outlev = 0
+  lim:time = 600
+  tech:logfile = C:\Users\eduardosalaz\source\ocs\results\logs\pic_t5_pairset_stage1_0p0075.log
+Gurobi 13.0.1: optimal solution; objective 1.66671735
+0 simplex iterations
+9 barrier iterations
+HiGHS 1.14.0:   tech:outlev = 0
+HiGHS 1.14.0: optimal solution; objective -12.04334255
+313 simplex iterations
+1 branching nodes
+[WARNING] 
+	presolve, constraint Sire_Matings['i4845']:
+		no variables, but lower bound = 1, upper = 1
+	presolve, constraint Sire_Matings['i4845']:
+		all variables eliminated, but lower bound = 1 > 0
+	presolve: constraint Dam_Matings['i5135'] cannot hold:
+		body <= -2 cannot be >= 0; difference = -2
+	presolve: constraint Dam_Matings['i4528'] cannot hold:
+		body <= -1 cannot be >= 0; difference = -1
+	presolve: constraint Dam_Matings['i2750'] cannot hold:
+		body <= -2 cannot be >= 0; difference = -2
+	2 presolve messages suppressed.
+  theta=0.0075: off-frontier matings=18/150  stranded_dams=0  sparse marginals INFEASIBLE
+Gurobi 13.0.1:   tech:outlev = 0
+  lim:time = 600
+  tech:logfile = C:\Users\eduardosalaz\source\ocs\results\logs\pic_t5_pairset_stage1_0p01.log
+Gurobi 13.0.1: optimal solution; objective 1.740051178
+0 simplex iterations
+9 barrier iterations
+HiGHS 1.14.0:   tech:outlev = 0
+HiGHS 1.14.0: optimal solution; objective -11.36448612
+215 simplex iterations
+1 branching nodes
+[WARNING] 
+	presolve: constraint Dam_Matings['i2750'] cannot hold:
+		body <= -1 cannot be >= 0; difference = -1
+  theta=0.01: off-frontier matings=7/150  stranded_dams=0  sparse marginals INFEASIBLE
+Gurobi 13.0.1:   tech:outlev = 0
+  lim:time = 600
+  tech:logfile = C:\Users\eduardosalaz\source\ocs\results\logs\pic_t5_pairset_stage1_0p015.log
+Gurobi 13.0.1: optimal solution; objective 1.829834824
+0 simplex iterations
+10 barrier iterations
+HiGHS 1.14.0:   tech:outlev = 0
+HiGHS 1.14.0: optimal solution; objective -10.3436254
+180 simplex iterations
+1 branching nodes
+HiGHS 1.14.0:   tech:outlev = 0
+HiGHS 1.14.0: optimal solution; objective -10.34056717
+79 simplex iterations
+0 barrier iterations
+  theta=0.015: off-frontier matings=2/150  stranded_dams=0  sparse marginals FEASIBLE  min_pair_a=-0.0689
+Gurobi 13.0.1:   tech:outlev = 0
+  lim:time = 600
+  tech:logfile = C:\Users\eduardosalaz\source\ocs\results\logs\pic_t5_pairset_stage1_0p02.log
+Gurobi 13.0.1: optimal solution; objective 1.888491373
+0 simplex iterations
+10 barrier iterations
+HiGHS 1.14.0:   tech:outlev = 0
+HiGHS 1.14.0: optimal solution; objective -9.357830091
+136 simplex iterations
+1 branching nodes
+[WARNING] 
+	presolve: constraint Sire_Matings['i2601'] cannot hold:
+		body >= 10 cannot be <= 9; difference = 1
+  theta=0.02: off-frontier matings=4/150  stranded_dams=0  sparse marginals INFEASIBLE
+Gurobi 13.0.1:   tech:outlev = 0
+  lim:time = 600
+  tech:logfile = C:\Users\eduardosalaz\source\ocs\results\logs\pic_t5_pairset_stage1_0p03.log
+Gurobi 13.0.1: optimal solution; objective 1.96539721
+0 simplex iterations
+9 barrier iterations
+HiGHS 1.14.0:   tech:outlev = 0
+HiGHS 1.14.0: optimal solution; objective -8.03947049
+125 simplex iterations
+1 branching nodes
+HiGHS 1.14.0:   tech:outlev = 0
+HiGHS 1.14.0: optimal solution; objective -8.012428541
+69 simplex iterations
+0 barrier iterations
+  theta=0.03: off-frontier matings=3/150  stranded_dams=0  sparse marginals FEASIBLE  min_pair_a=-0.0534
+
+saved -> C:\Users\eduardosalaz\source\ocs\results\pic_t5\pairset_restriction_audit.csv
+dataset  theta  n_sel_sires  n_sel_dams  allowed_pairs  full_grid_pairs  stranded_dams  plan_matings_off_frontier  plan_share_off_frontier  sparse_marginals_feasible  min_pair_a_sparse  f1_capped_gain  stage1_time
+ pic_t5 0.0050           37          65            294             2405              0                         31                 0.206667                      False                NaN        1.558338          2.4
+ pic_t5 0.0075           27          62            261             1674              0                         18                 0.120000                      False                NaN        1.669835          2.3
+ pic_t5 0.0100           24          58            243             1392              0                          7                 0.046667                      False                NaN        1.743002          2.4
+ pic_t5 0.0150           18          55            199              990              0                          2                 0.013333                       True          -0.068937        1.827030          3.4
+ pic_t5 0.0200           13          51            179              663              0                          4                 0.026667                      False                NaN        1.890198          2.3
+ pic_t5 0.0300            9          51            152              459              0                          3                 0.020000                       True          -0.053416        1.967055          3.2
+loading C:\Users\eduardosalaz\source\ocs\data\pic_t5.npz
+  n=691  sires=215  dams=476  pairs=102,340
+  pareto-preprocessed pairs: 3,184 (3.11%)
+  using N=150, kappa_d=3
+
+======================================================================
+F2-sparse sweep over c_bar_o
+======================================================================
+building F2-sparse model (one-time setup)
+  setup: 0.0s
+
+--- F2-sparse c_bar_o=-0.15 ---
+Gurobi 13.0.1:   tech:outlev = 0
+  lim:time = 1800
+  tech:logfile = C:\Users\eduardosalaz\source\ocs\results\logs\pic_t5_f2_sweep_n0p15.log
+Gurobi 13.0.1: optimal solution; objective 93.15640063
+570 simplex iterations
+1 branching node
+absmipgap=0.0042216, relmipgap=4.53173e-05
+  gain=0.6210  pair_a=-0.1500  sires=34  (0.1s)
+
+--- F2-sparse c_bar_o=-0.12 ---
+Gurobi 13.0.1:   tech:outlev = 0
+  lim:time = 1800
+  tech:logfile = C:\Users\eduardosalaz\source\ocs\results\logs\pic_t5_f2_sweep_n0p12.log
+Gurobi 13.0.1: optimal solution; objective 210.4201787
+504 simplex iterations
+1 branching node
+absmipgap=0.0166689, relmipgap=7.92173e-05
+  gain=1.4028  pair_a=-0.1200  sires=25  (0.1s)
+
+--- F2-sparse c_bar_o=-0.1 ---
+Gurobi 13.0.1:   tech:outlev = 0
+  lim:time = 1800
+  tech:logfile = C:\Users\eduardosalaz\source\ocs\results\logs\pic_t5_f2_sweep_n0p1.log
+Gurobi 13.0.1: optimal solution; objective 252.9709197
+471 simplex iterations
+1 branching node
+absmipgap=0.018921, relmipgap=7.47953e-05
+  gain=1.6865  pair_a=-0.1000  sires=18  (0.1s)
+
+--- F2-sparse c_bar_o=-0.07 ---
+Gurobi 13.0.1:   tech:outlev = 0
+  lim:time = 1800
+  tech:logfile = C:\Users\eduardosalaz\source\ocs\results\logs\pic_t5_f2_sweep_n0p07.log
+Gurobi 13.0.1: optimal solution; objective 290.7922442
+449 simplex iterations
+1 branching node
+absmipgap=0.0202141, relmipgap=6.95138e-05
+  gain=1.9386  pair_a=-0.0700  sires=10  (0.1s)
+
+--- F2-sparse c_bar_o=-0.04 ---
+Gurobi 13.0.1:   tech:outlev = 0
+  lim:time = 1800
+  tech:logfile = C:\Users\eduardosalaz\source\ocs\results\logs\pic_t5_f2_sweep_n0p04.log
+Gurobi 13.0.1: optimal solution; objective 314.1245751
+426 simplex iterations
+1 branching node
+absmipgap=0.00326932, relmipgap=1.04077e-05
+  gain=2.0942  pair_a=-0.0400  sires=5  (0.1s)
+
+--- F2-sparse c_bar_o=0.0 ---
+Gurobi 13.0.1:   tech:outlev = 0
+  lim:time = 1800
+  tech:logfile = C:\Users\eduardosalaz\source\ocs\results\logs\pic_t5_f2_sweep_0p0.log
+Gurobi 13.0.1: optimal solution; objective 328.0774037
+412 simplex iterations
+1 branching node
+absmipgap=5.68434e-14, relmipgap=0
+  gain=2.1872  pair_a=-0.0062  sires=1  (0.1s)
+
+======================================================================
+F3-sparse sweep over theta_p
+======================================================================
+building F3-sparse model (one-time setup)
+  setup: 1.2s
+
+saved -> C:\Users\eduardosalaz\source\ocs\results\pic_t5\pareto_sweep.csv
+formulation  param status  solve_time  total_matings  avg_pair_a  avg_offspring_F  avg_offspring_bv  genetic_gain  sires_used  max_sire_use  dams_used
+  F2-sparse  -0.15 solved    0.119558            150   -0.150000        -0.075000          0.621043      0.621043          34            22         52
+  F2-sparse  -0.12 solved    0.104001            150   -0.120000        -0.060000          1.402801      1.402801          25            24         51
+  F2-sparse  -0.10 solved    0.067516            150   -0.100004        -0.050002          1.686473      1.686473          18            38         51
+  F2-sparse  -0.07 solved    0.074003            150   -0.070010        -0.035005          1.938615      1.938615          10            68         50
+  F2-sparse  -0.04 solved    0.059549            150   -0.040004        -0.020002          2.094164      2.094164           5           115         51
+  F2-sparse   0.00 solved    0.052484            150   -0.006212        -0.003106          2.187183      2.187183           1           150         50
+
+building Pareto plot
+saved plot -> C:\Users\eduardosalaz\source\ocs\results\pic_t5\pareto_sweep.png

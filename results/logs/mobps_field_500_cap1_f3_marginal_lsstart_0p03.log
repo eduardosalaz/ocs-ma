@@ -1,0 +1,93 @@
+
+Gurobi 13.0.1 (win64) logging started Wed Nov 18 22:29:42 2026
+
+Set parameter LogFile to value "C:\Users\eduardosalaz\source\ocs\results\logs\mobps_field_500_cap1_f3_marginal_lsstart_0p03.log"
+Set parameter OutputFlag to value 1
+Set parameter InfUnbdInfo to value 1
+Gurobi Optimizer version 13.0.1 build v13.0.1rc0 (win64 - Windows 10.0 (19045.2))
+
+CPU model: AMD Ryzen 9 7940HS w/ Radeon 780M Graphics, instruction set [SSE2|AVX|AVX2|AVX512]
+Thread count: 8 physical cores, 16 logical processors, using up to 8 threads
+
+Non-default parameters:
+TimeLimit  300
+MIPGap  1e-06
+InfUnbdInfo  1
+LogToConsole  0
+MIQCPMethod  0
+Threads  8
+
+Optimize a model with 1 rows, 501 columns and 500 nonzeros (Max)
+Model fingerprint: 0xdd44443f
+Model has 501 linear objective coefficients
+Model has 1 quadratic constraint
+Variable types: 1 continuous, 500 integer (0 binary)
+Coefficient statistics:
+  Matrix range     [1e+00, 1e+00]
+  QMatrix range    [1e-07, 1e+00]
+  QLMatrix range   [4e-03, 5e+00]
+  Objective range  [6e-04, 1e+00]
+  Bounds range     [1e+01, 5e+02]
+  RHS range        [5e+02, 5e+02]
+  QRHS range       [6e+04, 6e+04]
+
+Loaded user MIP start with objective 533.862
+
+Presolve removed 0 rows and 1 columns
+Presolve time: 0.07s
+Presolved: 1 rows, 500 columns, 500 nonzeros
+Presolved model has 1 quadratic constraint(s)
+Variable types: 0 continuous, 500 integer (0 binary)
+Root relaxation presolve time: 0.14s
+Root relaxation presolved: 503 rows, 1002 columns, 126753 nonzeros
+Root relaxation presolved model has 1 second-order cone constraint
+Root barrier log...
+
+Ordering time: 0.01s
+
+Barrier statistics:
+ AA' NZ     : 1.263e+05
+ Factor NZ  : 1.268e+05 (roughly 2 MB of memory)
+ Factor Ops : 4.255e+07 (less than 1 second per iteration)
+ Threads    : 8
+
+                  Objective                Residual
+Iter       Primal          Dual         Primal    Dual     Compl     Time
+   0   3.53078402e+05 -1.16772598e+01  3.81e+06 1.04e+01  2.63e+04     0s
+   1   4.80294065e+04 -8.70124867e+03  5.31e+05 1.40e+00  3.67e+03     0s
+   2   6.79847652e+03 -6.35245589e+03  8.49e+04 4.32e-01  5.95e+02     0s
+   3   4.56591020e+02 -6.75997443e+03  3.45e+03 2.92e-01  2.57e+01     0s
+   4   3.31664697e+01  1.28365000e+03  3.79e-03 3.21e-07  8.33e-01     0s
+   5   2.26458392e+02  6.14339166e+02  3.65e-08 9.99e-08  2.58e-01     0s
+   6   4.77549230e+02  5.73048556e+02  5.29e-10 1.28e-12  6.36e-02     0s
+   7   5.27659142e+02  5.50344391e+02  4.49e-10 1.33e-11  1.51e-02     0s
+   8   5.26885966e+02  5.38024095e+02  2.01e-06 6.83e-10  7.42e-03     0s
+   9   5.31039944e+02  5.34389741e+02  9.78e-11 2.79e-11  2.23e-03     0s
+  10   5.33761155e+02  5.33906797e+02  6.76e-10 6.20e-12  9.70e-05     0s
+  11   5.33852326e+02  5.33880291e+02  9.30e-09 1.67e-10  1.86e-05     0s
+  12   5.33868041e+02  5.33868138e+02  7.13e-10 9.37e-12  6.50e-08     0s
+
+Barrier solved model in 12 iterations and 0.33 seconds (0.33 work units)
+Optimal objective 5.33868041e+02
+
+
+Root relaxation: objective 5.338680e+02, 0 iterations, 0.24 seconds (0.30 work units)
+
+    Nodes    |    Current Node    |     Objective Bounds      |     Work
+ Expl Unexpl |  Obj  Depth IntInf | Incumbent    BestBd   Gap | It/Node Time
+
+     0     0  533.86804    0   11  533.86211  533.86804  0.00%     -    0s
+     0     0  533.86795    0    5  533.86211  533.86795  0.00%     -    2s
+     0     2  533.86795    0    7  533.86211  533.86795  0.00%     -    2s
+    15    10  533.86791    5    5  533.86211  533.86791  0.00%   0.0    5s
+    66    30  533.86755    9    5  533.86211  533.86756  0.00%   0.0   10s
+   138    15  533.86341   14    3  533.86211  533.86749  0.00%   0.0   16s
+   192     3  533.86281   16    5  533.86211  533.86281  0.00%   0.0   20s
+
+Explored 199 nodes (0 simplex iterations) in 20.88 seconds (68.30 work units)
+Thread count was 8 (of 16 available processors)
+
+Solution count 1: 533.862 
+
+Optimal solution found (tolerance 1.00e-06)
+Best objective 5.338621078136e+02, best bound 5.338621078136e+02, gap 0.0000%

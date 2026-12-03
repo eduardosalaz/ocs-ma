@@ -1,0 +1,51 @@
+
+Gurobi 13.0.1 (win64) logging started Thu Apr 30 17:48:28 2026
+
+Set parameter LogFile to value "C:\Users\eduardosalaz\source\ocs\results\logs\mobps_field_500_f4_500_3_0p01_n0p05.log"
+Set parameter OutputFlag to value 1
+Set parameter InfUnbdInfo to value 1
+Gurobi Optimizer version 13.0.1 build v13.0.1rc0 (win64 - Windows 10.0 (19045.2))
+
+CPU model: AMD Ryzen 9 7940HS w/ Radeon 780M Graphics, instruction set [SSE2|AVX|AVX2|AVX512]
+Thread count: 8 physical cores, 16 logical processors, using up to 16 threads
+
+Non-default parameters:
+TimeLimit  1800
+InfUnbdInfo  1
+LogToConsole  0
+
+Optimize a model with 1423 rows, 4312 columns and 18812 nonzeros (Max)
+Model fingerprint: 0x7d238739
+Model has 3392 linear objective coefficients
+Model has 1 quadratic constraint
+Variable types: 920 continuous, 3392 integer (0 binary)
+Coefficient statistics:
+  Matrix range     [4e-08, 1e+00]
+  QMatrix range    [5e-08, 6e-01]
+  Objective range  [1e+02, 1e+02]
+  Bounds range     [3e+00, 3e+00]
+  RHS range        [5e-02, 5e+02]
+  QRHS range       [1e-02, 1e-02]
+
+Presolve removed 501 rows and 0 columns
+Presolve time: 0.21s
+Presolved: 922 rows, 4312 columns, 12570 nonzeros
+Presolved model has 1 quadratic constraint(s)
+Variable types: 920 continuous, 3392 integer (0 binary)
+
+Root relaxation: objective 5.163231e+04, 104 iterations, 0.00 seconds (0.00 work units)
+
+    Nodes    |    Current Node    |     Objective Bounds      |     Work
+ Expl Unexpl |  Obj  Depth IntInf | Incumbent    BestBd   Gap | It/Node Time
+
+     0     0 51632.3054    0    2          - 51632.3054      -     -    0s
+     0     0 51632.3051    0    2          - 51632.3051      -     -    1s
+H    0     0                    51632.157347 51632.3051  0.00%     -    5s
+
+Explored 1 nodes (104 simplex iterations) in 5.76 seconds (4.28 work units)
+Thread count was 16 (of 16 available processors)
+
+Solution count 1: 51632.2 
+
+Optimal solution found (tolerance 1.00e-04)
+Best objective 5.163215734658e+04, best bound 5.163230512396e+04, gap 0.0003%

@@ -1,0 +1,53 @@
+
+Gurobi 13.0.1 (win64) logging started Wed Nov 18 23:04:44 2026
+
+Set parameter LogFile to value "C:\Users\eduardosalaz\source\ocs\results\logs\mobps_smallprog_s303_k1n75_localsearch_stage1_0p03.log"
+Set parameter OutputFlag to value 1
+Set parameter InfUnbdInfo to value 1
+Gurobi Optimizer version 13.0.1 build v13.0.1rc0 (win64 - Windows 10.0 (19045.2))
+
+CPU model: AMD Ryzen 9 7940HS w/ Radeon 780M Graphics, instruction set [SSE2|AVX|AVX2|AVX512]
+Thread count: 8 physical cores, 16 logical processors, using up to 16 threads
+
+Non-default parameters:
+TimeLimit  600
+InfUnbdInfo  1
+LogToConsole  0
+
+Optimize a model with 2 rows, 100 columns and 100 nonzeros (Max)
+Model has 100 linear objective coefficients
+Model has 1 quadratic constraint
+Coefficient statistics:
+  Matrix range     [1e+00, 1e+00]
+  QMatrix range    [1e-05, 1e+00]
+  Objective range  [1e+02, 1e+02]
+  Bounds range     [7e-03, 5e-01]
+  RHS range        [5e-01, 5e-01]
+  QRHS range       [6e-02, 6e-02]
+
+Presolve time: 0.01s
+Presolved: 101 rows, 200 columns, 5248 nonzeros
+Presolved model has 1 second-order cone constraint
+Ordering time: 0.00s
+
+Barrier statistics:
+ AA' NZ     : 5.026e+03
+ Factor NZ  : 5.151e+03
+ Factor Ops : 3.486e+05 (less than 1 second per iteration)
+ Threads    : 1
+
+                  Objective                Residual
+Iter       Primal          Dual         Primal    Dual     Compl     Time
+   0   1.14317562e+03  1.05844499e+02  7.50e+00 1.21e+00  2.87e-01     0s
+   1   1.35036574e+02  1.06923024e+02  2.23e-01 1.26e-02  1.70e-02     0s
+   2   1.04178713e+02  1.04629801e+02  6.89e-04 1.48e-03  1.86e-03     0s
+   3   1.04450097e+02  1.04797411e+02  7.17e-05 1.22e-06  1.19e-03     0s
+   4   1.04498045e+02  1.04558502e+02  2.13e-05 1.34e-12  2.12e-04     0s
+   5   1.04526842e+02  1.04537681e+02  1.08e-06 3.42e-13  3.67e-05     0s
+   6   1.04531897e+02  1.04532193e+02  1.01e-08 1.63e-13  9.90e-07     0s
+   7   1.04531930e+02  1.04531931e+02  1.02e-10 1.26e-12  4.49e-09     0s
+
+Barrier solved model in 7 iterations and 0.01 seconds (0.01 work units)
+Optimal objective 1.04531930e+02
+
+Warning: to get QCP duals, please set parameter QCPDual to 1

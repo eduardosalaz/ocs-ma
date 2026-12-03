@@ -1,0 +1,97 @@
+
+Gurobi 13.0.1 (win64) logging started Fri Nov 20 01:52:46 2026
+
+Set parameter LogFile to value "C:\Users\eduardosalaz\source\ocs\results\logs\pic_sub_s303_k1n75_relaxation_nominal_0p01.log"
+Set parameter OutputFlag to value 1
+Set parameter InfUnbdInfo to value 1
+Gurobi Optimizer version 13.0.1 build v13.0.1rc0 (win64 - Windows 10.0 (19045.2))
+
+CPU model: AMD Ryzen 9 7940HS w/ Radeon 780M Graphics, instruction set [SSE2|AVX|AVX2|AVX512]
+Thread count: 8 physical cores, 16 logical processors, using up to 16 threads
+
+Non-default parameters:
+TimeLimit  900
+BarQCPConvTol  1e-10
+InfUnbdInfo  1
+LogToConsole  0
+QCPDual  1
+
+Optimize a model with 2 rows, 100 columns and 100 nonzeros (Max)
+Model has 100 linear objective coefficients
+Model has 1 quadratic constraint
+Coefficient statistics:
+  Matrix range     [1e+00, 1e+00]
+  QMatrix range    [3e-05, 1e+00]
+  Objective range  [3e-02, 3e+00]
+  Bounds range     [7e-03, 5e-01]
+  RHS range        [5e-01, 5e-01]
+  QRHS range       [2e-02, 2e-02]
+
+Presolve time: 0.01s
+Presolved: 101 rows, 200 columns, 5248 nonzeros
+Presolved model has 1 second-order cone constraint
+Ordering time: 0.00s
+
+Barrier statistics:
+ AA' NZ     : 5.026e+03
+ Factor NZ  : 5.151e+03
+ Factor Ops : 3.486e+05 (less than 1 second per iteration)
+ Threads    : 1
+
+                  Objective                Residual
+Iter       Primal          Dual         Primal    Dual     Compl     Time
+   0  -1.27626291e-01  8.61749250e-01  7.50e+00 2.45e+00  2.01e-01     0s
+   1  -5.65104180e-02  2.09133791e+00  6.43e-02 2.42e-14  8.61e-03     0s
+   2   1.64967089e-01  7.79169093e-01  2.11e-03 9.88e-15  2.08e-03     0s
+   3   3.68292350e-01  5.91423029e-01  6.04e-04 5.77e-15  7.58e-04     0s
+   4   4.13772491e-01  4.66077023e-01  2.02e-05 3.06e-14  1.74e-04     0s
+   5   4.24084249e-01  4.41699962e-01  8.86e-07 3.51e-14  5.86e-05     0s
+   6   4.34677394e-01  4.35145771e-01  1.72e-08 1.29e-14  1.56e-06     0s
+   7   4.34917896e-01  4.34959617e-01  1.31e-09 2.46e-12  1.39e-07     0s
+   8   4.34939002e-01  4.34939704e-01  2.06e-11 1.25e-11  2.33e-09     0s
+   9   4.34939349e-01  4.34939362e-01  4.18e-13 3.50e-10  4.24e-11     0s
+  10   4.34939356e-01  4.34939356e-01  8.51e-13 3.54e-10  1.94e-13     0s
+
+Barrier solved model in 10 iterations and 0.01 seconds (0.01 work units)
+Optimal objective 4.34939356e-01
+
+Solving KKT system to obtain QCP duals...
+
+Optimize a model with 3 rows, 100 columns and 200 nonzeros (Max)
+Model fingerprint: 0xb96ab050
+Model has 100 linear objective coefficients and an objective constant of 3.1403385274041073e-02
+Coefficient statistics:
+  Matrix range     [2e-04, 1e+00]
+  Objective range  [1e-02, 3e+00]
+  QObjective range [2e+00, 2e+00]
+  Bounds range     [7e-03, 5e-01]
+  RHS range        [4e-02, 5e-01]
+
+Presolve removed 1 rows and 75 columns
+Presolve time: 0.01s
+Presolved: 2 rows, 25 columns, 50 nonzeros
+Ordering time: 0.00s
+
+Barrier statistics:
+ AA' NZ     : 1.000e+00
+ Factor NZ  : 3.000e+00
+ Factor Ops : 5.000e+00 (less than 1 second per iteration)
+ Threads    : 1
+
+                  Objective                Residual
+Iter       Primal          Dual         Primal    Dual     Compl     Time
+   0  -6.25518213e+06  6.25050006e+06  2.50e+04 0.00e+00  2.60e+05     0s
+   1  -2.95018309e+04  2.94666086e+04  1.55e+03 0.00e+00  1.63e+04     0s
+   2  -1.10620381e+00  6.08194683e+02  1.45e+00 0.00e+00  2.71e+01     0s
+   3  -3.81260780e-01  1.90564623e+02  1.45e-06 0.00e+00  3.74e+00     0s
+   4  -3.78051849e-01  9.88849685e-01  8.19e-09 0.00e+00  2.68e-02     0s
+   5   3.93269271e-01  7.28242221e-01  8.92e-11 0.00e+00  6.57e-03     0s
+   6   3.86822079e-01  4.69672348e-01  8.88e-16 2.95e-16  1.62e-03     0s
+   7   4.29904413e-01  4.37493878e-01  2.22e-16 1.20e-16  1.49e-04     0s
+   8   4.34888904e-01  4.34958515e-01  2.22e-16 1.11e-16  1.36e-06     0s
+   9   4.34939301e-01  4.34939380e-01  2.22e-16 1.95e-16  1.55e-09     0s
+  10   4.34939356e-01  4.34939356e-01  1.67e-16 1.11e-16  1.55e-12     0s
+
+Barrier solved model in 10 iterations and 0.01 seconds (0.01 work units)
+Optimal objective 4.34939356e-01
+

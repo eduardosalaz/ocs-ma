@@ -1,0 +1,46 @@
+
+Gurobi 13.0.1 (win64) logging started Thu Apr 30 19:36:16 2026
+
+Set parameter LogFile to value "C:\Users\eduardosalaz\source\ocs\results\logs\preproc_validate_sparse_10.log"
+Set parameter OutputFlag to value 1
+Set parameter InfUnbdInfo to value 1
+Gurobi Optimizer version 13.0.1 build v13.0.1rc0 (win64 - Windows 10.0 (19045.2))
+
+CPU model: AMD Ryzen 9 7940HS w/ Radeon 780M Graphics, instruction set [SSE2|AVX|AVX2|AVX512]
+Thread count: 8 physical cores, 16 logical processors, using up to 16 threads
+
+Non-default parameters:
+TimeLimit  1200
+InfUnbdInfo  1
+LogToConsole  0
+
+Optimize a model with 2113 rows, 14398 columns and 56613 nonzeros (Max)
+Model fingerprint: 0x6e80dd56
+Model has 14398 linear objective coefficients
+Variable types: 0 continuous, 14398 integer (0 binary)
+Coefficient statistics:
+  Matrix range     [3e-07, 1e+00]
+  Objective range  [2e+00, 4e+01]
+  Bounds range     [3e+00, 3e+00]
+  RHS range        [1e-01, 2e+02]
+
+Found heuristic solution: objective 3493.2106365
+Presolve time: 0.06s
+Presolved: 2113 rows, 14398 columns, 56613 nonzeros
+Variable types: 0 continuous, 14398 integer (0 binary)
+
+Root relaxation: objective 5.044753e+03, 3371 iterations, 0.26 seconds (0.37 work units)
+
+    Nodes    |    Current Node    |     Objective Bounds      |     Work
+ Expl Unexpl |  Obj  Depth IntInf | Incumbent    BestBd   Gap | It/Node Time
+
+     0     0 5044.75343    0    8 3493.21064 5044.75343  44.4%     -    0s
+H    0     0                    5044.4680056 5044.75343  0.01%     -    0s
+
+Explored 1 nodes (3371 simplex iterations) in 0.37 seconds (0.42 work units)
+Thread count was 16 (of 16 available processors)
+
+Solution count 2: 5044.47 3493.21 
+
+Optimal solution found (tolerance 1.00e-04)
+Best objective 5.044468005617e+03, best bound 5.044753425060e+03, gap 0.0057%

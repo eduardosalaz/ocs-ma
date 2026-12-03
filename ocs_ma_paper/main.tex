@@ -1,0 +1,65 @@
+% =============================================================================
+% How much genetic gain is lost by rounding optimum contributions to whole matings?
+%
+% Journal of Animal Breeding and Genetics (Wiley, free-format submission).
+% The article and its Supporting Information cross-reference each other
+% through xr, so compile in this order:
+%   latexmk -pdf main.tex
+%   latexmk -pdf supporting_information.tex
+%   latexmk -pdf -g main.tex
+%   latexmk -pdf -g supporting_information.tex
+% Table rows and the numbers quoted in the text are generated from the
+% result files by scripts/analysis/make_main_tables.py and
+% scripts/analysis/make_si_tables.py (generated/*.tex).
+% Earlier, longer versions of the manuscript are kept in archive_v1/.
+% =============================================================================
+\documentclass[11pt,a4paper]{article}
+
+\newif\ifjabg
+\jabgtrue
+\newif\ifgsesubmit
+\gsesubmitfalse
+\newif\iflinenumbers
+\linenumberstrue
+
+\input{preamble}
+\usepackage{xr}
+\externaldocument[SI-]{supporting_information}
+% reference to a numbered item of the Supporting Information
+\newcommand{\sref}[1]{\ref*{SI-#1}}
+\input{generated/numbers}
+\input{generated/si_numbers}
+\input{generated/r5_numbers}
+% expandable include, needed for table rows that begin with \multicolumn
+\makeatletter\newcommand{\rawinput}[1]{\@@input #1.tex }\makeatother
+
+\begin{document}
+
+\input{00_frontmatter}
+
+\input{01_introduction}
+\input{02_methods_main}
+\input{03_results_main}
+\input{04_discussion_main}
+\input{05_conclusions_main}
+\input{06_declarations}
+
+\section*{Supporting Information}
+Additional supporting information may be found online in the Supporting
+Information section at the end of the article: the budget search and
+the local search (Section~\sref{si:search}), the mate-allocation stage
+of GOCSMA (\sref{si:gocsma}), the proofs, the relaxation bound, solver settings
+and validation (\sref{si:impl}), the PIC candidate set (\sref{si:pic}), the
+per-budget values behind \Cref{tab:m:stated,tab:m:summary}
+(\sref{si:stated}), the values behind \Cref{fig:nsweep,fig:floor,fig:fsdesign} and
+the replicate populations (\sref{si:nsweep}), one mating per dam and a
+limit per sire (\sref{si:k1}), the small candidate sets
+(\sref{si:small}), the bound that uses the integer structure
+(\sref{si:reduced}), the uncapped control
+(\sref{si:unbounded}), the mate-relationship model (\sref{si:f2}) and
+the mating design at fixed mating counts (\sref{si:design}).
+
+\bibliographystyle{apalike}
+\bibliography{references}
+
+\end{document}

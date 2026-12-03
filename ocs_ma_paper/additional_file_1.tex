@@ -1,0 +1,31 @@
+% =============================================================================
+% Additional file 1: Supplementary tables S1-S6 (GSE requires supplementary
+% material as separate "Additional files"). Compile AFTER main.tex so that
+% cross-references into the main text resolve through main.aux (xr):
+%   pdflatex main && bibtex main && pdflatex main && pdflatex main
+%   pdflatex additional_file_1 && pdflatex additional_file_1
+% =============================================================================
+\documentclass[11pt,a4paper]{article}
+\newif\ifjabg
+\jabgfalse
+\newif\ifgsesubmit
+\gsesubmitfalse            % plain layout for the additional file
+\newif\iflinenumbers
+\linenumbersfalse
+\input{preamble}
+\usepackage{xr}
+\externaldocument{main}
+
+\begin{document}
+\begin{center}
+  {\large\bfseries Additional file 1}\\[0.5ex]
+  Supplementary tables S1--S12, figure S1 and text S1--S9 for\\
+  \emph{Constraint leakage in sequential optimum contribution selection:
+  an audit via joint mate-allocation formulations}\\[0.5ex]
+  Salazar-Trevi\~no and G\'omez-Rocha
+\end{center}
+\bigskip
+
+\input{07_supplementary}
+
+\end{document}

@@ -1,0 +1,139 @@
+% =============================================================================
+% Packages
+% =============================================================================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{microtype}
+\usepackage{setspace}
+\ifgsesubmit
+  \doublespacing          % GSE: double line spacing
+\else\ifjabg
+  \doublespacing          % JABG free format: double spacing helps reviewers
+\else
+  \onehalfspacing
+\fi\fi
+
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{mathtools}
+\usepackage{bm}
+
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{caption}
+\usepackage{subcaption}
+
+\ifjabg
+  \usepackage[round,authoryear]{natbib}        % JABG: author-year
+\else
+  \usepackage[numbers,sort&compress]{natbib}   % GSE: Vancouver numbered style
+\fi
+\usepackage[colorlinks=true,
+            linkcolor=blue!50!black,
+            citecolor=blue!50!black,
+            urlcolor=blue!50!black]{hyperref}
+\usepackage{cleveref}
+% amsthm environments sharing the theorem counter: name them explicitly so
+% cleveref never prints a proposition as a theorem.
+\crefname{proposition}{Proposition}{Propositions}
+\Crefname{proposition}{Proposition}{Propositions}
+\crefname{theorem}{Theorem}{Theorems}
+\Crefname{theorem}{Theorem}{Theorems}
+
+\usepackage{xcolor}
+\usepackage{enumitem}
+
+% GSE submission extras: line numbers and figures coded at the end of the
+% file (tables stay in place; the journal allows tables shorter than a page
+% inline). The supplementary tables are referenced as "Additional file 1".
+\ifjabg
+  \usepackage{lineno}
+  \linenumbers
+  % In author-year mode the textual citations written as "Name~\cite{key}"
+  % must print only the year in parentheses.
+  \let\cite\citeyearpar
+  \newcommand{\supptab}[2]{Table~#2 in the Supporting Information}
+\else\ifgsesubmit
+  \usepackage{lineno}
+  \linenumbers
+  \usepackage[nolists,nomarkers,figuresonly]{endfloat}
+  \newcommand{\supptab}[2]{Additional file~1: Table~#2}
+\else
+  \newcommand{\supptab}[2]{\Cref{#1}}
+\fi\fi
+
+% =============================================================================
+% Theorem environments
+% =============================================================================
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+% =============================================================================
+% Math macros: keep aligned with math_models.md
+% =============================================================================
+% Sets
+\newcommand{\sires}{S}
+\newcommand{\dams}{D}
+\newcommand{\Pset}{\mathcal{P}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Zpos}{\mathbb{Z}_{\geq 0}}
+\newcommand{\Rpos}{\mathbb{R}_{\geq 0}}
+
+% Decision variables and parameters
+\newcommand{\xij}{x_{ij}}
+\newcommand{\Zmat}{\mathbf{Z}}
+\newcommand{\Gmat}{\mathbf{G}}
+\newcommand{\Lmat}{\mathbf{L}}
+\newcommand{\wvec}{\mathbf{w}}
+\newcommand{\xvec}{\mathbf{x}}
+\newcommand{\cvec}{\mathbf{c}}
+\newcommand{\uvec}{\mathbf{u}}
+\newcommand{\muvec}{\boldsymbol{\mu}}
+\newcommand{\one}{\mathbf{1}}
+
+% Quantities (wrapped in \ensuremath so they render in both text and math)
+\newcommand{\Caps}{\ensuremath{\mathrm{Cap}_s}}
+\newcommand{\Capd}{\ensuremath{\mathrm{Cap}_d}}
+\newcommand{\thetap}{\ensuremath{\theta_p}}
+\newcommand{\cbaroffs}{\ensuremath{\bar{c}_o}}
+\newcommand{\abar}{\ensuremath{\bar{a}}}
+\newcommand{\Fbar}{\ensuremath{\bar{F}}}
+\newcommand{\Gomid}{\ensuremath{\mathit{G}^{\text{cross}}}}
+\newcommand{\Deltahatu}{\ensuremath{\Delta\hat{u}}}
+
+% Formulation labels
+\newcommand{\Fone}{\textsf{F1}}
+\newcommand{\Ftwo}{\textsf{F2}}
+\newcommand{\Fthree}{\textsf{F3}}
+\newcommand{\Ffour}{\textsf{F4}}
+\newcommand{\Ffive}{\textsf{F5}}
+
+% Operators
+\DeclareMathOperator*{\argmax}{argmax}
+\DeclareMathOperator*{\argmin}{argmin}
+
+% =============================================================================
+% Figure path
+% =============================================================================
+\graphicspath{{figures/}}
+
+% =============================================================================
+% Caption styling
+% =============================================================================
+\captionsetup{font=small,labelfont=bf,labelsep=period}
+
+% title, shared by the article and the Supporting Information
+\newcommand{\papertitle}{How much genetic gain is lost by rounding optimum contributions to whole matings? A one-generation upper bound for breeding programs of different size}

@@ -1,0 +1,191 @@
+% =============================================================================
+% Discussion (main text)
+% =============================================================================
+\section{Discussion}
+\label{sec:m:discussion}
+
+\subsection{The size of the bound and of the loss}
+
+Expected gain and group coancestry depend on the mating counts and not
+on the mating design, so the joint problem with a group-coancestry
+budget is OCS with integer mating counts, and the sequential pipeline
+differs from it only in how the contributions are made whole. The
+optimum of continuous OCS minus the gain of the final plan therefore
+bounds what any plan in whole matings could add, at the cost of one
+continuous OCS run. With 150 or more matings this bound was at most
+$\numNSPIConefiftyRepPct\%$ of gain on every set (\Cref{sec:res:nsweep}). In that range, for one
+generation and with group coancestry as the only constraint on
+diversity, optimizing selection and mating together could add little
+to OCS followed by rounding and minimum-coancestry mating. This agrees
+with \citet{fernandez2001abc}, who found in simulated conservation
+programs that choosing integer numbers of offspring and matings in one
+step maintained as much genetic diversity as doing it in two.
+
+With fewer matings and tight budgets the bound reached several percent
+of gain. The bound for our
+budget-search plan includes budget that the search left unused. Every
+relaxation bound ignores integrality and so overstates the loss, even
+for the repaired plan or the local search's plan. The loss itself is known only
+where the integer problem was solved: on the small candidate sets it was
+at most $\numSMsolvedPipeLossMax\%$ of gain for the budget-search plan
+and at most $\numSSallLsGapMax\%$ after the local search, while the
+relaxation bound lay up to $\numSSpicOverMax\%$ above the optimum
+(Table~\sref{si:tab:smallstruct}). All solves at the three loosest
+budgets finished and $\numSBTightUnsolved$ of $\numSBTightInt$ at the
+three tightest did not, so at the tightest budgets these values
+describe the cases that finished.
+On the PIC line and QTLMAS2010 with 30 matings and the tightest budget,
+the remaining loss lies between zero and $\numRDPICthirtyLeftA\%$ and
+$\numRDQTLthirtyLeftA\%$ of gain, respectively.
+
+The number of matings acted mainly through the coancestry floor.
+Continuous OCS can spread contributions thinly over many candidates to
+lower group coancestry; a plan in whole matings cannot, and the gap
+between the two widens as the budget approaches the smallest group
+coancestry that $N$ matings can reach. The bound grew steadily with the
+share of the budget taken by the floor (\Cref{fig:floor}), most on
+QTLMAS2010, whose candidates span five generations. At a given share it
+still changed with $N$ (\Cref{fig:fsdesign}), but these differences
+rest on the floor estimate and are less certain than the ordering by
+share. Because the floor is an estimate, and both it and $\theta$
+depend on the base of the relationship matrix, the share describes this
+study better than it guides a program, which can compute the bound
+directly. Where the budget is close to what the number of matings can
+reach, the bound is large, and an exact method can add the most there.
+
+\subsection{The local search}
+
+Both pipelines round each animal's contribution separately; the local
+search evaluates each move on the whole plan. Where the bound for the
+budget-search plan was largest, the local search recovered a quarter to
+a half of what that bound allowed, part of it budget that the search
+had left unused, and it found a plan within the budget in every case
+where the budget search found none and some method found one. Where the
+optimum is known its plans were optimal or within
+$\numSSallLsGapMax\%$ of it, and on the larger sets integer OCS
+improved on them by at most $\numINTimprovedMax\%$ of gain. The step
+takes seconds, needs no solver and could be added to existing software;
+in this setting it is a more practical improvement than a joint model.
+Where the bound stays far from the best plan, \Cref{eq:f3_marginal},
+with one variable per candidate rather than one per pair, is the
+formulation to start from: with a hundred candidates it was solved in
+$\numSSallSolved$ of $\numSSallInt$ cases, and with several hundred or
+several thousand candidates, removing those that the bound with the
+integer structure excludes made it solvable or nearly so at the looser
+budgets, but not at the tightest.
+
+\subsection{Checking the final plan}
+
+The bound holds for plans that satisfy the constraints, and the two
+cases of \Cref{sec:res:gocsma_drift} are examples of plans that do not.
+In the GOCSMA case a mate-allocation stage that is free to choose how
+often each selected parent is used changes the contributions and, with
+them, the group coancestry that stage~1 had bounded.
+\citet{waldmann2025} reported the lower mean relationship of mates
+that integer matings give as an advantage; the group coancestry of the
+parents moves the other way. Any mate-allocation step that does not
+keep the mating counts fixed can be expected to have the same effect.
+In the uncapped control, a limit that is not given
+to the optimization is not respected, and the plan can then look better
+than any plan within the limit; established tools such as
+\textsc{optiSel} take such limits as bounds on contributions
+\citep{wellmann2019}.
+
+In both cases the quantity that the pipeline reported, the group
+coancestry of the continuous solution or the mean relationship of
+mates, did not reveal the problem, and recomputing group coancestry and
+matings per animal on the integer plan did. Even a
+correctly capped pipeline moves the group coancestry away from $\theta$
+when it rounds, by much more with few matings
+(\Cref{sec:res:gocsma_drift}); whether to bring the plan within
+$\theta$, at a cost in gain, depends on whether $\theta$ is a hard
+limit or a target. Because gain and group coancestry are fixed by the
+mating counts, the mating design is a free choice, which
+minimum-coancestry mating uses for the inbreeding of the progeny
+\citep{sonesson2000}; a report of a single plan from a joint model with
+only the group-coancestry constraint should therefore state how the
+design was chosen (Section~\sref{si:design}). A model that bounds only
+the mean relationship of mates does not control group coancestry
+(Section~\sref{si:f2}).
+
+\subsection{Practical guidance}
+\label{sec:disc:decision}
+
+For a program that runs OCS in sequence, the results suggest the
+following procedure.
+\begin{enumerate}[leftmargin=2em]
+  \item After rounding, and again after mate allocation, recompute the
+    group coancestry and the number of matings per animal from the plan
+    itself, not from the continuous solution
+    (\Cref{sec:res:gocsma_drift}).
+  \item Give the optimization the limits the program has, on females in
+    particular, as bounds on contributions.
+  \item Round the contributions to whole matings and improve the plan by
+    a local search that moves single matings and keeps the budget and the
+    limits.
+  \item Allocate mates by minimum coancestry, keeping the mating counts
+    fixed.
+  \item Subtract the gain of the final plan from the optimum of
+    continuous OCS at the same budget and limits: this is the most that
+    any other plan in whole matings could add (here at most
+    $\numFSbigAfterMax\%$ of gain above the best plan found with 150
+    matings or more). Compute the continuous optimum for exactly the
+    constraint the plan is held to, and from a Lagrangian bound if the
+    solve may be inexact (Section~\sref{si:impl}); a constraint that
+    differs slightly can move the optimum by as much as the bound
+    (\Cref{sec:m:impl}).
+  \item If the difference is large, consider whether the budget is close
+    to what the number of matings allows; an exact solution of
+    \Cref{eq:f3_marginal} started from the local search's plan, on the
+    candidates that the bound of Section~\sref{si:reduced} does not
+    exclude, can then narrow the gap.
+\end{enumerate}
+
+\subsection{Limitations}
+\label{sec:disc:limitations}
+
+The study concerns one generation, additive merit and the
+group-coancestry constraint. It says nothing about the long-term
+consequences of the alternatives, about limits on the inbreeding of
+individual progeny, or about non-additive merit, for which the mating
+design does affect expected merit and the reduction to mating counts no
+longer holds. The bound holds for any candidate set, so a program can
+compute it in every generation, but over generations gain and the rate
+of inbreeding depend on the long-term genetic contributions of the
+parents \citep{woolliams1999}, and the cumulative effect of the
+different parents that two plans select needs a simulation over
+generations. \Cref{lem:fill} requires that every sire can be mated to
+every dam and that a pair can be mated more than once; with forbidden
+pairs or a limit per pair, which are common in practice,
+\Cref{eq:f3_marginal} and the relaxation still give upper bounds, but
+the mating step must verify that a plan with the chosen counts exists.
+Every mating was taken to give the same expected number of progeny; if
+that number differs between dams or pairs, contributions depend on who
+is mated to whom and not only on the mating counts, and the reduction
+does not hold as stated.
+Breeding values were true values on the simulated sets and estimates
+taken as known on the PIC line, so the effect of estimation error on
+the contribution pattern was not examined. The QTLMAS2010 candidates
+span five generations, which is not how candidates arise in practice,
+and the PIC candidates are animals already used as parents. Only the
+MoBPS structures were replicated, and the budgets correspond only
+approximately to rates of inbreeding (\Cref{sec:datasets}). Except in the small sets, few matings
+were drawn from several hundred or several thousand candidates, which
+is not the situation of a small program; the small sets cover two
+simulated structures and subsamples of one real line. Within OCS, a limit
+per sire was examined only with one mating per dam and at one value,
+$N/10$, which is loose. The
+coancestry floor is an estimate from plans we obtained, with no lower
+bound, so the shares in \Cref{fig:floor,fig:fsdesign} may be
+overstated. Where the bound and the best plan differ, the integer
+optimum is not known exactly; with few matings this is so at the
+tightest budgets, on the MoBPS populations at 50 matings and in the
+small-set cases where the solve did not finish. Apart from the GOCSMA
+pipeline, the only established tool we ran was the rounding function
+of \textsc{optiSel}, on our own stage-1 contributions. \textsc{AlphaMate}, \textsc{EVA} and MateSel
+\citep{kinghorn2011} search over whole numbers directly and were not
+run; the checks of \Cref{sec:m:checks} and the bound can be applied to
+their plans as they stand. The models were run through a
+commercial modeling language and solver; the relaxation bound needs
+only a solver for continuous OCS, which open-source packages provide,
+and the local search needs none.

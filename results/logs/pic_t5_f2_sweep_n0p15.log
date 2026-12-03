@@ -1,0 +1,71 @@
+
+Gurobi 13.0.1 (win64) logging started Mon Nov  9 03:21:40 2026
+
+Set parameter LogFile to value "C:\Users\eduardosalaz\source\ocs\results\logs\pic_t5_f2_sweep_n0p15.log"
+Set parameter OutputFlag to value 1
+Set parameter InfUnbdInfo to value 1
+Gurobi Optimizer version 13.0.1 build v13.0.1rc0 (win64 - Windows 10.0 (19045.2))
+
+CPU model: AMD Ryzen 9 7940HS w/ Radeon 780M Graphics, instruction set [SSE2|AVX|AVX2|AVX512]
+Thread count: 8 physical cores, 16 logical processors, using up to 16 threads
+
+Non-default parameters:
+TimeLimit  1800
+InfUnbdInfo  1
+LogToConsole  0
+
+Optimize a model with 491 rows, 3184 columns and 11311 nonzeros (Max)
+Model fingerprint: 0x9e2ae900
+Model has 3184 linear objective coefficients
+Variable types: 0 continuous, 3184 integer (0 binary)
+Coefficient statistics:
+  Matrix range     [1e-06, 1e+00]
+  Objective range  [3e-04, 3e+00]
+  Bounds range     [3e+00, 3e+00]
+  RHS range        [1e-01, 2e+02]
+
+Presolve removed 14 rows and 0 columns
+Presolve time: 0.01s
+Presolved: 477 rows, 3184 columns, 9551 nonzeros
+Variable types: 0 continuous, 3184 integer (0 binary)
+
+Root relaxation: objective 9.320380e+01, 553 iterations, 0.01 seconds (0.04 work units)
+
+    Nodes    |    Current Node    |     Objective Bounds      |     Work
+ Expl Unexpl |  Obj  Depth IntInf | Incumbent    BestBd   Gap | It/Node Time
+
+     0     0   93.20380    0    2          -   93.20380      -     -    0s
+H    0     0                      91.1736756   93.20380  2.23%     -    0s
+H    0     0                      91.3737370   93.20380  2.00%     -    0s
+H    0     0                      92.7272703   93.20380  0.51%     -    0s
+H    0     0                      92.8945666   93.20380  0.33%     -    0s
+H    0     0                      92.9622814   93.20380  0.26%     -    0s
+H    0     0                      93.0317032   93.20380  0.18%     -    0s
+H    0     0                      93.1034258   93.20380  0.11%     -    0s
+H    0     0                      93.1150603   93.20380  0.10%     -    0s
+H    0     0                      93.1152443   93.20380  0.10%     -    0s
+H    0     0                      93.1165850   93.20380  0.09%     -    0s
+H    0     0                      93.1520170   93.20380  0.06%     -    0s
+     0     0   93.19479    0    3   93.15202   93.19479  0.05%     -    0s
+     0     0   93.19479    0    2   93.15202   93.19479  0.05%     -    0s
+H    0     0                      93.1564006   93.19479  0.04%     -    0s
+     0     0   93.19479    0    3   93.15640   93.19479  0.04%     -    0s
+     0     0   93.18836    0    4   93.15640   93.18836  0.03%     -    0s
+     0     0   93.18640    0    2   93.15640   93.18640  0.03%     -    0s
+     0     0   93.18517    0    2   93.15640   93.18517  0.03%     -    0s
+     0     0   93.18160    0    5   93.15640   93.18160  0.03%     -    0s
+     0     0   93.17480    0    6   93.15640   93.17480  0.02%     -    0s
+     0     0   93.16805    0    6   93.15640   93.16805  0.01%     -    0s
+
+Cutting planes:
+  Gomory: 2
+  MIR: 3
+  StrongCG: 2
+
+Explored 1 nodes (570 simplex iterations) in 0.08 seconds (0.07 work units)
+Thread count was 16 (of 16 available processors)
+
+Solution count 10: 93.1564 93.152 93.1315 ... 92.8946
+
+Optimal solution found (tolerance 1.00e-04)
+Best objective 9.315640062927e+01, best bound 9.316062222756e+01, gap 0.0045%

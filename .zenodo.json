@@ -1,0 +1,39 @@
+{
+  "title": "ocs-ma: code, data, solver logs and results for 'How much genetic gain is lost by rounding optimum contributions to whole matings? A one-generation upper bound for breeding programs of different size'",
+  "upload_type": "software",
+  "description": "Reproducibility archive for the manuscript. AMPL model files, Python drivers (amplpy, HiGHS, Gurobi), the local search on mating counts, the Lagrangian relaxation bound, integer OCS in mating counts, the Julia script that runs the published GOCSMA pipeline with the added group-coancestry output, MoBPS generation scripts and the simulated populations used (including replicates), every per-solve solver log, the result CSVs behind every table and figure, and a verification script that recomputes the numbers printed in the article and its Supporting Information from those files. See README.md for the artifact-to-command map.",
+  "creators": [
+    {
+      "name": "Salazar-Treviño, Eduardo",
+      "affiliation": "Universitat Politècnica de Catalunya",
+      "orcid": "0009-0006-9872-4825"
+    },
+    {
+      "name": "Gómez-Rocha, José Emmanuel",
+      "affiliation": "Instituto Tecnológico y de Estudios Superiores de Monterrey",
+      "orcid": "0000-0002-0295-3003"
+    }
+  ],
+  "license": "MIT",
+  "keywords": [
+    "optimum contribution selection",
+    "mate allocation",
+    "rounding",
+    "mixed-integer programming",
+    "livestock breeding",
+    "genomic relationship matrix",
+    "QTLMAS2010",
+    "MoBPS",
+    "local search"
+  ],
+  "version": "1.0.0",
+  "language": "eng",
+  "notes": "Code and documentation: MIT. QTLMAS2010 data files (as distributed with the GOCSMA code, which has no licence file) are included unchanged under the terms of their original publication. MoBPS-simulated populations: CC0 1.0. data/pic_t5.npz and the five data/pic_sub_*.npz subsets are derived from File S1 of Cleveland, Hickey and Forni (2012, G3 2:429-435, doi:10.1534/g3.111.001453) and are under CC BY 3.0; the raw PIC genotypes are not redistributed. See DATA_NOTICE.md.",
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/eduardosalaz/ocs-ma/tree/v1.0.0",
+      "relation": "isSupplementTo",
+      "resource_type": "software"
+    }
+  ]
+}

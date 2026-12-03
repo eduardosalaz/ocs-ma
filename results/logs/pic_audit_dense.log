@@ -1,0 +1,93 @@
+building dense F3 on pic_t5 (full Cartesian pair set)
+  setup: 1.4s (215x476 = 102,340 integer vars)
+
+--- F3-dense matched: grid theta=0.005 -> theta_p=0.005188  (certificate objective 233.7507) ---
+Gurobi 13.0.1:   tech:outlev = 0
+  lim:time = 600
+Gurobi 13.0.1: optimal solution; objective 1.549829524
+0 simplex iterations
+10 barrier iterations
+HiGHS 1.14.0:   tech:outlev = 0
+HiGHS 1.14.0: optimal solution; objective -12.68599535
+209 simplex iterations
+1 branching nodes
+  MIP start loaded: 83 pairs, 102 parents, gain 1.5583
+Gurobi 13.0.1:   tech:outlev = 0
+  lim:time = 3600
+  tech:logfile = C:\Users\eduardosalaz\source\ocs\results\logs\pic_t5_f3_dense_matched_ws_0p005.log
+Gurobi 13.0.1: time limit, feasible solution; objective 233.8129882
+35400 simplex iterations
+82052 barrier iterations
+7354 branching nodes
+absmipgap=0.348878, relmipgap=0.00149212
+  F3-dense gain=1.5588  vs F1-capped 1.5583  diff=+0.0004  certificate=YES  (3602.3s) [limit]
+
+--- F3-dense matched: grid theta=0.0075 -> theta_p=0.007613  (certificate objective 250.4753) ---
+Gurobi 13.0.1:   tech:outlev = 0
+  lim:time = 600
+Gurobi 13.0.1: optimal solution; objective 1.66671735
+0 simplex iterations
+9 barrier iterations
+HiGHS 1.14.0:   tech:outlev = 0
+HiGHS 1.14.0: optimal solution; objective -12.04334255
+313 simplex iterations
+1 branching nodes
+  MIP start loaded: 77 pairs, 89 parents, gain 1.6698
+Gurobi 13.0.1:   tech:outlev = 0
+  lim:time = 3600
+  tech:logfile = C:\Users\eduardosalaz\source\ocs\results\logs\pic_t5_f3_dense_matched_ws_0p0075.log
+Gurobi 13.0.1: time limit, feasible solution; objective 250.4752828
+38503 simplex iterations
+89177 barrier iterations
+8571 branching nodes
+absmipgap=0.136863, relmipgap=0.000546411
+  F3-dense gain=1.6698  vs F1-capped 1.6698  diff=+0.0000  certificate=YES  (3601.8s) [limit]
+
+--- F3-dense matched: grid theta=0.01 -> theta_p=0.010153  (certificate objective 261.4503) ---
+Gurobi 13.0.1:   tech:outlev = 0
+  lim:time = 600
+Gurobi 13.0.1: optimal solution; objective 1.740051178
+0 simplex iterations
+9 barrier iterations
+HiGHS 1.14.0:   tech:outlev = 0
+HiGHS 1.14.0: optimal solution; objective -11.36448612
+215 simplex iterations
+1 branching nodes
+  MIP start loaded: 68 pairs, 82 parents, gain 1.7430
+Gurobi 13.0.1:   tech:outlev = 0
+  lim:time = 3600
+  tech:logfile = C:\Users\eduardosalaz\source\ocs\results\logs\pic_t5_f3_dense_matched_ws_0p01.log
+Gurobi 13.0.1: time limit, feasible solution; objective 261.4502724
+30028 simplex iterations
+90987 barrier iterations
+8516 branching nodes
+absmipgap=0.0947389, relmipgap=0.000362359
+  F3-dense gain=1.7430  vs F1-capped 1.7430  diff=+0.0000  certificate=YES  (3601.9s) [limit]
+
+--- F3-dense matched: grid theta=0.02 -> theta_p=0.020182  (certificate objective 283.5297) ---
+Gurobi 13.0.1:   tech:outlev = 0
+  lim:time = 600
+Gurobi 13.0.1: optimal solution; objective 1.888491373
+0 simplex iterations
+10 barrier iterations
+HiGHS 1.14.0:   tech:outlev = 0
+HiGHS 1.14.0: optimal solution; objective -9.357830091
+136 simplex iterations
+1 branching nodes
+  MIP start loaded: 61 pairs, 64 parents, gain 1.8902
+Gurobi 13.0.1:   tech:outlev = 0
+  lim:time = 3600
+  tech:logfile = C:\Users\eduardosalaz\source\ocs\results\logs\pic_t5_f3_dense_matched_ws_0p02.log
+Gurobi 13.0.1: optimal solution; objective 283.529708
+2175 simplex iterations
+33 barrier iterations
+1 branching node
+absmipgap=0.0245596, relmipgap=8.66209e-05
+  F3-dense gain=1.8902  vs F1-capped 1.8902  diff=+0.0000  certificate=YES  (67.2s) [solved]
+
+saved -> C:\Users\eduardosalaz\source\ocs\results\pic_t5\f3_dense_matched.csv
+dataset  theta_grid  theta_matched status  solve_time  f1_capped_gain  f3_dense_gain  f3dense_minus_f1capped  certificate_reached
+ pic_t5      0.0050       0.005188  limit 3602.264127        1.558338       1.558753            4.155340e-04                 True
+ pic_t5      0.0075       0.007613  limit 3601.795352        1.669835       1.669835            1.404265e-09                 True
+ pic_t5      0.0100       0.010153  limit 3601.881311        1.743002       1.743002            7.110714e-10                 True
+ pic_t5      0.0200       0.020182 solved   67.249883        1.890198       1.890198            2.220446e-16                 True

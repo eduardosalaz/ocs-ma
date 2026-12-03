@@ -1,0 +1,330 @@
+
+Gurobi 13.0.1 (win64) logging started Fri Nov 20 02:10:05 2026
+
+Set parameter LogFile to value "C:\Users\eduardosalaz\source\ocs\results\logs\pic_sub_s42_n100_f1_thetasafe_0p005.log"
+Set parameter OutputFlag to value 1
+Set parameter InfUnbdInfo to value 1
+Gurobi Optimizer version 13.0.1 build v13.0.1rc0 (win64 - Windows 10.0 (19045.2))
+
+CPU model: AMD Ryzen 9 7940HS w/ Radeon 780M Graphics, instruction set [SSE2|AVX|AVX2|AVX512]
+Thread count: 8 physical cores, 16 logical processors, using up to 16 threads
+
+Non-default parameters:
+TimeLimit  600
+InfUnbdInfo  1
+LogToConsole  0
+
+Optimize a model with 2 rows, 100 columns and 100 nonzeros (Max)
+Model fingerprint: 0x4e0ef155
+Model has 100 linear objective coefficients
+Model has 1 quadratic constraint
+Coefficient statistics:
+  Matrix range     [1e+00, 1e+00]
+  QMatrix range    [2e-05, 2e+00]
+  Objective range  [3e-02, 3e+00]
+  Bounds range     [1e-02, 5e-01]
+  RHS range        [5e-01, 5e-01]
+  QRHS range       [1e-02, 1e-02]
+
+Presolve time: 0.00s
+Presolved: 101 rows, 200 columns, 5248 nonzeros
+Presolved model has 1 second-order cone constraint
+Ordering time: 0.00s
+
+Barrier statistics:
+ AA' NZ     : 5.026e+03
+ Factor NZ  : 5.151e+03
+ Factor Ops : 3.486e+05 (less than 1 second per iteration)
+ Threads    : 1
+
+                  Objective                Residual
+Iter       Primal          Dual         Primal    Dual     Compl     Time
+   0  -1.43365018e+00  4.17764436e+00  7.50e+00 1.48e+00  2.24e-01     0s
+   1  -6.54421535e-02  4.52086114e+00  8.25e-06 3.63e-01  1.53e-02     0s
+   2   2.97506608e-01  1.18674851e+00  1.59e-06 3.37e-02  2.96e-03     0s
+   3   4.62924752e-01  7.15114438e-01  1.94e-09 5.97e-03  8.40e-04     0s
+   4   5.04055067e-01  5.49590503e-01  1.56e-12 6.04e-04  1.51e-04     0s
+   5   5.14118491e-01  5.24115568e-01  3.84e-14 1.75e-05  3.32e-05     0s
+   6   5.21114759e-01  5.21469730e-01  2.70e-14 1.21e-07  1.18e-06     0s
+   7   5.21352359e-01  5.21416601e-01  6.18e-13 1.34e-08  2.13e-07     0s
+   8   5.21383856e-01  5.21389481e-01  2.21e-13 3.23e-11  1.87e-08     0s
+   9   5.21387403e-01  5.21388137e-01  1.17e-12 9.48e-10  2.44e-09     0s
+
+Barrier solved model in 9 iterations and 0.01 seconds (0.01 work units)
+Optimal objective 5.21387403e-01
+
+Warning: to get QCP duals, please set parameter QCPDual to 1
+
+Gurobi 13.0.1 (win64) logging started Fri Nov 20 02:10:05 2026
+
+Set parameter LogFile to value "C:\Users\eduardosalaz\source\ocs\results\logs\pic_sub_s42_n100_f1_thetasafe_0p005.log"
+Set parameter OutputFlag to value 1
+Set parameter InfUnbdInfo to value 1
+Gurobi Optimizer version 13.0.1 build v13.0.1rc0 (win64 - Windows 10.0 (19045.2))
+
+CPU model: AMD Ryzen 9 7940HS w/ Radeon 780M Graphics, instruction set [SSE2|AVX|AVX2|AVX512]
+Thread count: 8 physical cores, 16 logical processors, using up to 16 threads
+
+Non-default parameters:
+TimeLimit  600
+InfUnbdInfo  1
+LogToConsole  0
+
+Optimize a model with 2 rows, 100 columns and 100 nonzeros (Max)
+Model has 100 linear objective coefficients
+Model has 1 quadratic constraint
+Coefficient statistics:
+  Matrix range     [1e+00, 1e+00]
+  QMatrix range    [2e-05, 2e+00]
+  Objective range  [3e-02, 3e+00]
+  Bounds range     [1e-02, 5e-01]
+  RHS range        [5e-01, 5e-01]
+  QRHS range       [1e-02, 1e-02]
+
+Presolve time: 0.01s
+Presolved: 101 rows, 200 columns, 5248 nonzeros
+Presolved model has 1 second-order cone constraint
+Ordering time: 0.00s
+
+Barrier statistics:
+ AA' NZ     : 5.026e+03
+ Factor NZ  : 5.151e+03
+ Factor Ops : 3.486e+05 (less than 1 second per iteration)
+ Threads    : 1
+
+                  Objective                Residual
+Iter       Primal          Dual         Primal    Dual     Compl     Time
+   0  -1.43365018e+00  4.17595826e+00  7.50e+00 1.48e+00  2.24e-01     0s
+   1  -1.43365018e+00  4.17595826e+00  7.50e+00 1.48e+00  2.24e-01     0s
+   2  -1.39517133e-01  7.14027901e+00  8.25e-06 5.33e-15  2.42e-02     0s
+   3   2.89065674e-01  2.05012553e+00  9.07e-12 1.44e-15  5.85e-03     0s
+   4   4.73402285e-01  7.04613819e-01  5.97e-16 1.78e-15  7.68e-04     0s
+   5   5.00505977e-01  5.31445493e-01  2.55e-15 2.31e-14  1.03e-04     0s
+   6   5.15285646e-01  5.18884503e-01  2.78e-16 3.91e-14  1.20e-05     0s
+   7   5.17604851e-01  5.17874825e-01  3.33e-15 3.14e-13  8.97e-07     0s
+   8   5.17711061e-01  5.17724913e-01  5.32e-14 2.43e-12  4.60e-08     0s
+   9   5.17720787e-01  5.17720953e-01  3.45e-14 4.81e-11  5.50e-10     0s
+
+Barrier solved model in 9 iterations and 0.02 seconds (0.01 work units)
+Optimal objective 5.17720787e-01
+
+Warning: to get QCP duals, please set parameter QCPDual to 1
+
+Gurobi 13.0.1 (win64) logging started Fri Nov 20 02:10:05 2026
+
+Set parameter LogFile to value "C:\Users\eduardosalaz\source\ocs\results\logs\pic_sub_s42_n100_f1_thetasafe_0p005.log"
+Set parameter OutputFlag to value 1
+Set parameter InfUnbdInfo to value 1
+Gurobi Optimizer version 13.0.1 build v13.0.1rc0 (win64 - Windows 10.0 (19045.2))
+
+CPU model: AMD Ryzen 9 7940HS w/ Radeon 780M Graphics, instruction set [SSE2|AVX|AVX2|AVX512]
+Thread count: 8 physical cores, 16 logical processors, using up to 16 threads
+
+Non-default parameters:
+TimeLimit  600
+InfUnbdInfo  1
+LogToConsole  0
+
+Optimize a model with 2 rows, 100 columns and 100 nonzeros (Max)
+Model has 100 linear objective coefficients
+Model has 1 quadratic constraint
+Coefficient statistics:
+  Matrix range     [1e+00, 1e+00]
+  QMatrix range    [2e-05, 2e+00]
+  Objective range  [3e-02, 3e+00]
+  Bounds range     [1e-02, 5e-01]
+  RHS range        [5e-01, 5e-01]
+  QRHS range       [1e-02, 1e-02]
+
+Presolve time: 0.00s
+Presolved: 101 rows, 200 columns, 5248 nonzeros
+Presolved model has 1 second-order cone constraint
+Ordering time: 0.00s
+
+Barrier statistics:
+ AA' NZ     : 5.026e+03
+ Factor NZ  : 5.151e+03
+ Factor Ops : 3.486e+05 (less than 1 second per iteration)
+ Threads    : 1
+
+                  Objective                Residual
+Iter       Primal          Dual         Primal    Dual     Compl     Time
+   0  -1.43365018e+00  4.17680237e+00  7.50e+00 1.48e+00  2.24e-01     0s
+   1  -1.85176093e-01  4.75869341e+00  9.37e-01 3.66e+00  3.75e-02     0s
+   2   2.25703241e-01  2.04346778e+00  1.77e-01 3.17e-01  7.76e-03     0s
+   3   4.00444471e-01  1.21809846e+00  1.07e-03 1.09e-01  2.71e-03     0s
+   4   4.82406363e-01  5.94640459e-01  1.17e-09 8.04e-03  3.72e-04     0s
+   5   5.07277935e-01  5.32553166e-01  6.54e-11 2.85e-04  8.39e-05     0s
+   6   5.17281391e-01  5.22447611e-01  3.63e-14 5.41e-06  1.72e-05     0s
+   7   5.19370859e-01  5.19687371e-01  1.30e-14 1.08e-07  1.05e-06     0s
+   8   5.19550104e-01  5.19571886e-01  1.55e-13 4.44e-09  7.24e-08     0s
+   9   5.19558868e-01  5.19559817e-01  4.68e-13 1.44e-10  3.15e-09     0s
+
+Barrier solved model in 9 iterations and 0.01 seconds (0.01 work units)
+Optimal objective 5.19558868e-01
+
+Warning: to get QCP duals, please set parameter QCPDual to 1
+
+Gurobi 13.0.1 (win64) logging started Fri Nov 20 02:10:05 2026
+
+Set parameter LogFile to value "C:\Users\eduardosalaz\source\ocs\results\logs\pic_sub_s42_n100_f1_thetasafe_0p005.log"
+Set parameter OutputFlag to value 1
+Set parameter InfUnbdInfo to value 1
+Gurobi Optimizer version 13.0.1 build v13.0.1rc0 (win64 - Windows 10.0 (19045.2))
+
+CPU model: AMD Ryzen 9 7940HS w/ Radeon 780M Graphics, instruction set [SSE2|AVX|AVX2|AVX512]
+Thread count: 8 physical cores, 16 logical processors, using up to 16 threads
+
+Non-default parameters:
+TimeLimit  600
+InfUnbdInfo  1
+LogToConsole  0
+
+Optimize a model with 2 rows, 100 columns and 100 nonzeros (Max)
+Model has 100 linear objective coefficients
+Model has 1 quadratic constraint
+Coefficient statistics:
+  Matrix range     [1e+00, 1e+00]
+  QMatrix range    [2e-05, 2e+00]
+  Objective range  [3e-02, 3e+00]
+  Bounds range     [1e-02, 5e-01]
+  RHS range        [5e-01, 5e-01]
+  QRHS range       [1e-02, 1e-02]
+
+Presolve time: 0.01s
+Presolved: 101 rows, 200 columns, 5248 nonzeros
+Presolved model has 1 second-order cone constraint
+Ordering time: 0.00s
+
+Barrier statistics:
+ AA' NZ     : 5.026e+03
+ Factor NZ  : 5.151e+03
+ Factor Ops : 3.486e+05 (less than 1 second per iteration)
+ Threads    : 1
+
+                  Objective                Residual
+Iter       Primal          Dual         Primal    Dual     Compl     Time
+   0  -1.43365018e+00  4.17638058e+00  7.50e+00 1.48e+00  2.24e-01     0s
+   1  -1.38854764e-01  4.91763821e+00  8.25e-06 6.91e-01  1.69e-02     0s
+   2   3.10617944e-01  1.17484340e+00  3.33e-09 5.81e-02  2.89e-03     0s
+   3   3.78629291e-01  6.61415540e-01  1.02e-11 1.49e-02  9.43e-04     0s
+   4   5.06800995e-01  5.39853599e-01  7.02e-13 1.03e-03  1.10e-04     0s
+   5   5.13958424e-01  5.26778790e-01  5.77e-15 1.11e-05  4.26e-05     0s
+   6   5.18000001e-01  5.19388778e-01  6.24e-14 1.03e-06  4.61e-06     0s
+   7   5.18616688e-01  5.18663669e-01  1.66e-13 3.38e-08  1.56e-07     0s
+   8   5.18640595e-01  5.18641956e-01  1.89e-13 7.01e-10  4.52e-09     0s
+
+Barrier solved model in 8 iterations and 0.02 seconds (0.01 work units)
+Optimal objective 5.18640595e-01
+
+Warning: to get QCP duals, please set parameter QCPDual to 1
+
+Gurobi 13.0.1 (win64) logging started Fri Nov 20 02:10:05 2026
+
+Set parameter LogFile to value "C:\Users\eduardosalaz\source\ocs\results\logs\pic_sub_s42_n100_f1_thetasafe_0p005.log"
+Set parameter OutputFlag to value 1
+Set parameter InfUnbdInfo to value 1
+Gurobi Optimizer version 13.0.1 build v13.0.1rc0 (win64 - Windows 10.0 (19045.2))
+
+CPU model: AMD Ryzen 9 7940HS w/ Radeon 780M Graphics, instruction set [SSE2|AVX|AVX2|AVX512]
+Thread count: 8 physical cores, 16 logical processors, using up to 16 threads
+
+Non-default parameters:
+TimeLimit  600
+InfUnbdInfo  1
+LogToConsole  0
+
+Optimize a model with 2 rows, 100 columns and 100 nonzeros (Max)
+Model has 100 linear objective coefficients
+Model has 1 quadratic constraint
+Coefficient statistics:
+  Matrix range     [1e+00, 1e+00]
+  QMatrix range    [2e-05, 2e+00]
+  Objective range  [3e-02, 3e+00]
+  Bounds range     [1e-02, 5e-01]
+  RHS range        [5e-01, 5e-01]
+  QRHS range       [1e-02, 1e-02]
+
+Presolve time: 0.01s
+Presolved: 101 rows, 200 columns, 5248 nonzeros
+Presolved model has 1 second-order cone constraint
+Ordering time: 0.00s
+
+Barrier statistics:
+ AA' NZ     : 5.026e+03
+ Factor NZ  : 5.151e+03
+ Factor Ops : 3.486e+05 (less than 1 second per iteration)
+ Threads    : 1
+
+                  Objective                Residual
+Iter       Primal          Dual         Primal    Dual     Compl     Time
+   0  -1.43365018e+00  4.17616948e+00  7.50e+00 1.48e+00  2.24e-01     0s
+   1  -1.90702544e-01  4.46087354e+00  5.36e-01 1.29e+00  2.75e-02     0s
+   2   1.72098913e-01  2.55737839e+00  5.89e-07 5.32e-01  8.06e-03     0s
+   3   3.36217114e-01  1.21075329e+00  8.01e-10 2.01e-01  2.95e-03     0s
+   4   4.40473011e-01  6.55112975e-01  2.15e-10 2.46e-02  7.19e-04     0s
+   5   4.89294362e-01  5.42638760e-01  1.33e-11 1.77e-03  1.78e-04     0s
+   6   5.07659300e-01  5.28722218e-01  1.67e-14 1.96e-05  7.00e-05     0s
+   7   5.17388308e-01  5.18427837e-01  1.10e-14 1.48e-06  3.45e-06     0s
+   8   5.18170748e-01  5.18203079e-01  8.77e-15 5.34e-08  1.07e-07     0s
+   9   5.18179341e-01  5.18183055e-01  2.52e-13 1.66e-09  1.23e-08     0s
+  10   5.18181333e-01  5.18181848e-01  6.21e-13 1.05e-09  1.71e-09     0s
+
+Barrier solved model in 10 iterations and 0.01 seconds (0.01 work units)
+Optimal objective 5.18181333e-01
+
+Warning: to get QCP duals, please set parameter QCPDual to 1
+
+Gurobi 13.0.1 (win64) logging started Fri Nov 20 02:10:05 2026
+
+Set parameter LogFile to value "C:\Users\eduardosalaz\source\ocs\results\logs\pic_sub_s42_n100_f1_thetasafe_0p005.log"
+Set parameter OutputFlag to value 1
+Set parameter InfUnbdInfo to value 1
+Gurobi Optimizer version 13.0.1 build v13.0.1rc0 (win64 - Windows 10.0 (19045.2))
+
+CPU model: AMD Ryzen 9 7940HS w/ Radeon 780M Graphics, instruction set [SSE2|AVX|AVX2|AVX512]
+Thread count: 8 physical cores, 16 logical processors, using up to 16 threads
+
+Non-default parameters:
+TimeLimit  600
+InfUnbdInfo  1
+LogToConsole  0
+
+Optimize a model with 2 rows, 100 columns and 100 nonzeros (Max)
+Model has 100 linear objective coefficients
+Model has 1 quadratic constraint
+Coefficient statistics:
+  Matrix range     [1e+00, 1e+00]
+  QMatrix range    [2e-05, 2e+00]
+  Objective range  [3e-02, 3e+00]
+  Bounds range     [1e-02, 5e-01]
+  RHS range        [5e-01, 5e-01]
+  QRHS range       [1e-02, 1e-02]
+
+Presolve time: 0.01s
+Presolved: 101 rows, 200 columns, 5248 nonzeros
+Presolved model has 1 second-order cone constraint
+Ordering time: 0.00s
+
+Barrier statistics:
+ AA' NZ     : 5.026e+03
+ Factor NZ  : 5.151e+03
+ Factor Ops : 3.486e+05 (less than 1 second per iteration)
+ Threads    : 1
+
+                  Objective                Residual
+Iter       Primal          Dual         Primal    Dual     Compl     Time
+   0  -1.43365018e+00  4.17606389e+00  7.50e+00 1.48e+00  2.24e-01     0s
+   1  -4.22010811e-02  4.54388593e+00  8.25e-06 7.09e-01  1.55e-02     0s
+   2   2.84686227e-01  8.25754953e-01  9.63e-07 1.55e-02  1.80e-03     0s
+   3   4.03743562e-01  6.60816834e-01  2.41e-07 4.89e-03  8.56e-04     0s
+   4   4.69684088e-01  5.50162544e-01  1.35e-08 1.65e-04  2.67e-04     0s
+   5   5.16369846e-01  5.21627577e-01  1.32e-10 1.01e-05  1.75e-05     0s
+   6   5.17538276e-01  5.18198130e-01  1.37e-13 3.97e-07  2.19e-06     0s
+   7   5.17943590e-01  5.17956432e-01  2.98e-14 1.06e-09  4.27e-08     0s
+   8   5.17950985e-01  5.17951523e-01  4.45e-12 7.38e-10  1.79e-09     0s
+
+Barrier solved model in 8 iterations and 0.01 seconds (0.01 work units)
+Optimal objective 5.17950985e-01
+
+Warning: to get QCP duals, please set parameter QCPDual to 1

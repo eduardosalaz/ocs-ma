@@ -1,0 +1,80 @@
+
+Gurobi 13.0.1 (win64) logging started Thu Aug 13 02:54:15 2026
+
+Set parameter LogFile to value "C:\Users\eduardosalaz\source\ocs\results\logs\mobps_field_500_f3_matched_0p02.log"
+Set parameter OutputFlag to value 1
+Set parameter InfUnbdInfo to value 1
+Gurobi Optimizer version 13.0.1 build v13.0.1rc0 (win64 - Windows 10.0 (19045.2))
+
+CPU model: AMD Ryzen 9 7940HS w/ Radeon 780M Graphics, instruction set [SSE2|AVX|AVX2|AVX512]
+Thread count: 8 physical cores, 16 logical processors, using up to 16 threads
+
+Non-default parameters:
+TimeLimit  1800
+InfUnbdInfo  1
+LogToConsole  0
+
+Optimize a model with 1422 rows, 4312 columns and 15420 nonzeros (Max)
+Model fingerprint: 0x623a7625
+Model has 3392 linear objective coefficients
+Model has 1 quadratic constraint
+Variable types: 920 continuous, 3392 integer (0 binary)
+Coefficient statistics:
+  Matrix range     [1e-03, 1e+00]
+  QMatrix range    [5e-08, 6e-01]
+  Objective range  [1e+02, 1e+02]
+  Bounds range     [3e+00, 3e+00]
+  RHS range        [3e+00, 5e+02]
+  QRHS range       [2e-02, 2e-02]
+
+Loaded user MIP start with objective 51827.2
+
+Presolve removed 501 rows and 0 columns
+Presolve time: 0.20s
+Presolved: 921 rows, 4312 columns, 9178 nonzeros
+Presolved model has 1 quadratic constraint(s)
+Variable types: 920 continuous, 3392 integer (0 binary)
+
+Root relaxation: objective 5.191344e+04, 133 iterations, 0.00 seconds (0.00 work units)
+
+    Nodes    |    Current Node    |     Objective Bounds      |     Work
+ Expl Unexpl |  Obj  Depth IntInf | Incumbent    BestBd   Gap | It/Node Time
+
+     0     0 51913.4379    0    - 51827.1795 51913.4379  0.17%     -    0s
+     0     0 51889.4619    0    2 51827.1795 51889.4619  0.12%     -    0s
+     0     0 51884.5467    0    4 51827.1795 51884.5467  0.11%     -    1s
+     0     0 51871.0922    0    6 51827.1795 51871.0922  0.08%     -    2s
+     0     0 51867.0679    0    8 51827.1795 51867.0679  0.08%     -    2s
+     0     0 51863.7065    0    8 51827.1795 51863.7065  0.07%     -    2s
+     0     0 51860.1675    0    8 51827.1795 51860.1675  0.06%     -    2s
+     0     0 51859.2243    0   10 51827.1795 51859.2243  0.06%     -    2s
+     0     0 51858.1012    0   10 51827.1795 51858.1012  0.06%     -    2s
+     0     0 51856.5436    0   10 51827.1795 51856.5436  0.06%     -    2s
+     0     0 51856.1264    0   10 51827.1795 51856.1264  0.06%     -    2s
+     0     0 51855.5796    0   12 51827.1795 51855.5796  0.05%     -    2s
+     0     0 51854.9434    0   14 51827.1795 51854.9434  0.05%     -    2s
+     0     0 51854.1625    0   11 51827.1795 51854.1625  0.05%     -    2s
+     0     0 51853.3290    0   14 51827.1795 51853.3290  0.05%     -    2s
+     0     0 51853.3290    0   14 51827.1795 51853.3290  0.05%     -    2s
+     0     0 51853.3290    0   14 51827.1795 51853.3290  0.05%     -    2s
+     0     2 51853.3290    0   14 51827.1795 51853.3290  0.05%     -   12s
+    59    68 51853.3265    8   16 51827.1795 51853.3265  0.05%   6.1   24s
+H   67    76                    51831.121530 51853.3265  0.04%   5.5   31s
+H   67    76                    51839.422485 51853.3265  0.03%   5.5   31s
+  1362  1371 51853.3265  121   16 51839.4225 51853.3265  0.03%   2.4   45s
+  1370  1379 51853.3265  122   16 51839.4225 51853.3265  0.03%   2.4   55s
+  2299  2300 51853.3265   67   14 51839.4225 51853.3265  0.03%   2.5   67s
+H 2300  2185                    51839.575807 51853.3264  0.03%   2.5   78s
+H 2300  2076                    51844.766808 51853.3264  0.02%   2.5   78s
+H 2300  1972                    51845.574961 51853.3264  0.01%   2.5   78s
+H 2300  1874                    51848.253365 51853.3264  0.01%   2.5   78s
+H 2300  1780                    51848.484902 51853.3264  0.01%   2.5   78s
+H 2300  1691                    51848.926967 51853.3264  0.01%   2.5   78s
+
+Explored 2300 nodes (8066 simplex iterations) in 79.14 seconds (96.48 work units)
+Thread count was 16 (of 16 available processors)
+
+Solution count 9: 51848.9 51848.5 51848.3 ... 51827.2
+
+Optimal solution found (tolerance 1.00e-04)
+Best objective 5.184892696684e+04, best bound 5.185332642584e+04, gap 0.0085%

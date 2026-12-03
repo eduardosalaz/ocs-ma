@@ -1,0 +1,86 @@
+=== optiSel on dataset: mobps_nucleus_500 ===
+  input dir: ./mobps/mobps_nucleus_500_for_R 
+optiSel version: 2.1.0 
+loading G...
+  G: 1000 x 1000 
+loading meta...
+  pop mean mu: 107.4275 
+building candes(...)
+The population is evaluated at time 0
+
+ Mean values of the parameters are:   Value 
+ for trait   'EBV'  in QTLMAS:      107.4275
+ for kinship 'pKin' in QTLMAS:       -0.0000
+
+ Available objective functions and constraints:                        
+ for trait   'EBV'  in QTLMAS: min.EBV, max.EBV, lb.EBV, eq.EBV, ub.EBV
+ for kinship 'pKin' in QTLMAS: min.pKin, ub.pKin                       
+
+ ub  lb uniform
+
+constraints: ub.pKin = 0.01 
+
+--- attempting solver: alabama ---
+
+Using solver 'alabama' with parameters: 
+             Value
+lam0       default
+sig0       default
+eps        default
+itmax      default
+ilack.max  default
+trace        FALSE
+method     default
+NMinit     default
+i.scale    default
+e.scale    default
+kkt2.check default
+fnscale    default
+parscale   default
+ndeps      default
+maxit      default
+abstol     default
+reltol     default
+alpha      default
+beta       default
+gamma      default
+REPORT     default
+type       default
+lmm        default
+factr      default
+pgtol      default
+temp       default
+tmax       default
+
+            valid  solver                 status
+             TRUE alabama successful convergence
+
+   Variable                  Value      Bound    OK?
+   --------------------------------------------------
+   EBV                QTLMAS 108.8059 max        :      
+   --------------------------------------------------
+   lower bounds              all x  >=  lb     : TRUE 
+   upper bounds              all x  <=  ub     : TRUE 
+   breed contribution QTLMAS 1      ==  1      : TRUE 
+   sex contrib. diff. QTLMAS 0      ==  0      : TRUE 
+   EBV                QTLMAS 108.8059            :      
+   pKin               QTLMAS 0.01   <=  0.01   : TRUE 
+   --------------------------------------------------
+
+solver alabama succeeded in 297.6 s
+status: NULL
+
+Used solver: alabama 
+info: 'data.frame':	1 obs. of  3 variables:
+ $ valid : logi TRUE
+ $ solver: chr "alabama"
+ $ status: chr "successful convergence"
+realized pKin: 0.01 (target <= 0.01 )
+realized EBV: 108.8059 (differential vs pop mean: 1.3785 )
+sum(oc): 1   max(oc): 0.05884133 
+|oc > rho|: 57 of 1000 
+0.5 * c'Gc realized: 0.009748 
+sum(c sires): 0.5   sum(c dams): 0.5 
+selected (oc > rho): 57 total = 27 sires + 30 dams
+oc saved to ./results/optisel_mobps_nucleus_500_oc.csv 
+summary saved to ./results/optisel_mobps_nucleus_500.csv 

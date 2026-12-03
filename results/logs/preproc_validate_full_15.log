@@ -1,0 +1,75 @@
+
+Gurobi 13.0.1 (win64) logging started Thu Apr 30 19:36:38 2026
+
+Set parameter LogFile to value "C:\Users\eduardosalaz\source\ocs\results\logs\preproc_validate_full_15.log"
+Set parameter OutputFlag to value 1
+Set parameter InfUnbdInfo to value 1
+Gurobi Optimizer version 13.0.1 build v13.0.1rc0 (win64 - Windows 10.0 (19045.2))
+
+CPU model: AMD Ryzen 9 7940HS w/ Radeon 780M Graphics, instruction set [SSE2|AVX|AVX2|AVX512]
+Thread count: 8 physical cores, 16 logical processors, using up to 16 threads
+
+Non-default parameters:
+TimeLimit  1200
+InfUnbdInfo  1
+LogToConsole  0
+
+Optimize a model with 3228 rows, 2601445 columns and 10405780 nonzeros (Max)
+Model fingerprint: 0xbf759915
+Model has 2601445 linear objective coefficients
+Variable types: 0 continuous, 2601445 integer (0 binary)
+Coefficient statistics:
+  Matrix range     [9e-10, 1e+00]
+  Objective range  [1e-03, 4e+01]
+  Bounds range     [3e+00, 3e+00]
+  RHS range        [1e-01, 2e+02]
+
+Presolve removed 0 rows and 0 columns (presolve time = 5s)...
+Presolve time: 9.25s
+Presolved: 3228 rows, 2601445 columns, 10405780 nonzeros
+Variable types: 0 continuous, 2601445 integer (0 binary)
+Deterministic concurrent LP optimizer: primal simplex, dual simplex, and barrier
+Showing barrier log only...
+
+Root barrier log...
+
+Ordering time: 0.24s
+
+Barrier statistics:
+ AA' NZ     : 2.608e+06
+ Factor NZ  : 5.212e+06 (roughly 1.0 GB of memory)
+ Factor Ops : 1.122e+10 (less than 1 second per iteration)
+ Threads    : 6
+
+                  Objective                Residual
+Iter       Primal          Dual         Primal    Dual     Compl     Time
+   0   4.78533914e+07  2.68783559e+03  2.67e+06 1.26e+01  8.72e+00    55s
+   1   2.42496135e+07  5.17474801e+04  1.35e+06 1.17e+01  4.42e+00    56s
+
+Barrier performed 1 iterations in 55.58 seconds (17.43 work units)
+Barrier solve interrupted - model solved by another algorithm
+
+Concurrent spin time: 1.41s (can be avoided by choosing Method=3)
+
+Solved with dual simplex
+
+Root simplex log...
+
+Iteration    Objective       Primal Inf.    Dual Inf.      Time
+     122    5.0944722e+03   0.000000e+00   0.000000e+00     56s
+
+Root relaxation: objective 5.094472e+03, 122 iterations, 7.73 seconds (4.05 work units)
+
+    Nodes    |    Current Node    |     Objective Bounds      |     Work
+ Expl Unexpl |  Obj  Depth IntInf | Incumbent    BestBd   Gap | It/Node Time
+
+     0     0 5094.47221    0   12          - 5094.47221      -     -   57s
+H    0     0                    5094.2545794 5094.47221  0.00%     -   88s
+
+Explored 1 nodes (122 simplex iterations) in 88.65 seconds (20.76 work units)
+Thread count was 16 (of 16 available processors)
+
+Solution count 1: 5094.25 
+
+Optimal solution found (tolerance 1.00e-04)
+Best objective 5.094254579433e+03, best bound 5.094472205569e+03, gap 0.0043%

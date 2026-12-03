@@ -1,0 +1,78 @@
+
+Gurobi 13.0.1 (win64) logging started Wed Apr 29 05:29:12 2026
+
+Set parameter LogFile to value "C:\Users\eduardosalaz\source\ocs\results\logs\pareto_f2_inf_n0p15.log"
+Set parameter OutputFlag to value 1
+Set parameter InfUnbdInfo to value 1
+Gurobi Optimizer version 13.0.1 build v13.0.1rc0 (win64 - Windows 10.0 (19045.2))
+
+CPU model: AMD Ryzen 9 7940HS w/ Radeon 780M Graphics, instruction set [SSE2|AVX|AVX2|AVX512]
+Thread count: 8 physical cores, 16 logical processors, using up to 16 threads
+
+Non-default parameters:
+TimeLimit  900
+InfUnbdInfo  1
+LogToConsole  0
+
+Optimize a model with 3228 rows, 2601445 columns and 10405780 nonzeros (Max)
+Model fingerprint: 0x7b604f0a
+Model has 2601445 linear objective coefficients
+Variable types: 0 continuous, 2601445 integer (0 binary)
+Coefficient statistics:
+  Matrix range     [9e-10, 1e+00]
+  Objective range  [1e-03, 4e+01]
+  Bounds range     [3e+00, 3e+00]
+  RHS range        [1e-01, 2e+02]
+
+User MIP start did not produce a new incumbent solution
+User MIP start violates constraint R0 by 0.079597025
+
+Presolve time: 4.58s
+Presolved: 3228 rows, 2601445 columns, 10405780 nonzeros
+Variable types: 0 continuous, 2601445 integer (0 binary)
+Deterministic concurrent LP optimizer: primal simplex, dual simplex, and barrier
+Showing barrier log only...
+
+Root barrier log...
+
+Ordering time: 0.13s
+
+Barrier statistics:
+ AA' NZ     : 2.608e+06
+ Factor NZ  : 5.212e+06 (roughly 1.0 GB of memory)
+ Factor Ops : 1.122e+10 (less than 1 second per iteration)
+ Threads    : 6
+
+                  Objective                Residual
+Iter       Primal          Dual         Primal    Dual     Compl     Time
+   0   1.27685212e+08  2.68783546e+03  7.13e+06 1.26e+01  2.39e+01    25s
+   1   6.71078281e+07  3.24923574e+05  3.69e+06 1.08e+01  1.24e+01    25s
+
+Barrier performed 1 iterations in 25.17 seconds (17.55 work units)
+Barrier solve interrupted - model solved by another algorithm
+
+Concurrent spin time: 0.66s (can be avoided by choosing Method=3)
+
+Solved with dual simplex
+
+Root simplex log...
+
+Iteration    Objective       Primal Inf.    Dual Inf.      Time
+      82    4.9233254e+03   0.000000e+00   0.000000e+00     25s
+
+Root relaxation: objective 4.923325e+03, 82 iterations, 4.19 seconds (4.35 work units)
+Another try with MIP start
+
+    Nodes    |    Current Node    |     Objective Bounds      |     Work
+ Expl Unexpl |  Obj  Depth IntInf | Incumbent    BestBd   Gap | It/Node Time
+
+H    0     0                    4923.0563816 4923.32542  0.01%     -   26s
+     0     0 4923.32542    0    2 4923.05638 4923.32542  0.01%     -   26s
+
+Explored 1 nodes (82 simplex iterations) in 26.37 seconds (18.29 work units)
+Thread count was 16 (of 16 available processors)
+
+Solution count 1: 4923.06 
+
+Optimal solution found (tolerance 1.00e-04)
+Best objective 4.923056381604e+03, best bound 4.923325423386e+03, gap 0.0055%

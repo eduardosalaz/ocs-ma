@@ -1,0 +1,53 @@
+\section*{Acknowledgments}
+The authors received no specific funding for this work.
+During the preparation of this work the authors used an AI
+assistant (Claude, Anthropic) for coding assistance, for producing the
+figures, for setting up the R data-simulation pipeline (MoBPS and
+\textsc{optiSel}), and for editing manuscript text. The
+authors reviewed and verified all code, results and text, and take full
+responsibility for the content of the publication.
+
+\section*{Conflict of interest statement}
+EST is an employee of AMPL Optimization Inc., the developer of the
+AMPL modeling language in which the formulations of this study are
+implemented. AMPL Optimization Inc.\ had no role in the design of the
+study, the analysis, the interpretation of the results, or the decision
+to publish; the formulations are stated mathematically in
+\Cref{sec:m:methods} and in the Supporting Information and can be
+implemented in any modeling language, and the solvers used (HiGHS, Gurobi) are independent of AMPL
+Optimization Inc. JEGR declares no conflict of interest.
+
+\section*{Ethics statement}
+Not applicable. The study uses a public simulated benchmark (QTLMAS2010),
+populations simulated with MoBPS and previously published pig genotypes
+\citep{cleveland2012}; no new data were collected from animals and no
+human participants were involved.
+
+\section*{Author contributions}
+EST conceived the study, implemented the formulations, checks and
+experiments, analyzed the results and drafted the manuscript. JEGR
+contributed to the design of the computational study and the
+interpretation of the results and revised the manuscript. Both authors
+read and approved the final version.
+
+\section*{Data availability statement}
+The data that support the findings of this study, together with all
+AMPL model files, Python drivers, analysis scripts, per-solve
+solver logs, and the result files underlying every table and
+figure, are openly available in Zenodo at \url{https://doi.org/10.5281/zenodo.24038353}
+\citep{salazar2026archive} and on GitHub
+(\url{https://github.com/eduardosalaz/ocs-ma}). The QTLMAS2010 dataset is
+publicly available
+\citep{szydlowski2011}; the MoBPS-simulated populations are included in
+the archive together with the generating R configurations and seeds.
+The PIC genotypes are publicly available as File S1 of
+\citet{cleveland2012}; the candidate cohort derived from them and its
+build script are in the archive.
+The run of the published GOCSMA pipeline (\Cref{tab:gocsma_drift}) uses
+an adaptation of the published GOCSMA script with the same models,
+solvers and settings, changed only to read local files, loop over our
+budgets, skip plotting and output the group coancestry of the final
+plan; the adapted script is included. The models require an AMPL license; the integer linear
+programs run with the open-source HiGHS solver, and continuous and
+integer OCS require Gurobi or another solver for convex quadratic
+constraints.

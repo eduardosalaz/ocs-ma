@@ -1,0 +1,65 @@
+% =============================================================================
+% Title, author block, abstract, keywords
+% =============================================================================
+
+\title{\papertitle}
+
+\author{%
+  Eduardo Salazar-Treviño$^{1,*}$ \and
+  José Emmanuel Gómez-Rocha$^{2}$%
+}
+
+\date{%
+  $^{1}$Facultat de Matem\`{a}tiques i Estad\'istica, Universitat Polit\`{e}cnica de Catalunya, Barcelona, Spain \\
+  $^{2}$Instituto Tecnológico y de Estudios Superiores de Monterrey, Monterrey, México \\
+  $^{*}$Corresponding author: \texttt{eduardo.salazar.trevino@estudiantat.upc.edu}
+  (ORCID 0009-0006-9872-4825) \\
+  J.~E.~G\'omez-Rocha: \texttt{Emmanuel.gr@tec.mx}
+  (ORCID 0000-0002-0295-3003) \\[1ex]
+  \today
+}
+
+\maketitle
+
+\begin{abstract}
+\noindent
+Optimum contribution selection (OCS) is usually sequential:
+continuous contributions are optimized, turned into whole numbers of
+matings, usually by rounding, and mates allocated. We bounded the genetic gain
+this step can lose, for one generation with additive merit, a
+group-coancestry budget and limits on matings per animal. Gain and group
+coancestry depend only on how many matings each animal receives,
+so no plan in whole matings can exceed continuous OCS with the same
+constraints, and the difference from a final plan bounds the loss. On a
+pig line, two simulated populations and a multi-generation
+benchmark, with 150 to 1\,000 matings and six budgets, the bound was
+at most $\numNSPIConefiftyRepPct\%$ of gain whichever way the plan met
+the budget. With 30 matings the bound for the rounded plan, repaired
+by single moves, reached $\numNSQTLthirtyRepPct\%$ on the
+benchmark and $\numNSPICthirtyRepPct\%$ on the pig line, and a local
+search lowered these to $\numNSQTLthirtyAfterLsPct\%$ and
+$\numNSPICthirtyAfterLsPct\%$. The bound grew with the share of the
+budget taken by the coancestry floor, the
+lowest group coancestry the number of matings allows. On sets of 25
+sires and 75 dams, simulated or real, the integer
+problem was solved to tolerance in $\numSSallSolved$ of
+$\numSSallInt$ cases, the rest at the three tightest budgets; where
+solved, local-search plans were within
+$\numSSallLsGapMax\%$ of its optimum.
+Final
+plans should be checked by recomputing group coancestry: in
+the published GOCSMA pipeline, mate allocation changes how often each
+parent is used, and the final plan exceeded the budget at the published
+setting.
+\end{abstract}
+
+\noindent
+\textbf{Keywords:}
+optimum contribution selection,
+mate allocation,
+mate selection,
+group coancestry,
+integer programming,
+genomic relationship matrix
+
+\bigskip

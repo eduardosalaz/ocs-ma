@@ -1,0 +1,100 @@
+% =============================================================================
+% Introduction
+% =============================================================================
+\section{Introduction}
+\label{sec:background}
+
+Optimum contribution selection (OCS) \citep{meuwissen1997,woolliams2015}
+is the standard way to balance expected genetic gain against the loss of
+genetic diversity in a breeding program. It chooses the genetic
+contributions of the candidates to the next generation so that their
+expected merit is maximal while their group coancestry stays below a
+bound. With continuous contributions the problem is convex and is solved
+routinely, for example by interior-point, semidefinite or second-order
+cone methods
+\citep{pongwong2007,yamashita2018}.
+
+A breeding program has to turn contributions into matings. The usual
+practice is sequential: the continuous contributions are turned into
+whole numbers of matings or offspring per animal, by rounding
+\citep[e.g.][]{grundy1998}, by dropping small contributions and
+rescaling the rest, or by judgment,
+and a mate-allocation step then
+decides who is mated to whom, commonly by minimizing the average
+coancestry of the mated pairs \citep{sonesson2000}. Software
+built around the continuous problem, such as \textsc{optiSel}
+\citep{wellmann2019}, follows this order, and applied studies likewise optimize contributions
+and leave the matings to a later step \citep{stock2023,wolf2025}. The recent GOCSMA pipeline
+(genomic optimum contribution selection and mate allocation;
+\citealp{waldmann2025}) also selects parents by continuous OCS first, but
+its mate-allocation step chooses the matings, and with them the number
+of matings of each parent, in one optimization. Other methods work with
+whole numbers from the start. \textsc{EVA} \citep{berg2006,henryon2015}
+searches over whole numbers of matings per candidate with an
+evolutionary algorithm, with a penalty on average relationship in
+place of a constraint, and mates are allocated afterwards, as in a
+recent study of small pig conservation populations \citep{zhao2025}.
+With it, \citet{henryon2015} found that allocating matings to sires in
+multiples of 5 to 20, among 300 matings, kept most of the additional
+long-term gain of unrestricted OCS over truncation selection, and that
+multiples of 50 and 100 did not.
+\citet{fernandez1999} posed the choice of parents and of their integer
+numbers of offspring, trading response against coancestry, as integer
+linear and quadratic programs, solved by mathematical programming and
+by simulated annealing; they noted, without showing data, that rounding
+the continuous solution to the nearest integers gave quite good
+solutions. \citet{fernandez2001abc} chose numbers of offspring per pair
+by simulated annealing. Mate
+selection decides selection and mating together: \citet{jansen1985}
+chose mating pairs by linear programming on predicted progeny merit,
+\citet{toro1990} posed
+it as an integer linear program with a bound on the average coancestry
+of the mated pairs, \citet{kinghorn2011} gave a general mate-selection
+algorithm, and \textsc{AlphaMate} \citep{gorjanc2018alphamate} searches
+over whole mating plans; in dairy herds, allocating mates with genomic
+relationships reduced the inbreeding of the progeny at little cost in
+merit \citep{pryce2012}. In conservation programs, choosing
+contributions and matings in one step was as effective as doing it in
+two \citep{fernandez2001abc}, and \citet{endelman2025}, in simulations
+with dominance, found little long-term advantage of optimum mate allocation over OCS followed by
+random mating, with continuous contributions. In tree breeding, the selection
+of a fixed number of equally contributing parents under a
+group-coancestry constraint has been solved exactly by branch-and-bound
+and mixed-integer conic methods \citep{mullin2016,safarina2019} and
+approximately from conic relaxations \citep{safarina2020}.
+
+We call this conversion the rounding step, whatever form it takes.
+Apart from the remark of \citet{fernandez1999} and the long-term cost
+of coarse restrictions on sires measured by \citet{henryon2015}, we
+know of no measurement of how much gain the rounding step costs in one generation
+against the best plan in whole matings under the same constraints, or
+of how this cost depends on the size of the program. Heuristic searches return a plan but no guarantee of how
+far it is from the best one. With few matings the question matters,
+because each mating is then a large share of an animal's contribution.
+
+This paper addresses it in a deliberately narrow setting: one
+generation, additive merit of a single trait or index, the classical
+group-coancestry constraint, limits on the number of matings per
+animal, every sire allowed with every dam, and the same expected
+number of progeny from every mating, so that matings and offspring
+count alike. Limits on the inbreeding
+of individual progeny, non-additive merit, pairs that cannot be mated
+and logistic restrictions, which are the usual reasons for mate
+selection, are outside it. In this setting expected gain and group
+coancestry depend on the mating plan only through the number of matings
+of each animal. The best plan is then the best set of whole mating
+counts, and continuous OCS with the same limits bounds its gain from
+above. The gain that any method can add to a sequential plan that meets its
+constraints, however its whole numbers were obtained, is therefore at
+most the gap between that plan and the continuous optimum, and one
+convex solve measures it. We compute this
+bound on a public benchmark, two simulated populations and one line of
+real pig genotypes, with the number of matings varied from 30 to 1\,000,
+and on small candidate sets of 25 sires and 75 dams, simulated or
+drawn from the pig line, and relate it to the lowest group coancestry
+that the number of matings allows. Because the bound is not the loss
+itself, we compare it with what a simple local search on the mating
+counts and a mixed-integer solver recover. Finally, we
+describe two checks on the final plan on which any such comparison
+depends, with the published GOCSMA pipeline as an example of a plan
+that fails one of them.

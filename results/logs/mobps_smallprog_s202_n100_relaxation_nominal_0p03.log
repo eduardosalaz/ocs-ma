@@ -1,0 +1,110 @@
+
+Gurobi 13.0.1 (win64) logging started Wed Nov 18 22:26:17 2026
+
+Set parameter LogFile to value "C:\Users\eduardosalaz\source\ocs\results\logs\mobps_smallprog_s202_n100_relaxation_nominal_0p03.log"
+Set parameter OutputFlag to value 1
+Set parameter InfUnbdInfo to value 1
+Gurobi Optimizer version 13.0.1 build v13.0.1rc0 (win64 - Windows 10.0 (19045.2))
+
+CPU model: AMD Ryzen 9 7940HS w/ Radeon 780M Graphics, instruction set [SSE2|AVX|AVX2|AVX512]
+Thread count: 8 physical cores, 16 logical processors, using up to 16 threads
+
+Non-default parameters:
+TimeLimit  900
+BarQCPConvTol  1e-10
+InfUnbdInfo  1
+LogToConsole  0
+QCPDual  1
+
+Optimize a model with 2 rows, 100 columns and 100 nonzeros (Max)
+Model has 100 linear objective coefficients
+Model has 1 quadratic constraint
+Coefficient statistics:
+  Matrix range     [1e+00, 1e+00]
+  QMatrix range    [7e-05, 1e+00]
+  Objective range  [3e-02, 2e+00]
+  Bounds range     [1e-02, 5e-01]
+  RHS range        [5e-01, 5e-01]
+  QRHS range       [6e-02, 6e-02]
+
+Presolve time: 0.01s
+Presolved: 101 rows, 200 columns, 5248 nonzeros
+Presolved model has 1 second-order cone constraint
+Ordering time: 0.00s
+
+Barrier statistics:
+ AA' NZ     : 5.026e+03
+ Factor NZ  : 5.151e+03
+ Factor Ops : 3.486e+05 (less than 1 second per iteration)
+ Threads    : 1
+
+                  Objective                Residual
+Iter       Primal          Dual         Primal    Dual     Compl     Time
+   0   3.40091207e-02  4.75588783e+00  7.50e+00 1.55e+00  2.24e-01     0s
+   1   1.19368675e-01  4.68490387e+00  8.25e-06 1.78e-15  1.52e-02     0s
+   2   5.05369040e-01  1.73270198e+00  9.07e-12 1.55e-15  4.08e-03     0s
+   3   7.20943968e-01  9.45393622e-01  5.27e-13 1.33e-15  7.46e-04     0s
+   4   7.95704563e-01  8.32631168e-01  1.09e-14 1.42e-14  1.23e-04     0s
+   5   8.14777218e-01  8.19659915e-01  5.95e-15 1.53e-14  1.62e-05     0s
+   6   8.18223692e-01  8.18397552e-01  8.94e-14 1.91e-13  5.78e-07     0s
+   7   8.18328948e-01  8.18345347e-01  4.37e-13 9.00e-12  5.45e-08     0s
+   8   8.18341492e-01  8.18343099e-01  3.30e-12 8.87e-13  5.34e-09     0s
+   9   8.18342235e-01  8.18342385e-01  4.74e-11 3.85e-12  5.00e-10     0s
+  10   8.18342278e-01  8.18342359e-01  1.07e-11 4.82e-10  2.70e-10     0s
+  11   8.18342279e-01  8.18342343e-01  6.42e-12 6.28e-10  2.15e-10     0s
+  12   8.18342279e-01  8.18342334e-01  3.33e-12 6.36e-10  1.85e-10     0s
+  13   8.18342279e-01  8.18342326e-01  1.72e-12 2.01e-10  1.56e-10     0s
+  14   8.18342279e-01  8.18342321e-01  1.01e-12 4.22e-10  1.40e-10     0s
+  15   8.18342279e-01  8.18342304e-01  7.26e-13 5.72e-10  8.32e-11     0s
+  16   8.18342279e-01  8.18342301e-01  4.31e-13 4.66e-10  7.38e-11     0s
+  17   8.18342279e-01  8.18342299e-01  4.61e-13 1.08e-09  6.61e-11     0s
+  18   8.18342279e-01  8.18342292e-01  2.93e-13 9.42e-11  4.42e-11     0s
+  19   8.18342279e-01  8.18342280e-01  3.37e-13 6.02e-11  4.76e-12     0s
+  20   8.18342279e-01  8.18342279e-01  9.28e-12 1.02e-09  9.18e-13     0s
+  21   8.18342279e-01  8.18342279e-01  9.12e-12 6.28e-10  5.71e-14     0s
+
+Barrier solved model in 21 iterations and 0.03 seconds (0.02 work units)
+Optimal objective 8.18342279e-01
+
+Solving KKT system to obtain QCP duals...
+
+Optimize a model with 3 rows, 100 columns and 200 nonzeros (Max)
+Model fingerprint: 0xfd405115
+Model has 100 linear objective coefficients and an objective constant of 7.7804289161990253e-02
+Coefficient statistics:
+  Matrix range     [3e-03, 1e+00]
+  Objective range  [5e-03, 2e+00]
+  QObjective range [2e+00, 2e+00]
+  Bounds range     [1e-02, 5e-01]
+  RHS range        [1e-01, 5e-01]
+
+Presolve time: 0.03s
+Presolved: 3 rows, 100 columns, 200 nonzeros
+Ordering time: 0.00s
+
+Barrier statistics:
+ AA' NZ     : 2.000e+00
+ Factor NZ  : 6.000e+00
+ Factor Ops : 1.400e+01 (less than 1 second per iteration)
+ Threads    : 1
+
+                  Objective                Residual
+Iter       Primal          Dual         Primal    Dual     Compl     Time
+   0  -2.49999997e+07  2.50029701e+07  7.50e+04 3.76e+02  8.13e+05     0s
+   1  -1.46868310e+05  1.49823578e+05  5.65e+03 2.83e+01  6.16e+04     0s
+   2  -4.16952534e-01  3.23301414e+03  4.77e+00 2.39e-02  6.81e+01     0s
+   3  -1.12288006e-01  1.73408594e+03  4.77e-06 2.39e-08  8.63e+00     0s
+   4  -1.11229678e-01  6.49093959e+00  1.33e-08 6.72e-11  3.28e-02     0s
+   5   3.77489695e-01  2.67239382e+00  1.35e-14 1.14e-15  1.14e-02     0s
+   6   6.04827080e-01  1.42936766e+00  3.55e-15 3.42e-16  4.10e-03     0s
+   7   7.32967648e-01  9.75769598e-01  4.44e-16 1.86e-16  1.21e-03     0s
+   8   7.99294741e-01  8.47268426e-01  5.55e-16 1.49e-16  2.39e-04     0s
+   9   8.16313980e-01  8.20880404e-01  2.22e-16 1.73e-16  2.27e-05     0s
+  10   8.18264520e-01  8.18437155e-01  4.44e-16 1.48e-16  8.59e-07     0s
+  11   8.18341153e-01  8.18345098e-01  2.78e-16 1.31e-16  1.96e-08     0s
+  12   8.18342266e-01  8.18342418e-01  3.33e-16 1.62e-16  7.57e-10     0s
+  13   8.18342279e-01  8.18342283e-01  4.44e-16 1.60e-16  1.99e-11     0s
+
+Barrier solved model in 13 iterations and 0.03 seconds (0.02 work units)
+Optimal objective 8.18342279e-01
+

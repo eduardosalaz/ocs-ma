@@ -1,0 +1,93 @@
+
+Gurobi 13.0.1 (win64) logging started Wed Nov 18 22:55:28 2026
+
+Set parameter LogFile to value "C:\Users\eduardosalaz\source\ocs\results\logs\mobps_nucleus_500_f3_marginal_lsstart_0p03.log"
+Set parameter OutputFlag to value 1
+Set parameter InfUnbdInfo to value 1
+Gurobi Optimizer version 13.0.1 build v13.0.1rc0 (win64 - Windows 10.0 (19045.2))
+
+CPU model: AMD Ryzen 9 7940HS w/ Radeon 780M Graphics, instruction set [SSE2|AVX|AVX2|AVX512]
+Thread count: 8 physical cores, 16 logical processors, using up to 8 threads
+
+Non-default parameters:
+TimeLimit  300
+MIPGap  1e-06
+InfUnbdInfo  1
+LogToConsole  0
+MIQCPMethod  0
+Threads  8
+
+Optimize a model with 2 rows, 1000 columns and 1000 nonzeros (Max)
+Model fingerprint: 0xe4c1fb7a
+Model has 1000 linear objective coefficients
+Model has 1 quadratic constraint
+Variable types: 0 continuous, 1000 integer (0 binary)
+Coefficient statistics:
+  Matrix range     [1e+00, 1e+00]
+  QMatrix range    [6e-07, 1e+00]
+  Objective range  [4e-04, 1e+00]
+  Bounds range     [3e+00, 5e+02]
+  RHS range        [5e+02, 5e+02]
+  QRHS range       [6e+04, 6e+04]
+
+Loaded user MIP start with objective 616.246
+
+Presolve time: 0.31s
+Presolved: 2 rows, 1000 columns, 1000 nonzeros
+Presolved model has 1 quadratic constraint(s)
+Variable types: 0 continuous, 1000 integer (0 binary)
+Root relaxation presolve time: 0.59s
+Root relaxation presolved: 1001 rows, 2000 columns, 502498 nonzeros
+Root relaxation presolved model has 1 second-order cone constraint
+Root barrier log...
+
+Ordering time: 0.04s
+
+Barrier statistics:
+ AA' NZ     : 5.000e+05
+ Factor NZ  : 5.010e+05 (roughly 5 MB of memory)
+ Factor Ops : 3.341e+08 (less than 1 second per iteration)
+ Threads    : 8
+
+                  Objective                Residual
+Iter       Primal          Dual         Primal    Dual     Compl     Time
+   0   6.64715306e+00  1.49813305e+04  3.23e+02 3.82e+00  8.30e+00     1s
+   1   3.10931908e+01  2.28360591e+03  3.55e-04 4.77e-15  7.65e-01     1s
+   2   3.53949774e+02  9.55905224e+02  3.90e-10 2.66e-15  2.03e-01     1s
+   3   4.89421666e+02  6.69783380e+02  1.48e-10 1.42e-15  6.03e-02     1s
+   4   5.80237969e+02  6.28736017e+02  3.57e-11 3.66e-15  1.62e-02     1s
+   5   5.99649039e+02  6.21752966e+02  1.54e-11 5.44e-15  7.38e-03     1s
+   6   6.04542248e+02  6.18047608e+02  1.08e-11 1.28e-15  4.50e-03     1s
+   7   6.13549702e+02  6.16845887e+02  1.82e-12 1.46e-14  1.10e-03     1s
+   8   6.16099664e+02  6.16350193e+02  4.55e-13 1.00e-13  8.36e-05     1s
+   9   6.16214823e+02  6.16255837e+02  3.92e-12 3.51e-12  1.37e-05     1s
+  10   6.16245795e+02  6.16249655e+02  5.96e-11 4.92e-11  1.29e-06     1s
+  11   6.16249251e+02  6.16249410e+02  2.36e-10 4.01e-11  5.29e-08     1s
+
+Barrier solved model in 11 iterations and 1.13 seconds (1.44 work units)
+Optimal objective 6.16249251e+02
+
+
+Root relaxation: objective 6.162493e+02, 0 iterations, 0.75 seconds (1.38 work units)
+
+    Nodes    |    Current Node    |     Objective Bounds      |     Work
+ Expl Unexpl |  Obj  Depth IntInf | Incumbent    BestBd   Gap | It/Node Time
+
+     0     0  616.24925    0   29  616.24621  616.24925  0.00%     -    1s
+     0     0  616.24925    0   15  616.24621  616.24925  0.00%     -    5s
+     0     2  616.24925    0   31  616.24621  616.24925  0.00%     -   11s
+     3     8  616.24904    2   31  616.24621  616.24917  0.00%   0.0   18s
+     7    16  616.24894    3   20  616.24621  616.24904  0.00%   0.0   24s
+    15    24  616.24894    4   11  616.24621  616.24894  0.00%   0.0   29s
+    23    49  616.24894    5   14  616.24621  616.24894  0.00%   0.0   47s
+    48   105  616.24894    9    5  616.24621  616.24894  0.00%   0.0   91s
+   104   187  616.24855   17   22  616.24621  616.24894  0.00%   0.0  188s
+   220   287  616.24768    9   15  616.24621  616.24894  0.00%   0.0  300s
+
+Explored 358 nodes (0 simplex iterations) in 300.03 seconds (749.30 work units)
+Thread count was 8 (of 16 available processors)
+
+Solution count 1: 616.246 
+
+Time limit reached
+Best objective 6.162462086280e+02, best bound 6.162488482274e+02, gap 0.0004%

@@ -1,0 +1,49 @@
+
+Gurobi 13.0.1 (win64) logging started Fri Aug 14 19:43:44 2026
+
+Set parameter LogFile to value "C:\Users\eduardosalaz\source\ocs\results\logs\capd_f2_sparse_3.log"
+Set parameter OutputFlag to value 1
+Set parameter InfUnbdInfo to value 1
+Gurobi Optimizer version 13.0.1 build v13.0.1rc0 (win64 - Windows 10.0 (19045.2))
+
+CPU model: AMD Ryzen 9 7940HS w/ Radeon 780M Graphics, instruction set [SSE2|AVX|AVX2|AVX512]
+Thread count: 8 physical cores, 16 logical processors, using up to 16 threads
+
+Non-default parameters:
+TimeLimit  600
+InfUnbdInfo  1
+LogToConsole  0
+
+Optimize a model with 1642 rows, 14398 columns and 51301 nonzeros (Max)
+Model fingerprint: 0x4b80eee3
+Model has 14398 linear objective coefficients
+Variable types: 0 continuous, 14398 integer (0 binary)
+Coefficient statistics:
+  Matrix range     [3e-07, 1e+00]
+  Objective range  [2e+00, 4e+01]
+  Bounds range     [3e+00, 3e+00]
+  RHS range        [1e-01, 2e+02]
+
+Found heuristic solution: objective 3497.9526814
+Presolve removed 47 rows and 0 columns
+Presolve time: 0.04s
+Presolved: 1595 rows, 14398 columns, 43192 nonzeros
+Variable types: 0 continuous, 14398 integer (0 binary)
+
+Root relaxation: objective 5.174106e+03, 1585 iterations, 0.10 seconds (0.48 work units)
+
+    Nodes    |    Current Node    |     Objective Bounds      |     Work
+ Expl Unexpl |  Obj  Depth IntInf | Incumbent    BestBd   Gap | It/Node Time
+
+     0     0 5174.10624    0    2 3497.95268 5174.10624  47.9%     -    0s
+H    0     0                    5173.1574416 5174.10624  0.02%     -    0s
+H    0     0                    5173.1993359 5174.10624  0.02%     -    0s
+H    0     0                    5173.9438513 5174.10624  0.00%     -    0s
+
+Explored 1 nodes (1585 simplex iterations) in 0.17 seconds (0.55 work units)
+Thread count was 16 (of 16 available processors)
+
+Solution count 4: 5173.94 5173.2 5173.16 3497.95 
+
+Optimal solution found (tolerance 1.00e-04)
+Best objective 5.173943851279e+03, best bound 5.174106235581e+03, gap 0.0031%

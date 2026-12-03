@@ -1,0 +1,80 @@
+
+Gurobi 13.0.1 (win64) logging started Wed Nov 11 02:16:20 2026
+
+Set parameter LogFile to value "C:\Users\eduardosalaz\source\ocs\results\logs\qtlmas2010_f3_marginal_nominal_0p005.log"
+Set parameter OutputFlag to value 1
+Set parameter InfUnbdInfo to value 1
+Gurobi Optimizer version 13.0.1 build v13.0.1rc0 (win64 - Windows 10.0 (19045.2))
+
+CPU model: AMD Ryzen 9 7940HS w/ Radeon 780M Graphics, instruction set [SSE2|AVX|AVX2|AVX512]
+Thread count: 8 physical cores, 16 logical processors, using up to 8 threads
+
+Non-default parameters:
+TimeLimit  1800
+MIPGap  1e-06
+InfUnbdInfo  1
+LogToConsole  0
+Threads  8
+
+Optimize a model with 2 rows, 3226 columns and 3226 nonzeros (Max)
+Model fingerprint: 0xc5da8d3b
+Model has 3226 linear objective coefficients
+Model has 1 quadratic constraint
+Variable types: 0 continuous, 3226 integer (0 binary)
+Coefficient statistics:
+  Matrix range     [1e+00, 1e+00]
+  QMatrix range    [2e-07, 2e+00]
+  Objective range  [3e-03, 2e+01]
+  Bounds range     [3e+00, 2e+02]
+  RHS range        [2e+02, 2e+02]
+  QRHS range       [9e+02, 9e+02]
+
+Loaded user MIP start with objective 4530.09
+
+Presolve time: 3.20s
+Presolved: 2 rows, 3226 columns, 3226 nonzeros
+Presolved model has 1 quadratic constraint(s)
+Variable types: 0 continuous, 3226 integer (0 binary)
+
+Root relaxation: objective 5.402009e+03, 2 iterations, 0.00 seconds (0.00 work units)
+
+    Nodes    |    Current Node    |     Objective Bounds      |     Work
+ Expl Unexpl |  Obj  Depth IntInf | Incumbent    BestBd   Gap | It/Node Time
+
+     0     0 5402.00943    0    - 4530.09096 5402.00943  19.2%     -    4s
+     0     0 5187.55830    0    2 4530.09096 5187.55830  14.5%     -    5s
+H    0     0                    4531.9503963 5187.55830  14.5%     -    8s
+H    0     0                    4532.3765077 5187.55830  14.5%     -   10s
+H    0     0                    4532.6326890 5187.55830  14.4%     -   10s
+H    0     0                    4532.6592155 5187.55830  14.4%     -   12s
+     0     0 5122.80127    0    3 4532.65922 5122.80127  13.0%     -   12s
+H    0     0                    4533.2071624 5122.80127  13.0%     -   24s
+     0     0 5083.39889    0    4 4533.20716 5083.39889  12.1%     -   24s
+     0     0 5058.59046    0    6 4533.20716 5058.59046  11.6%     -   41s
+     0     0 4992.24759    0    6 4533.20716 4992.24759  10.1%     -   57s
+     0     0 4992.20907    0    6 4533.20716 4992.20907  10.1%     -   72s
+     0     2 4989.99059    0    6 4533.20716 4989.99059  10.1%     -  105s
+    95   104 4989.99059   13    7 4533.20716 4989.99059  10.1%   2.1  110s
+H  105   112                    4533.5494747 4989.99059  10.1%   2.1  113s
+   111   208 4989.99059   14    7 4533.54947 4989.99059  10.1%   2.2  116s
+   207   239 4989.99059   24    6 4533.54947 4989.99059  10.1%   2.3  121s
+   238   429 4989.99059   27    6 4533.54947 4989.99059  10.1%   2.3  127s
+   428   577 4989.99059   50    5 4533.54947 4989.99059  10.1%   2.3  133s
+   578   715 infeasible   68      4533.54947 4989.99059  10.1%   2.2  138s
+   769   928 4971.40139   19    5 4533.54947 4989.99059  10.1%   2.3  145s
+   983   929 4989.99059   25    6 4533.54947 4989.99059  10.1%   2.4  187s
+   985   930 4538.25696    9  127 4533.54947 4538.25696  0.10%   2.4  242s
+   986   931 4538.25660   16  135 4533.54947 4538.25660  0.10%   2.4  263s
+   987   932 4538.25660   21  135 4533.54947 4538.25660  0.10%   2.4  278s
+   988   935 4538.22084   13  131 4533.54947 4538.25660  0.10%   2.4  620s
+   990   939 4538.15681   14  146 4533.54947 4538.22173  0.10%   2.4  813s
+   994   945 4538.10879   15  128 4533.54947 4538.16101  0.10%   2.4 1185s
+  1002   951 4538.06103   16  129 4533.54947 4538.12313  0.10%   2.4 1787s
+
+Explored 1010 nodes (2414 simplex iterations) in 1800.18 seconds (4086.48 work units)
+Thread count was 8 (of 16 available processors)
+
+Solution count 7: 4533.55 4533.21 4532.66 ... 4530.09
+
+Time limit reached
+Best objective 4.533549474691e+03, best bound 4.538123126565e+03, gap 0.1009%

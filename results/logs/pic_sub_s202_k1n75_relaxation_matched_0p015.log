@@ -1,0 +1,96 @@
+
+Gurobi 13.0.1 (win64) logging started Fri Nov 20 01:26:30 2026
+
+Set parameter LogFile to value "C:\Users\eduardosalaz\source\ocs\results\logs\pic_sub_s202_k1n75_relaxation_matched_0p015.log"
+Set parameter OutputFlag to value 1
+Set parameter InfUnbdInfo to value 1
+Gurobi Optimizer version 13.0.1 build v13.0.1rc0 (win64 - Windows 10.0 (19045.2))
+
+CPU model: AMD Ryzen 9 7940HS w/ Radeon 780M Graphics, instruction set [SSE2|AVX|AVX2|AVX512]
+Thread count: 8 physical cores, 16 logical processors, using up to 16 threads
+
+Non-default parameters:
+TimeLimit  900
+BarQCPConvTol  1e-10
+InfUnbdInfo  1
+LogToConsole  0
+QCPDual  1
+
+Optimize a model with 2 rows, 100 columns and 100 nonzeros (Max)
+Model has 100 linear objective coefficients
+Model has 1 quadratic constraint
+Coefficient statistics:
+  Matrix range     [1e+00, 1e+00]
+  QMatrix range    [2e-05, 1e+00]
+  Objective range  [4e-03, 3e+00]
+  Bounds range     [7e-03, 5e-01]
+  RHS range        [5e-01, 5e-01]
+  QRHS range       [3e-02, 3e-02]
+
+Presolve time: 0.01s
+Presolved: 101 rows, 200 columns, 5248 nonzeros
+Presolved model has 1 second-order cone constraint
+Ordering time: 0.00s
+
+Barrier statistics:
+ AA' NZ     : 5.026e+03
+ Factor NZ  : 5.151e+03
+ Factor Ops : 3.486e+05 (less than 1 second per iteration)
+ Threads    : 1
+
+                  Objective                Residual
+Iter       Primal          Dual         Primal    Dual     Compl     Time
+   0  -4.73596801e-02  9.79969562e-01  7.50e+00 2.44e+00  1.98e-01     0s
+   1   5.31002283e-02  2.05747212e+00  3.05e-02 2.11e-15  7.35e-03     0s
+   2   3.36068912e-01  7.80973010e-01  3.15e-04 8.33e-17  1.48e-03     0s
+   3   5.20509185e-01  6.75686817e-01  9.50e-05 3.33e-16  5.23e-04     0s
+   4   5.92804980e-01  6.34422842e-01  4.38e-06 3.77e-14  1.39e-04     0s
+   5   6.07946194e-01  6.12086465e-01  1.58e-07 4.88e-15  1.38e-05     0s
+   6   6.09561473e-01  6.09803732e-01  3.78e-09 4.44e-16  8.05e-07     0s
+   7   6.09668389e-01  6.09672246e-01  5.37e-11 1.55e-12  1.28e-08     0s
+   8   6.09670319e-01  6.09670349e-01  3.97e-13 1.01e-10  9.79e-11     0s
+   9   6.09670335e-01  6.09670335e-01  2.19e-12 1.01e-09  2.82e-13     0s
+
+Barrier solved model in 9 iterations and 0.01 seconds (0.01 work units)
+Optimal objective 6.09670335e-01
+
+Solving KKT system to obtain QCP duals...
+
+Optimize a model with 3 rows, 100 columns and 200 nonzeros (Max)
+Model fingerprint: 0xee074ae2
+Model has 100 linear objective coefficients and an objective constant of 4.4011573250298780e-02
+Coefficient statistics:
+  Matrix range     [2e-04, 1e+00]
+  Objective range  [4e-03, 3e+00]
+  QObjective range [2e+00, 2e+00]
+  Bounds range     [7e-03, 5e-01]
+  RHS range        [6e-02, 5e-01]
+
+Presolve removed 1 rows and 75 columns
+Presolve time: 0.01s
+Presolved: 2 rows, 25 columns, 50 nonzeros
+Ordering time: 0.00s
+
+Barrier statistics:
+ AA' NZ     : 1.000e+00
+ Factor NZ  : 3.000e+00
+ Factor Ops : 5.000e+00 (less than 1 second per iteration)
+ Threads    : 1
+
+                  Objective                Residual
+Iter       Primal          Dual         Primal    Dual     Compl     Time
+   0  -6.25123622e+06  6.25050000e+06  2.50e+04 0.00e+00  2.60e+05     0s
+   1  -3.64418316e+04  3.66729938e+04  1.74e+03 0.00e+00  1.83e+04     0s
+   2  -6.12755826e-01  6.48959735e+02  1.61e+00 0.00e+00  2.96e+01     0s
+   3  -1.93133030e-01  2.05525059e+02  1.61e-06 0.00e+00  4.03e+00     0s
+   4  -1.89552600e-01  9.81883299e-01  6.68e-09 0.00e+00  2.30e-02     0s
+   5   5.83784388e-01  9.76606581e-01  2.35e-11 0.00e+00  7.70e-03     0s
+   6   5.81760726e-01  6.42137227e-01  1.35e-12 0.00e+00  1.18e-03     0s
+   7   6.06978010e-01  6.11140519e-01  4.44e-16 1.47e-16  8.16e-05     0s
+   8   6.09654763e-01  6.09674026e-01  1.11e-16 9.71e-17  3.78e-07     0s
+   9   6.09670319e-01  6.09670338e-01  2.22e-16 1.57e-16  3.79e-10     0s
+  10   6.09670335e-01  6.09670335e-01  1.11e-16 1.59e-16  3.79e-13     0s
+
+Barrier solved model in 10 iterations and 0.01 seconds (0.01 work units)
+Optimal objective 6.09670335e-01
+

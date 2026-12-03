@@ -1,0 +1,101 @@
+
+Gurobi 13.0.1 (win64) logging started Fri Nov 20 04:46:31 2026
+
+Set parameter LogFile to value "C:\Users\eduardosalaz\source\ocs\results\logs\mobps_smallrel_s7_n25_f3_marginal_lsstart_0p01.log"
+Set parameter OutputFlag to value 1
+Set parameter InfUnbdInfo to value 1
+Gurobi Optimizer version 13.0.1 build v13.0.1rc0 (win64 - Windows 10.0 (19045.2))
+
+CPU model: AMD Ryzen 9 7940HS w/ Radeon 780M Graphics, instruction set [SSE2|AVX|AVX2|AVX512]
+Thread count: 8 physical cores, 16 logical processors, using up to 4 threads
+
+Non-default parameters:
+TimeLimit  120
+MIPGap  1e-06
+InfUnbdInfo  1
+LogToConsole  0
+MIQCPMethod  0
+Threads  4
+
+Optimize a model with 2 rows, 100 columns and 100 nonzeros (Max)
+Model fingerprint: 0x42e275fe
+Model has 100 linear objective coefficients
+Model has 1 quadratic constraint
+Variable types: 0 continuous, 100 integer (0 binary)
+Coefficient statistics:
+  Matrix range     [1e+00, 1e+00]
+  QMatrix range    [9e-05, 2e+00]
+  Objective range  [6e-04, 7e-01]
+  Bounds range     [3e+00, 3e+01]
+  RHS range        [3e+01, 3e+01]
+  QRHS range       [5e+01, 5e+01]
+
+Loaded user MIP start with objective 15.9318
+
+Presolve time: 0.01s
+Presolved: 2 rows, 100 columns, 100 nonzeros
+Presolved model has 1 quadratic constraint(s)
+Variable types: 0 continuous, 100 integer (0 binary)
+Root relaxation presolve time: 0.02s
+Root relaxation presolved: 101 rows, 200 columns, 5248 nonzeros
+Root relaxation presolved model has 1 second-order cone constraint
+Root barrier log...
+
+Ordering time: 0.00s
+
+Barrier statistics:
+ AA' NZ     : 5.026e+03
+ Factor NZ  : 5.151e+03
+ Factor Ops : 3.486e+05 (less than 1 second per iteration)
+ Threads    : 1
+
+                  Objective                Residual
+Iter       Primal          Dual         Primal    Dual     Compl     Time
+   0   9.08464017e-01  3.21288048e+02  5.45e+01 6.22e-01  1.77e+00     0s
+   1   4.91409367e+00  9.21564216e+01  4.02e-02 2.35e-01  3.11e-01     0s
+   2   9.49897567e+00  3.45368489e+01  1.08e-02 4.91e-02  8.77e-02     0s
+   3   1.43458227e+01  1.89540053e+01  6.13e-04 5.10e-03  1.58e-02     0s
+   4   1.59469674e+01  1.65886866e+01  1.58e-06 7.11e-04  2.20e-03     0s
+   5   1.61502639e+01  1.61899128e+01  1.77e-09 1.61e-05  1.33e-04     0s
+   6   1.61622843e+01  1.61678672e+01  9.22e-13 7.12e-13  1.86e-05     0s
+   7   1.61637112e+01  1.61639989e+01  5.09e-12 5.74e-12  9.56e-07     0s
+   8   1.61638571e+01  1.61638684e+01  2.20e-11 5.62e-11  3.77e-08     0s
+
+Barrier solved model in 8 iterations and 0.02 seconds (0.01 work units)
+Optimal objective 1.61638571e+01
+
+
+Root relaxation: objective 1.616386e+01, 0 iterations, 0.01 seconds (0.01 work units)
+
+    Nodes    |    Current Node    |     Objective Bounds      |     Work
+ Expl Unexpl |  Obj  Depth IntInf | Incumbent    BestBd   Gap | It/Node Time
+
+     0     0   16.16386    0   32   15.93176   16.16386  1.46%     -    0s
+     0     0   16.16386    0   32   15.93176   16.16386  1.46%     -    0s
+     0     2   16.16386    0   32   15.93176   16.16386  1.46%     -    0s
+  1156   644   15.98793   10   24   15.93176   16.06238  0.82%   0.0    5s
+  2475  1023     cutoff   31        15.93176   16.05361  0.76%   0.0   10s
+  3885  1060   15.97596   31   17   15.93176   16.05042  0.74%   0.0   15s
+  5486  1259     cutoff   33        15.93176   16.03486  0.65%   0.0   20s
+  6486  1498   15.93301   27   24   15.93176   16.02795  0.60%   0.0   25s
+  7514  1719     cutoff   32        15.93176   16.02172  0.56%   0.0   30s
+  8495  1867     cutoff   27        15.93176   16.01650  0.53%   0.0   35s
+  9343  2003   15.96583   28   22   15.93176   16.01233  0.51%   0.0   40s
+ 10309  2137   15.94076   28   23   15.93176   16.00896  0.48%   0.0   45s
+ 11377  2252     cutoff   27        15.93176   16.00502  0.46%   0.0   50s
+ 12977  2366   15.98610   26   23   15.93176   15.99995  0.43%   0.0   55s
+ 14533  2426   15.95312   26   22   15.93176   15.99519  0.40%   0.0   60s
+ 16169  2490     cutoff   33        15.93176   15.99054  0.37%   0.0   65s
+ 17812  2419     cutoff   28        15.93176   15.98611  0.34%   0.0   70s
+ 19430  2260     cutoff   27        15.93176   15.97986  0.30%   0.0   75s
+ 21070  1994     cutoff   27        15.93176   15.97324  0.26%   0.0   80s
+ 22720  1446   15.95584   28   22   15.93176   15.96406  0.20%   0.0   85s
+ 24771   185     cutoff   29        15.93176   15.94477  0.08%   0.0   91s
+
+Explored 25403 nodes (0 simplex iterations) in 91.76 seconds (130.01 work units)
+Thread count was 4 (of 16 available processors)
+
+Solution count 1: 15.9318 
+
+Optimal solution found (tolerance 1.00e-06)
+Best objective 1.593175835799e+01, best bound 1.593175835799e+01, gap 0.0000%

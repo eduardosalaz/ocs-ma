@@ -1,0 +1,411 @@
+% =============================================================================
+% Materials and Methods (main text)
+% =============================================================================
+\section{Materials and Methods}
+\label{sec:m:methods}
+
+\subsection{Problem and notation}
+\label{sec:m:notation}
+
+Let $\sires$ and $\dams$ be the candidate sires and dams, with $n_S$ and
+$n_D$ animals. Candidate $k$ has breeding value $\mu_k$ (true or
+estimated), and $\Gmat$ is the genomic relationship matrix of all
+candidates, computed by the first method of \citet{vanraden2008} with
+allele frequencies of the candidates themselves, so that relationships
+are expressed relative to the candidate cohort and are negative for
+pairs less related than average. $\Gmat$ is positive semidefinite,
+which makes the group-coancestry constraint convex. A mating plan assigns $\xij \ge 0$
+matings (integer) to sire $i$ and dam $j$, with $N$ matings in total, at
+most $\Capd$ matings per dam and at most $\Caps$ per sire. Candidate $k$
+then has $n_k$ matings (the row or column sum of the plan). Every
+mating is taken to give the same expected number of progeny, so the
+contribution of candidate $k$ is $w_k = n_k/(2N)$ and the contributions
+of each sex sum to one half. Three quantities describe a plan:
+\begin{align}
+  \text{expected merit of the progeny} \quad & \muvec^\top\wvec
+     = \frac{1}{N}\sum_{i,j}\frac{\mu_i+\mu_j}{2}\,\xij, \label{eq:f3_obj_through_w}\\
+  \text{group coancestry of the parents} \quad & \tfrac{1}{2}\,\wvec^\top\Gmat\,\wvec, \label{eq:m:group}\\
+  \text{mean relationship of mates} \quad & \abar = \frac{1}{N}\sum_{i,j} G_{ij}\,\xij. \label{eq:m:abar}
+\end{align}
+Genetic gain is the expected merit of the progeny minus the mean
+breeding value of the candidates. The group coancestry is the quantity
+bounded in OCS \citep{meuwissen1997}; it averages over all pairs of
+parents, including an animal with itself and pairs of the same sex.
+Half of $\abar$ is the expected inbreeding of the progeny relative to
+the candidate cohort. The first two quantities depend on the plan only
+through the contributions; the third depends on who is mated to whom.
+The bound on group coancestry is written $\theta$ and called the
+coancestry budget.
+
+\subsection{The sequential pipeline}
+\label{sec:f1capped}
+
+Stage~1 is continuous OCS with bounds on contributions:
+\begin{equation}
+  \max_{\wvec \ge 0} \; \muvec^\top\wvec
+  \quad\text{s.t.}\quad
+  \tfrac{1}{2}\,\wvec^\top\Gmat\,\wvec \le \theta,\quad
+  \sum_{i\in\sires} w_i = \sum_{j\in\dams} w_j = \tfrac{1}{2},\quad
+  w_i \le \frac{\Caps}{2N},\;\; w_j \le \frac{\Capd}{2N}.
+  \label{eq:F1stage1}
+\end{equation}
+Contributions below $10^{-4}$ are set to zero and the rest rescaled
+within sex, as in GOCSMA. The contributions are then rounded to integer
+mating counts that sum to $N$ in each sex: $2Nw_k$, held at the
+animal's limit where rescaling has pushed it above, is rounded down and
+the remaining matings go to the animals with the largest remainders,
+skipping animals already at their limit. Stage~2 allocates mates with
+these counts fixed, by minimum-coancestry mating \citep{sonesson2000}:
+\begin{equation}
+  \min_{\xvec \in \Zpos^{n_S\times n_D}} \; \sum_{i,j} G_{ij}\,\xij
+  \quad\text{s.t.}\quad
+  \sum_j \xij = n_i \;\;\forall i\in\sires,\qquad
+  \sum_i \xij = n_j \;\;\forall j\in\dams.
+  \label{eq:F1stage2clean}
+\end{equation}
+We call this the \emph{capped pipeline}. Its final plan respects the
+mating limits, but rounding moves its group coancestry away from
+$\theta$. Apart from the threshold and the limits per animal, its rounding is that of the
+function \texttt{noffspring} of \textsc{optiSel} \citep{wellmann2019}
+with the remainder allocated deterministically; by default that
+function allocates the remainder at random. We applied both to the
+stage-1 contributions for comparison (Section~\sref{si:impl}).
+
+\label{sec:f1thetasafe}
+The \emph{budget-search pipeline} adds one step, the \emph{budget
+search}: the value of
+$\theta$ given to stage~1 is lowered until the rounded plan has group
+coancestry at most the stated $\theta$, and then moved back toward
+$\theta$ by a few bisection steps while the plan stays within it
+(Section~\sref{si:search} of the Supporting Information). Its final plan
+satisfies every stated constraint, but the search is a heuristic and
+can leave part of the budget unused.
+
+\label{sec:m:ls}
+\paragraph{Rounding by local search.} Both pipelines round each animal's
+contribution separately. Starting from a plan in whole matings, the
+local search instead moves one mating at a time from one animal to
+another of the same sex. While the plan is over the budget it makes the
+move that brings it within the budget at the smallest loss of gain, or
+else the move that loses the least gain per unit of group coancestry
+removed; once within the budget it makes the move that adds the most
+gain while keeping the budget and the limits, and when no single move
+helps it tries pairs of moves in which the second restores the budget.
+It stops when no move improves the gain. The change that a move makes to
+$n^\top\Gmat n$ is computed from the stored vector $\Gmat n$ and three
+entries of $\Gmat$, so the search takes seconds and needs no solver. The first phase alone,
+applied to the plan of the capped pipeline, gives the \emph{repaired
+plan}, which brings a rounded plan within the budget without a new
+solve of stage~1. The
+full search was started from the repaired plan and from the plan of the
+budget-search pipeline, and the better result kept; mates were then
+allocated by \Cref{eq:F1stage2clean}.
+
+Two further pipelines serve as cases for the checks of
+\Cref{sec:m:checks}. The first is the published GOCSMA pipeline
+\citep{waldmann2025}, run with its own models and solvers at the six
+budgets of our grid, its script adapted only to read local files, loop
+over the budgets, skip plotting and output the group coancestry of its
+final plan
+(Section~\sref{si:gocsma}). Its mate-allocation stage chooses the
+matings among the selected animals by minimizing a
+contribution-weighted sum of pair relationships, subject to limits per
+dam and per pair (one mating per pair in its binary variant, three in
+its integer variant), so the number of matings of each parent, and with
+it the contributions, follow from that choice; \citet{waldmann2025}
+describes the matings as proportional to the contributions, but no
+constraint of the model makes them so. The second, the \emph{uncapped
+control}, is the capped pipeline without the upper bounds in
+\Cref{eq:F1stage1}, so the limit on matings per dam is never given to
+it.
+
+\subsection{Integer OCS and its relation to the pipeline}
+\label{sec:f3_factor}
+
+The joint problem with the group-coancestry constraint chooses the
+mating plan directly:
+\begin{equation}
+  \begin{aligned}
+    \max_{\xvec \in \Zpos^{n_S\times n_D}} \quad & \sum_{i,j}\frac{\mu_i+\mu_j}{2}\,\xij \\
+    \text{s.t.}\quad & \tfrac{1}{2}\,\wvec^\top\Gmat\,\wvec \le \theta,
+      \qquad w_i = \frac{1}{2N}\sum_j \xij,\quad w_j = \frac{1}{2N}\sum_i \xij,\\
+    & \sum_{i,j}\xij = N,\qquad \sum_j \xij \le \Caps\;\;\forall i,\qquad
+      \sum_i \xij \le \Capd\;\;\forall j .
+  \end{aligned}
+  \label{eq:F3}
+\end{equation}
+It is a convex mixed-integer program with $n_S \times n_D$ integer
+variables, 2.6 million on QTLMAS2010.
+
+\begin{proposition}\label{prop:f3_factor}
+The objective and every constraint of \Cref{eq:F3} depend on the mating
+plan only through the mating counts $n_k$. Any two plans with the same
+counts are both feasible or both infeasible and have the same objective
+value.
+\end{proposition}
+This is the familiar fact that, under an additive model and with the
+same expected number of progeny from every mating, the expected
+merit of the progeny and the group coancestry of the parents do not
+depend on the mating design, which is why OCS can be done before mating;
+here it turns \Cref{eq:F3} into a much smaller problem.
+
+\begin{lemma}\label{lem:fill}
+Let $n$ assign non-negative integer mating counts to sires and dams with
+$\sum_{i\in\sires} n_i = \sum_{j\in\dams} n_j = N$. If every sire may be
+mated to every dam and a pair may be mated more than once, there is an
+integer mating plan with these counts.
+\end{lemma}
+
+By \Cref{prop:f3_factor} and \Cref{lem:fill}, \Cref{eq:F3} has the same optimal
+value as \emph{integer OCS}, the problem in the mating counts alone:
+\begin{equation}
+  \max_{n \in \Zpos^{n_S+n_D}} \; \tfrac{1}{2}\,\muvec^\top n
+  \quad\text{s.t.}\quad
+  \sum_{i\in\sires} n_i = \sum_{j\in\dams} n_j = N,\quad
+  n^\top\Gmat\,n \le 8N^2\theta,\quad
+  n_i \le \Caps,\;\; n_j \le \Capd .
+  \label{eq:f3_marginal}
+\end{equation}
+It has $n_S + n_D$ integer variables (3\,226 on QTLMAS2010), and a
+mating plan with the optimal counts is obtained by
+\Cref{eq:F1stage2clean}. If some pairs cannot be mated, or matings per
+pair are limited, a plan with given counts need not exist (whether it
+does is a flow problem), and \Cref{eq:f3_marginal} is then a
+relaxation of the joint problem. Substituting
+$n = 2N\wvec$ in \Cref{eq:f3_marginal} and dropping the integrality
+requirement gives \Cref{eq:F1stage1}, up to the factor $N$ in the
+objective, so stage~1 is the continuous relaxation of integer OCS.
+
+\begin{corollary}\label{cor:ceiling}
+Suppose that at least one integer plan satisfies the constraints of
+\Cref{eq:F3} at a budget $\theta$. Let $v^{\mathrm{plan}}$ be the
+expected progeny merit of any such plan, $v^{\mathrm{int}}(\theta)$ the optimum of
+\Cref{eq:F3,eq:f3_marginal}, and $v^{\mathrm{cont}}(\theta)$ the optimum
+of stage~1, \Cref{eq:F1stage1}, all expressed as $\muvec^\top\wvec$
+(the objectives of \Cref{eq:F3,eq:f3_marginal} divided by $N$). Then
+\begin{equation*}
+  v^{\mathrm{plan}} \;\le\; v^{\mathrm{int}}(\theta) \;\le\; v^{\mathrm{cont}}(\theta).
+\end{equation*}
+\end{corollary}
+The proofs of the three statements are in Section~\sref{si:impl}.
+Two consequences are used below. A sequential plan that satisfies the
+stated constraints cannot have more gain than the optimum of
+\Cref{eq:f3_marginal}; a pipeline with more gain than that optimum has violated a
+constraint. The gain that joint optimization can add to a feasible
+sequential plan is at most $v^{\mathrm{cont}}(\theta) -
+v^{\mathrm{plan}}$: what the plan lost by rounding, together with any
+budget it left unused. We call this the \emph{relaxation bound} and
+computed $v^{\mathrm{cont}}(\theta)$ as a Lagrangian bound from the
+solution of stage~1 and the multiplier of its coancestry constraint,
+which is valid whatever the precision of the solve
+(Section~\sref{si:impl}).
+
+We solved \Cref{eq:f3_marginal} starting from the local search's plan, with a
+time limit of 5 minutes per budget on the four large sets, where most
+solves stopped at the limit (Table~\sref{si:tab:intsolves}), and of 2
+minutes on the small candidate sets, with longer reruns of the solves
+that stopped there (Section~\sref{si:impl}). The integer optimum lies
+between the best plan found, by the solver or the local search, and the
+relaxation bound. The solver's own bound depends on its tolerances, and
+we use it in three places only: to count the
+large-set solves that reached their tolerance, to measure the loss on
+the small candidate sets, and in the solves on reduced candidate sets
+described next. Statements in these places hold to the solver's tolerances; every
+other upper bound in this article is the relaxation bound.
+
+On the PIC line and QTLMAS2010 with 30 and 60 matings, where that
+interval was wide, we also computed a bound that uses the integer
+structure of the contributions, removed the candidates that it excludes
+from any better plan, and solved integer OCS on the rest
+(Section~\sref{si:reduced}); on QTLMAS2010 this last step was run at
+only one of the three tightest budgets. \Cref{tab:terms} lists the plans and the quantities used in
+the rest of the article.
+
+\begin{table}[t]
+  \centering
+  \caption{Plans and quantities. Gains are $\muvec^\top\wvec$ of a plan;
+    bounds are given as a percentage of the gain of the plan they refer
+    to.}
+  \label{tab:terms}
+  \small
+  \begin{tabular}{@{}p{0.27\linewidth}p{0.69\linewidth}@{}}
+    \toprule
+    Term & Meaning \\
+    \midrule
+    \multicolumn{2}{@{}l}{\textit{Plans in whole matings}} \\
+    Capped pipeline & Continuous OCS with the limits on matings as bounds
+      on contributions, rounding by largest remainders, minimum-coancestry
+      mating. Its group coancestry can end above or below $\theta$. \\
+    Budget-search pipeline & The capped pipeline with the $\theta$ given
+      to stage~1 lowered until the rounded plan is within $\theta$; it
+      can leave part of the budget unused. \\
+    Repaired plan & The capped pipeline's plan brought within $\theta$ by
+      moving single matings at the least loss of gain. \\
+    Local search & Single and paired moves of matings that raise gain
+      within $\theta$ and the limits, from the repaired and the
+      budget-search plans. \\
+    Integer OCS & \Cref{eq:f3_marginal}, solved from the local search's
+      plan; its optimum is the best plan in whole matings. \\
+    Uncapped control & The capped pipeline without the bounds on
+      contributions (Section~\sref{si:unbounded}). \\
+    \addlinespace
+    \multicolumn{2}{@{}l}{\textit{Quantities}} \\
+    Relaxation bound & Optimum of continuous OCS at $\theta$ minus the
+      gain of a plan: the most that any plan in whole matings within
+      $\theta$ and the limits could add to it. \\
+    Bound left & Relaxation bound above the best plan found by the local
+      search or integer OCS or, where stated, above the local search's
+      plan alone. \\
+    Bound at the realized coancestry & Relaxation bound for the capped
+      pipeline's plan with $\theta$ set to the group coancestry that plan
+      has. \\
+    Solver's bound & Upper bound reported by the integer solver; used only
+      where stated, and valid to its tolerances. \\
+    Coancestry floor & Smallest group coancestry of any plan with $N$
+      matings that we found; an estimate from above of the lowest
+      attainable. \\
+    Floor share & Coancestry floor divided by $\theta$. \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Two checks on a final mating plan}
+\label{sec:m:checks}
+
+For any integer mating plan, however produced, (i) compute the mating
+counts, the contributions $w_k = n_k/(2N)$ and the group coancestry
+$\tfrac{1}{2}\wvec^\top\Gmat\wvec$, and compare it with the budget
+$\theta$ given to the optimization; (ii) tabulate the number of matings per sire and
+per dam and compare them with the limits of the program. Both use only
+the plan and the relationship matrix.
+
+\subsection{Data and design}
+\label{sec:datasets}
+
+\Cref{tab:kinship} lists the four candidate sets. QTLMAS2010
+\citep{szydlowski2011} is a public simulated data set of 3\,226 animals
+in five generations descended from 20 founders, with 9\,723 SNP in the
+version distributed with GOCSMA and a true breeding value per animal.
+Following \citet{waldmann2025} we treat all animals as candidates, so
+that parents and their descendants are candidates together. The set is
+therefore a numerical test with a wide spread of relationships and
+does not represent a candidate list: OCS with overlapping generations takes
+account of the candidates' ages, earlier selection and expected future
+contributions \citep{meuwissen1998}, and gains measured from the mean
+of five generations partly reflect the genetic trend between them. Two
+populations were simulated
+with MoBPS \citep{pook2020}, each with 500 male and 500 female
+candidates, 5\,000 SNP and a trait with heritability 0.3, and true
+breeding values as merit: \texttt{field\_500} (2\,000 founders, three
+generations, mild selection) and \texttt{nucleus\_500} (300 founders,
+six generations, intense selection). The fourth set is derived from the
+public genotypes of a nucleus pig line of PIC (Pig Improvement
+Company; \citealp{cleveland2012}): 215
+sires and 476 dams of that line with the estimated breeding values
+supplied with the data, which are taken as known
+(Section~\sref{si:pic}).
+
+\begin{table}[t]
+  \centering
+  \caption{Candidate sets. $\sigma_g$: standard deviation of the
+    candidates' breeding values (standardized estimates on the PIC
+    line); $\sigma(G_{ij})$ and $\min G_{ij}$: spread and minimum of the
+    off-diagonal genomic relationships; last column: share of sire--dam
+    pairs with relationship below $-0.05$.}
+  \label{tab:kinship}
+  \small
+  \begin{tabular}{lrrrrrrr}
+    \toprule
+    Candidate set & sires & dams & $N$ & $\sigma_g$ & $\sigma(G_{ij})$ & $\min G_{ij}$ & $G_{ij} < -0.05$ \\
+    \midrule
+    QTLMAS2010            & 1\,631 & 1\,595 & 150 & 8.45  & 0.102 & $-0.318$ & 33.2\% \\
+    \texttt{field\_500}   &  500 &  500 & 500 & 0.777 & 0.031 & $-0.081$ &  0.3\% \\
+    \texttt{nucleus\_500} &  500 &  500 & 500 & 0.617 & 0.074 & $-0.153$ & 20.5\% \\
+    PIC line              &  215 &  476 & 150 & 1.00  & \rawinput{generated/pic_kinship_cells} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Budgets were $\theta \in \{0.005, 0.0075, 0.01, 0.015, 0.02, 0.03\}$,
+including the value 0.01 used by \citet{waldmann2025}. Because $\Gmat$
+is centered on the candidates, equal contributions give a group
+coancestry near zero, and $\tfrac{1}{2}\wvec^\top\Gmat\wvec$ is the
+coancestry of the selected parents relative to the candidate cohort.
+OCS with a desired rate of inbreeding $\Delta F$ constrains the average
+coancestry relative to a base population to a value of the form $C_{t} =
+1 - (1-\Delta F)^{t}$ \citep{grundy1998,sonesson2012}, so that
+$(C_{t+1} - C_t)/(1 - C_t) = \Delta F$. Taking the candidate cohort as
+the base sets $C_t$ to zero, and $\theta$ then plays the role of
+$\Delta F$ for one generation: the grid runs from a rate of about 0.5\%
+to 3\% per generation, and its upper half is looser than the rates of
+0.5\% to 1\% usually aimed at \citep[e.g.][]{sonesson2012,henryon2019}. This reading is approximate. The genomic
+relationships are relative to the current allele frequencies, not to a
+fixed base, and a constraint on genomic coancestry restricts changes in
+allele frequency at the markers, which do not translate one to one into
+the realized rate of inbreeding \citep{sonesson2012,henryon2019}. The
+largest bounds occurred at the tightest budgets, those closest to the
+usual targets (\Cref{sec:res:nsweep}). Two settings for the dams were used: at most three matings
+per dam, as in GOCSMA, and at most one. With one mating per dam on the
+MoBPS populations, which have 500 dams and 500 matings, every dam is
+mated exactly once and only sire contributions are optimized, as in
+programs where every female is bred. Sires were not limited unless
+stated ($\Caps = N$); where they were, the limit was $N/10$ matings per
+sire.
+
+The number of matings $N$ was fixed at the values of \Cref{tab:kinship}
+for the main comparisons and varied, with the candidate sets unchanged,
+over $N = 30$, $60$, $100$, $150$, $300$ and $600$ on QTLMAS2010 and the
+PIC line and $50$, $100$, $150$, $250$, $500$ and $1\,000$ on the MoBPS
+populations. With one mating per dam, without and with the limit per
+sire, $N$ was $30$, $60$, $100$ and $150$ on QTLMAS2010 and the PIC
+line and $50$, $100$, $250$ and $500$ on the MoBPS populations. The two MoBPS structures were simulated
+three more times with other seeds and the comparison was repeated at
+$N = 50$, $100$ and $500$.
+
+In all of these the few matings are drawn from several hundred or
+several thousand candidates, which a small program does not have. We
+therefore also simulated a small program with MoBPS: 100 founders and
+five generations in which 8 sires and 30 dams, selected on true
+breeding value, produce 25 male and 75 female offspring, the last
+generation being the candidate set (five replicates). On these sets we
+used $N = 25$, $50$ and $100$ with at most three matings per dam and
+$25$, $50$ and $75$ with one. The design was repeated on a more closely
+related program (20 founders, 5 sires and 20 dams selected per
+generation) and on random subsamples of 25 sires and 75 dams of the PIC
+line, with $\Gmat$ centered again on each, five sets each
+(Section~\sref{si:small}).
+
+A plan in $N$ whole matings cannot have arbitrarily low group
+coancestry: each parent contributes in steps of $1/(2N)$, so with few
+matings the contributions cannot be spread over many animals. We call
+the smallest group coancestry that a plan with $N$ matings can reach
+the \emph{coancestry floor} and estimated it, for each set and $N$, as
+the smallest group coancestry of any plan we obtained, including those
+of a variant of the local search that only lowers group coancestry,
+started from each plan and from random plans (Section~\sref{si:search}).
+The true floor is at most this estimate; we computed no lower bound on
+it. To compare cases with different $N$ and $\theta$ we use the
+share of the budget that the floor takes, floor$/\theta$. With the same
+budgets for every $N$ that share rises as $N$ falls, so we also set the
+budgets from the floor, $\theta = \text{floor}/s$ for shares $s$ from
+0.10 to 0.75, at $N = 30$ to 150 on QTLMAS2010 and the PIC line and
+$N = 50$ to 250 on the MoBPS populations (Section~\sref{si:nsweep}).
+Gain is reported in genetic standard deviations $\sigma_g$, and
+differences in gain also as a percentage of the gain of the plan they
+are measured from.
+
+\subsection{Implementation}
+\label{sec:m:impl}
+
+The models were written in AMPL \citep{fourer2003} and solved with
+Gurobi 13.0.1 \citep{gurobi} (continuous and integer OCS) and HiGHS
+\citep{huangfu2018} (mate allocation); versions, tolerances, the
+handling of the solver's bounds and a comparison of stage~1 with
+\textsc{optiSel} are in Section~\sref{si:impl}. We did not use
+\textsc{optiSel} for stage~1 because its kinship constraint includes a
+term for the finite size of the next generation, which at the same
+nominal bound gave 0.4 to 0.5\% less gain than ours, about as much as
+the bounds with 150 matings, and its solvers did not converge on
+QTLMAS2010. A script in the archive recomputes every number printed in
+the article and its Supporting Information from the stored result
+files.
